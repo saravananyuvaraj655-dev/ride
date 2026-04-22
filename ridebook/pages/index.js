@@ -1,12 +1,9 @@
-import dynamic from "next/dynamic";
+import React from 'react'
 
-const RiderDashboard = dynamic(
-  () => import("./components/RiderDashboard"),
-  { ssr: false }
-);
-
-export default function Home() {
-
- <RiderDashboard/>
-
+const index = () => {
+  return (
+    <div>index</div>
+  )
 }
+
+export default index

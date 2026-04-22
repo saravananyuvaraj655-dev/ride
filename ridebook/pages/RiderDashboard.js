@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import dynamic from "next/dynamic";
 
-const MapView = dynamic(() => import("./mapview"), {
+const MapView = dynamic(() => import("./components/mapview"), {
   ssr: false,
 });
 
