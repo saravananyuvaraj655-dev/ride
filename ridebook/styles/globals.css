@@ -3,6 +3,13 @@
   --foreground: #171717;
 }
 
+/* 🔥 IMPORTANT FIX FOR LEAFLET */
+html, body, #__next {
+  height: 100%;
+  width: 100%;
+}
+
+/* Dark mode */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -24,6 +31,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Reset */
 * {
   box-sizing: border-box;
   padding: 0;
@@ -35,6 +43,7 @@ a {
   text-decoration: none;
 }
 
+/* Dark mode fix */
 @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;

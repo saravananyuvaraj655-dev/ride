@@ -6,7 +6,7 @@ const MapView = dynamic(() => import("./mapview"), {
   ssr: false,
 });
 
-// Bottom Panel Component (inside same file for now)
+// Bottom Panel Component
 function BottomPanel({ bestRoute }) {
   if (!bestRoute) return null;
 
@@ -29,7 +29,6 @@ export default function RiderDashboard() {
   const [routes, setRoutes] = useState([]);
   const [bestRoute, setBestRoute] = useState(null);
 
-  // Example coordinates
   const pickup = { lat: 11.0168, lng: 76.9558 };
   const drop = { lat: 11.1271, lng: 78.6569 };
 
@@ -37,7 +36,7 @@ export default function RiderDashboard() {
     try {
       const res = await axios.post("http://localhost:5001/api/route", {
         pickup,
-        drop
+        drop,
       });
 
       setRoutes(res.data.allRoutes);
@@ -47,13 +46,12 @@ export default function RiderDashboard() {
     }
   };
 
-  // 🔥 Auto load routes on page load
   useEffect(() => {
     fetchRoutes();
   }, []);
 
   return (
-    <div style={{ position: "relative" }}>
+    <div style={{ position: "relative", height: "100vh", width: "100%" }}>
       {/* Map */}
       <MapView
         routes={routes}
@@ -68,7 +66,7 @@ export default function RiderDashboard() {
   );
 }
 
-// 🎨 Styles
+// Styles
 const styles = {
   container: {
     position: "absolute",
@@ -78,7 +76,8 @@ const styles = {
     padding: "20px",
     boxShadow: "0 -2px 10px rgba(0,0,0,0.2)",
     borderTopLeftRadius: "20px",
-    borderTopRightRadius: "20px"
+    borderTopRightRadius: "20px",
+    zIndex: 1000,
   },
   button: {
     width: "100%",
@@ -88,6 +87,6 @@ const styles = {
     border: "none",
     borderRadius: "10px",
     marginTop: "10px",
-    cursor: "pointer"
-  }
+    cursor: "pointer",
+  },
 };
