@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/router";
 
 const MapView = dynamic(() => import("./components/mapview"), {
   ssr: false,
 });
 
-// Bottom Panel Component
+// Bottom Panel
 function BottomPanel({ bestRoute }) {
   if (!bestRoute) return null;
 
@@ -16,57 +17,73 @@ function BottomPanel({ bestRoute }) {
   return (
     <div style={styles.container}>
       <h3>⭐ AI Recommended Route</h3>
-
       <p>Distance: {distance} km</p>
       <p>ETA: {duration} min</p>
-
       <button style={styles.button}>Book Ride</button>
     </div>
   );
 }
 
 export default function RiderDashboard() {
+  const router = useRouter();
+
   const [routes, setRoutes] = useState([]);
   const [bestRoute, setBestRoute] = useState(null);
 
-  const pickup = { lat: 11.0168, lng: 76.9558 };
-  const drop = { lat: 11.1271, lng: 78.6569 };
+  const [pickup, setPickup] = useState(null);
+  const [drop, setDrop] = useState(null);
 
-  const fetchRoutes = async () => {
+  // ✅ FIX: wait for router to be ready
+  useEffect(() => {
+    if (!router.isReady) return;
+
+    if (router.query.pickup && router.query.drop) {
+      const p = JSON.parse(router.query.pickup);
+      const d = JSON.parse(router.query.drop);
+
+      setPickup(p);
+      setDrop(d);
+    }
+  }, [router.isReady, router.query]);
+
+  const fetchRoutes = async (p, d) => {
     try {
       const res = await axios.post("http://localhost:5001/api/route", {
-        pickup,
-        drop,
+        pickup: p,
+        drop: d,
       });
 
-      setRoutes(res.data.allRoutes);
-      setBestRoute(res.data.bestRoute);
+      console.log("API RESPONSE:", res.data); // 🔥 DEBUG
+
+      setRoutes(res.data.allRoutes || []);
+      setBestRoute(res.data.bestRoute || null);
     } catch (err) {
-      console.error("Error fetching routes:", err);
+      console.error("Error:", err);
     }
   };
 
+  // ✅ FIX: call only when pickup & drop exist
   useEffect(() => {
-    fetchRoutes();
-  }, []);
+    if (pickup && drop) {
+      fetchRoutes(pickup, drop);
+    }
+  }, [pickup, drop]);
 
   return (
     <div style={{ position: "relative", height: "100vh", width: "100%" }}>
-      {/* Map */}
+      {/* Always render map */}
       <MapView
         routes={routes}
         bestRoute={bestRoute}
-        pickup={pickup}
-        drop={drop}
+        pickup={pickup || { lat: 11.0168, lng: 76.9558 }}
+        drop={drop || { lat: 11.1271, lng: 78.6569 }}
       />
 
-      {/* Bottom Panel */}
       <BottomPanel bestRoute={bestRoute} />
     </div>
   );
 }
 
-// Styles
 const styles = {
   container: {
     position: "absolute",

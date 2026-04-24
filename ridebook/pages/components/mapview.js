@@ -6,12 +6,11 @@ import {
   MapContainer,
   TileLayer,
   Marker,
-  Polyline
+  Polyline,
 } from "react-leaflet";
 
-export default function MapView({ routes, bestRoute, pickup, drop }) {
+export default function MapView({ routes = [], bestRoute, pickup, drop }) {
 
-  // 🔥 Fix marker issue (ONLY runs in browser)
   useEffect(() => {
     delete L.Icon.Default.prototype._getIconUrl;
 
@@ -25,10 +24,8 @@ export default function MapView({ routes, bestRoute, pickup, drop }) {
     });
   }, []);
 
-  // Convert [lng, lat] → [lat, lng]
-  const convertCoords = (coords) => {
-    return coords.map((c) => [c[1], c[0]]);
-  };
+  const convertCoords = (coords = []) =>
+    coords.map((c) => [c[1], c[0]]);
 
   return (
     <MapContainer
@@ -36,22 +33,21 @@ export default function MapView({ routes, bestRoute, pickup, drop }) {
       zoom={13}
       style={{ height: "100%", width: "100%" }}
     >
-      {/* Map Tiles */}
-      <TileLayer
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
+      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
-      {/* All routes (gray) */}
-      {routes.map((route, index) => (
-        <Polyline
-          key={index}
-          positions={convertCoords(route.geometry.coordinates)}
-          color="gray"
-        />
-      ))}
+      {/* All routes */}
+      {routes.map((route, index) =>
+        route?.geometry?.coordinates ? (
+          <Polyline
+            key={index}
+            positions={convertCoords(route.geometry.coordinates)}
+            color="gray"
+          />
+        ) : null
+      )}
 
-      {/* Best route (blue) */}
-      {bestRoute && (
+      {/* Best route */}
+      {bestRoute?.geometry?.coordinates && (
         <Polyline
           positions={convertCoords(bestRoute.geometry.coordinates)}
           color="blue"
@@ -59,10 +55,7 @@ export default function MapView({ routes, bestRoute, pickup, drop }) {
         />
       )}
 
-      {/* Pickup Marker */}
       <Marker position={[pickup.lat, pickup.lng]} />
-
-      {/* Drop Marker */}
       <Marker position={[drop.lat, drop.lng]} />
     </MapContainer>
   );
