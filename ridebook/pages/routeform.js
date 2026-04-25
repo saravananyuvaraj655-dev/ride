@@ -62,45 +62,119 @@ const handlePickupChange = (value) => {
     setDropList([]);
   };
 
+
+ const getCurrentLocation = () => {
+  if (!navigator.geolocation) {
+    alert("Geolocation not supported ❌");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    async (position) => {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+      const accuracy = position.coords.accuracy;
+
+      console.log("GPS:", lat, lng);
+      console.log("Accuracy:", accuracy);
+
+      // 🚨 If accuracy is poor (>1000m), warn user
+      if (accuracy > 1000) {
+        alert("Low GPS accuracy ⚠️ Please turn on high accuracy location");
+      }
+
+      try {
+        const res = await fetch(
+          `http://localhost:5001/api/reverse?lat=${lat}&lng=${lng}`
+        );
+
+        if (!res.ok) {
+          throw new Error("Reverse API failed");
+        }
+
+        const data = await res.json();
+
+        console.log("Address:", data);
+
+        // ✅ Set clean address
+        setPickup(data.name || "Your Location");
+        setPickupCoords({
+          lat,
+          lng,
+          name: data.name || "Your Location",
+        });
+
+      } catch (err) {
+        console.error("Reverse fetch error:", err);
+
+        // fallback
+        setPickup("Current Location");
+        setPickupCoords({
+          lat,
+          lng,
+          name: "Current Location",
+        });
+      }
+    },
+
+    (error) => {
+      console.error("GPS Error:", error);
+
+      switch (error.code) {
+        case error.PERMISSION_DENIED:
+          alert("Location permission denied ❌");
+          break;
+        case error.POSITION_UNAVAILABLE:
+          alert("Location unavailable ❌");
+          break;
+        case error.TIMEOUT:
+          alert("Location request timeout ❌");
+          break;
+        default:
+          alert("Unknown GPS error ❌");
+      }
+    },
+
+    {
+      enableHighAccuracy: true,   // 🔥 critical
+      timeout: 20000,            // increased time
+      maximumAge: 0,             // no cache
+    }
+  );
+};
+
   // 🔥 Submit (FIXED)
   const handleSubmit = async () => {
-  try {
-    let finalPickup = pickupCoords;
-    let finalDrop = dropCoords;
+  let finalPickup = pickupCoords;
+  let finalDrop = dropCoords;
 
-    console.log("Before Fix:", finalPickup, finalDrop);
-
-    // 🔥 Always fetch fresh results (guaranteed)
-    const pickupResults = await searchPlaces(pickup);
-    const dropResults = await searchPlaces(drop);
-
-    if (!finalPickup && pickupResults.length > 0) {
-      finalPickup = pickupResults[0];
+  // 🔥 If GPS already selected → DO NOT search again
+  if (!finalPickup && pickup !== "Current Location") {
+    const results = await searchPlaces(pickup);
+    if (results.length > 0) {
+      finalPickup = results[0];
     }
-
-    if (!finalDrop && dropResults.length > 0) {
-      finalDrop = dropResults[0];
-    }
-
-    console.log("After Fix:", finalPickup, finalDrop);
-
-    if (!finalPickup || !finalDrop) {
-      alert("Location not found ❌");
-      return;
-    }
-
-    router.push({
-      pathname: "/RiderDashboard",
-      query: {
-        pickup: JSON.stringify(finalPickup),
-        drop: JSON.stringify(finalDrop),
-      },
-    });
-
-  } catch (err) {
-    console.error("Submit error:", err);
-    alert("Something went wrong ❌");
   }
+
+  if (!finalDrop) {
+    const results = await searchPlaces(drop);
+    if (results.length > 0) {
+      finalDrop = results[0];
+    }
+  }
+
+  if (!finalPickup || !finalDrop) {
+    alert("Location not found ❌");
+    return;
+  }
+
+  router.push({
+    pathname: "/RiderDashboard",
+    query: {
+      pickup: JSON.stringify(finalPickup),
+      drop: JSON.stringify(finalDrop),
+    },
+  });
 };
   return (
     <Box sx={styles.container}>
@@ -108,7 +182,14 @@ const handlePickupChange = (value) => {
         <Typography variant="h5" align="center">
           🚕 Book Ride
         </Typography>
-
+<Button
+  fullWidth
+  variant="outlined"
+  onClick={getCurrentLocation}
+  sx={{ mb: 2 }}
+>
+  📍 Use Current Location
+</Button>
         {/* Pickup */}
         <TextField
           fullWidth
