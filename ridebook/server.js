@@ -1,12 +1,161 @@
 const express = require("express");
-const axios = require("axios");
+const mongoose = require("mongoose");
 const cors = require("cors");
-
+const axios = require("axios");
 const app = express();
-
-app.use(cors());
+// ================== MIDDLEWARE ==================
 app.use(express.json());
+app.use(cors());
+// ================== DB CONNECTION ==================
+mongoose
+  .connect("mongodb://127.0.0.1:27017/ride_management")
+  .then(() => console.log("✅ Connected to MongoDB"))
+  .catch((err) => console.log("❌ DB Error:", err));
 
+const userSchema = new mongoose.Schema({
+  customId:String,
+  name: String,
+  email: String,
+  password: String,
+  phone: Number,
+  role: String,
+});
+
+const User = mongoose.model("User", userSchema);
+
+const riderSchema = new mongoose.Schema({
+   customId:String,
+
+  email: String,
+  phone: Number,
+});
+
+const Rider = mongoose.model("Rider", riderSchema);
+
+const driverSchema = new mongoose.Schema({
+   customId:String,
+  email: String,
+  phone: Number,
+  vehicleType: String,
+  license: String,
+});
+
+const Driver = mongoose.model("Driver", driverSchema);
+
+const loginlog=new mongoose.Schema({
+    customId:String,
+  email: String,
+  role: String,
+})
+const LoginLog=mongoose.model("LoginLog",loginlog);
+// 🔥 Random ID generator
+const generateId = (role) => {
+  const prefix = role === "driver" ? "DRIVER" : "RIDER";
+
+  const random = Math.random().toString(36).substring(2, 8).toUpperCase();
+
+  return `${prefix}-${random}`;
+};
+
+app.post("/signup", async (req, res) => {
+  try {
+    const { name, email, password, phone, role, vehicleType, license } = req.body;
+
+    const existing = await User.findOne({ email });
+    if (existing) {
+      return res.status(400).json({ message: "User already exists ❌" });
+    }
+
+    // 🔥 Generate custom ID
+    const customId = generateId(role);
+
+    // 🔥 Save in User
+    const newUser = await User.create({
+      customId:customId,
+      name,
+      email,
+      password,
+      phone,
+      role,
+    });
+    console.log(customId);
+    // 🔥 Save role-based
+    if (role === "customer") {
+      await Rider.create({
+        customId,
+        email,
+        phone,
+      });
+    }
+
+    if (role === "driver") {
+      await Driver.create({
+        customId,
+        email,
+        phone,
+        vehicleType,
+        license,
+      });
+    }
+
+    await LoginLog.create({
+        customId,
+        email,
+        role
+      });
+
+    res.json({
+      message: "Signup successful ✅",
+      userId: customId,
+    });
+
+  } catch (err) {
+    console.error("Signup error:", err.message);
+    res.status(500).json({ message: "Signup failed ❌" });
+  }
+});
+
+app.post("/login", async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    console.log("BODY:", req.body); // ✅ now works
+
+    const user = await User.findOne({ email });
+  console.log(user);
+    if (!user) {
+      return res.status(400).json({ message: "User not found ❌" });
+    }
+
+    if (user.password !== password) {
+      return res.status(400).json({ message: "Invalid password ❌" });
+    }
+    await LoginLog.create({
+        customId:user.customId,
+        email,
+        role:user.role
+      });
+    res.json({
+      message: "Login successful ✅",
+      user: {
+        id: user.customId,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    });
+
+  } catch (err) {
+    console.error("Login error:", err.message);
+    res.status(500).json({ message: "Login failed ❌" });
+  }
+});
+
+app.get("/getdetails",async(req,res)=>{
+  const details = await LoginLog.findOne().sort({ _id: -1 });
+  const login=await User.findOne({customId:details.customId});
+  res.json(login);
+})
 app.post("/api/route", async (req, res) => {
   try {
     const { pickup, drop } = req.body;
@@ -191,7 +340,7 @@ app.get("/api/reverse", async (req, res) => {
   }
 });
 
-const PORT = 5001;
+const PORT = 5000;
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

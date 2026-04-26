@@ -7,19 +7,20 @@
     "build": "next build",
     "start": "next start"
   },
- "dependencies": {
-  "@emotion/react": "^11.11.0",
-  "@emotion/styled": "^11.11.0",
-  "@mui/material": "^5.15.0",
-  "@mui/icons-material": "^5.15.0",
-  "@mui/lab": "^5.0.0-alpha.125",
-  "axios": "^1.15.1",
-  "cors": "^2.8.5",
-  "express": "^4.19.2",
-  "leaflet": "^1.9.4",
-  "next": "14.2.0",
-  "react": "18.2.0",
-  "react-dom": "18.2.0",
-  "react-leaflet": "^4.2.1"
-}
+  "dependencies": {
+    "@emotion/react": "^11.11.0",
+    "@emotion/styled": "^11.11.0",
+    "@mui/icons-material": "^5.15.0",
+    "@mui/lab": "^5.0.0-alpha.125",
+    "@mui/material": "^5.15.0",
+    "axios": "^1.15.1",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "leaflet": "^1.9.4",
+    "mongoose": "^9.5.0",
+    "next": "14.2.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-leaflet": "^4.2.1"
+  }
 }

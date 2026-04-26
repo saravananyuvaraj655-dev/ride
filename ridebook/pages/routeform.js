@@ -169,7 +169,7 @@ const handlePickupChange = (value) => {
   }
 
   router.push({
-    pathname: "/RiderDashboard",
+    pathname: "/airoute",
     query: {
       pickup: JSON.stringify(finalPickup),
       drop: JSON.stringify(finalDrop),
@@ -180,7 +180,7 @@ const handlePickupChange = (value) => {
     <Box sx={styles.container}>
       <Paper sx={styles.card}>
         <Typography variant="h5" align="center">
-          🚕 Book Ride
+           Book Ride
         </Typography>
 <Button
   fullWidth
@@ -188,7 +188,7 @@ const handlePickupChange = (value) => {
   onClick={getCurrentLocation}
   sx={{ mb: 2 }}
 >
-  📍 Use Current Location
+   Use Current Location
 </Button>
         {/* Pickup */}
         <TextField
