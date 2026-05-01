@@ -1,16 +1,19 @@
-import { Typography, Box } from "@mui/material";
+import { Typography, Box, Button } from "@mui/material";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useRouter } from "next/router";
 
 const RiderDash = () => {
   const [user, setUser] = useState(null);
+  const router = useRouter();
 
+  // 🔥 Fetch login user details
   useEffect(() => {
     const getLogin = async () => {
       try {
         const res = await axios.get("http://localhost:5000/getdetails");
 
-        console.log("API DATA:", res.data); // ✅ correct log
+        console.log("API DATA:", res.data);
         setUser(res.data);
 
       } catch (err) {
@@ -21,16 +24,103 @@ const RiderDash = () => {
     getLogin();
   }, []);
 
-  // 🔥 track updated state
+  // 🔥 Debug user state
   useEffect(() => {
     console.log("UPDATED USER:", user);
   }, [user]);
 
+  // 🔥 Vehicle selection
+  const selectVehicle = (type) => {
+    router.push({
+      pathname: "/routeform",
+      query: {
+        vehicle: type,
+      },
+    });
+  };
+
   return (
     <Box sx={{ padding: "20px" }}>
-      <Typography variant="h5" style={{textAlign:'center'}}>
-  Welcome, {user?.name || user?.email || "Loading..."}
-</Typography>
+
+      {/* Welcome */}
+      <Typography
+        variant="h5"
+        sx={{
+          textAlign: "center",
+          fontWeight: "bold",
+          mt: 2
+        }}
+      >
+        Welcome, {user?.name || user?.email || "Loading..."}
+      </Typography>
+
+      {/* Subtitle */}
+      <Typography
+        sx={{
+          textAlign: "center",
+          color: "gray",
+          mt: 1
+        }}
+      >
+        Choose your ride
+      </Typography>
+
+      {/* Vehicle Buttons */}
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          gap: 5,
+          mt: 8,
+          flexWrap: "wrap",
+        }}
+      >
+        {/* Bike */}
+        <Button
+          variant="contained"
+          color="error"
+          sx={{
+            width: "120px",
+            height: "120px",
+            fontSize: "18px",
+            borderRadius: "20px",
+          }}
+          onClick={() => selectVehicle("bike")}
+        >
+          🏍 Bike
+        </Button>
+
+        {/* Auto */}
+        <Button
+          variant="contained"
+          color="warning"
+          sx={{
+            width: "120px",
+            height: "120px",
+            fontSize: "18px",
+            borderRadius: "20px",
+          }}
+          onClick={() => selectVehicle("auto")}
+        >
+          🛺 Auto
+        </Button>
+
+        {/* Cab */}
+        <Button
+          variant="contained"
+          color="success"
+          sx={{
+            width: "120px",
+            height: "120px",
+            fontSize: "18px",
+            borderRadius: "20px",
+          }}
+          onClick={() => selectVehicle("cab")}
+        >
+          🚗 Cab
+        </Button>
+      </Box>
+
     </Box>
   );
 };

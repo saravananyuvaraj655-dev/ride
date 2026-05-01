@@ -11,7 +11,8 @@ import { useState, useRef } from "react";
 import { useRouter } from "next/router";
 import { searchPlaces } from "../utils/searchPlaces";
 const RouteForm = () => {
-  const router = useRouter();
+ const router = useRouter();
+const { vehicle } = router.query;
 
   const [pickup, setPickup] = useState("");
   const [drop, setDrop] = useState("");
@@ -23,6 +24,7 @@ const RouteForm = () => {
   const [dropCoords, setDropCoords] = useState(null);
 const pickupTimeout = useRef(null);
 const dropTimeout = useRef(null);
+
  let timeout;
 const handlePickupChange = (value) => {
   setPickup(value);
@@ -168,13 +170,14 @@ const handlePickupChange = (value) => {
     return;
   }
 
-  router.push({
-    pathname: "/airoute",
-    query: {
-      pickup: JSON.stringify(finalPickup),
-      drop: JSON.stringify(finalDrop),
-    },
-  });
+ router.push({
+  pathname: "/airoute",
+  query: {
+    pickup: JSON.stringify(finalPickup),
+    drop: JSON.stringify(finalDrop),
+    vehicle: vehicle, // 🔥 pass vehicle type
+  },
+});
 };
   return (
     <Box sx={styles.container}>
@@ -231,7 +234,9 @@ const handlePickupChange = (value) => {
             </ListItem>
           ))}
         </List>
-
+<Typography variant="body1" align="center" sx={{ mt: 1 }}>
+ Selected Ride: {vehicle || "bike"}
+</Typography>
         <Button
           fullWidth
           variant="contained"

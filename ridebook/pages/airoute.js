@@ -7,19 +7,33 @@ const MapView = dynamic(() => import("./components/mapview"), {
   ssr: false,
 });
 
-// Bottom Panel
-function BottomPanel({ bestRoute }) {
+// 🔥 Bottom Panel with Price
+function BottomPanel({ bestRoute, vehicle }) {
   if (!bestRoute) return null;
 
   const distance = (bestRoute.distance / 1000).toFixed(2);
   const duration = Math.ceil(bestRoute.duration / 60);
 
+  // 🔥 Price per KM
+  let rate = 8;
+
+  if (vehicle === "auto") rate = 12;
+  if (vehicle === "cab") rate = 18;
+
+  const price = Math.round(distance * rate);
+
   return (
     <div style={styles.container}>
-      <h3>⭐ AI Recommended Route</h3>
-      <p>Distance: {distance} km</p>
-      <p>ETA: {duration} min</p>
-      <button style={styles.button}>Book Ride</button>
+      <h2>🚕 Ride Details</h2>
+
+      <p><strong>Vehicle:</strong> {vehicle}</p>
+      <p><strong>Distance:</strong> {distance} km</p>
+      <p><strong>ETA:</strong> {duration} min</p>
+      <p><strong>Price:</strong> ₹{price}</p>
+
+      <button style={styles.button}>
+        Book {vehicle}
+      </button>
     </div>
   );
 }
@@ -32,8 +46,9 @@ export default function RiderDashboard() {
 
   const [pickup, setPickup] = useState(null);
   const [drop, setDrop] = useState(null);
+  const [vehicle, setVehicle] = useState("bike");
 
-  // ✅ FIX: wait for router to be ready
+  // 🔥 Get router data
   useEffect(() => {
     if (!router.isReady) return;
 
@@ -44,8 +59,14 @@ export default function RiderDashboard() {
       setPickup(p);
       setDrop(d);
     }
+
+    if (router.query.vehicle) {
+      setVehicle(router.query.vehicle);
+    }
+
   }, [router.isReady, router.query]);
 
+  // 🔥 Fetch Route
   const fetchRoutes = async (p, d) => {
     try {
       const res = await axios.post("http://localhost:5001/api/route", {
@@ -53,16 +74,16 @@ export default function RiderDashboard() {
         drop: d,
       });
 
-      console.log("API RESPONSE:", res.data); // 🔥 DEBUG
+      console.log("API RESPONSE:", res.data);
 
       setRoutes(res.data.allRoutes || []);
       setBestRoute(res.data.bestRoute || null);
+
     } catch (err) {
       console.error("Error:", err);
     }
   };
 
-  // ✅ FIX: call only when pickup & drop exist
   useEffect(() => {
     if (pickup && drop) {
       fetchRoutes(pickup, drop);
@@ -71,7 +92,8 @@ export default function RiderDashboard() {
 
   return (
     <div style={{ position: "relative", height: "100vh", width: "100%" }}>
-      {/* Always render map */}
+
+      {/* Map */}
       <MapView
         routes={routes}
         bestRoute={bestRoute}
@@ -79,7 +101,12 @@ export default function RiderDashboard() {
         drop={drop || { lat: 11.1271, lng: 78.6569 }}
       />
 
-      <BottomPanel bestRoute={bestRoute} />
+      {/* Bottom Price Panel */}
+      <BottomPanel
+        bestRoute={bestRoute}
+        vehicle={vehicle}
+      />
+
     </div>
   );
 }
@@ -96,14 +123,16 @@ const styles = {
     borderTopRightRadius: "20px",
     zIndex: 1000,
   },
+
   button: {
     width: "100%",
-    padding: "12px",
-    background: "blue",
+    padding: "14px",
+    background: "#1976d2",
     color: "white",
     border: "none",
     borderRadius: "10px",
-    marginTop: "10px",
+    marginTop: "15px",
     cursor: "pointer",
+    fontSize: "16px",
   },
 };
