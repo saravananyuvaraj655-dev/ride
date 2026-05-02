@@ -69,7 +69,7 @@ const Signup = () => {
     setLoading(true);
 
     try {
-      const res = await axios.post("http://localhost:5000/signup", payload);
+      const res = await axios.post("http://localhost:5001/signup", payload);
 
       alert(res.data.message || "✅ Signup successful!");
 

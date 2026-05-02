@@ -11,7 +11,7 @@ const RiderDash = () => {
   useEffect(() => {
     const getLogin = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/getdetails");
+        const res = await axios.get("http://localhost:5001/getdetails");
 
         console.log("API DATA:", res.data);
         setUser(res.data);
