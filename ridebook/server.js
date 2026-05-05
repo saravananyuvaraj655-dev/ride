@@ -25,7 +25,6 @@ const User = mongoose.model("User", userSchema);
 
 const riderSchema = new mongoose.Schema({
    customId:String,
-
   email: String,
   phone: Number,
 });
@@ -156,6 +155,35 @@ app.get("/getdetails",async(req,res)=>{
   const login=await User.findOne({customId:details.customId});
   res.json(login);
 })
+
+app.get("/getrider", async (req, res) => {
+  try {
+    const rider = await Rider.find();
+    const driver = await Driver.find();
+    res.json({
+      totalRiders: rider.length,
+      totalDrivers: driver.length,
+    });
+  } catch (err) {
+    res.status(500).json({ message: "Error fetching data" });
+  }
+});
+
+app.get("/getriders", async(req,res)=>{
+ const details=await User.find({role:'customer'});
+
+ res.json(details);
+});
+
+app.get("/getdrivers", async (req, res) => {
+  try {
+    const drivers = await Driver.find();
+    console.log(drivers);
+    res.json(drivers);
+  } catch (err) {
+    res.status(500).json({ message: "Error fetching drivers" });
+  }
+});
 app.post("/api/route", async (req, res) => {
   try {
     const { pickup, drop } = req.body;

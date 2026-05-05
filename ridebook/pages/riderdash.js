@@ -6,13 +6,10 @@ import { useRouter } from "next/router";
 const RiderDash = () => {
   const [user, setUser] = useState(null);
   const router = useRouter();
-
-  // 🔥 Fetch login user details
   useEffect(() => {
     const getLogin = async () => {
       try {
         const res = await axios.get("http://localhost:5001/getdetails");
-
         console.log("API DATA:", res.data);
         setUser(res.data);
 
