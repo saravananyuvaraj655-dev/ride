@@ -20,7 +20,6 @@ const userSchema = new mongoose.Schema({
   phone: Number,
   role: String,
 });
-
 const User = mongoose.model("User", userSchema);
 
 const riderSchema = new mongoose.Schema({
@@ -28,7 +27,6 @@ const riderSchema = new mongoose.Schema({
   email: String,
   phone: Number,
 });
-
 const Rider = mongoose.model("Rider", riderSchema);
 
 const driverSchema = new mongoose.Schema({
@@ -38,8 +36,17 @@ const driverSchema = new mongoose.Schema({
   vehicleType: String,
   license: String,
 });
-
 const Driver = mongoose.model("Driver", driverSchema);
+
+const driverRequestSchema = new mongoose.Schema({
+  customId: { type: String,required: true,},
+  email: {   type: String,   required: true, },
+  vehicle: { type: String, required: true,},
+  lic: {   type: String, required: true,},
+   status: { type: String, default: "pending",},
+  requestTime: { type: Date,default: Date.now,},
+});
+const Driverrequest = mongoose.model("Driverrequest", driverRequestSchema);
 
 const loginlog=new mongoose.Schema({
     customId:String,
@@ -47,7 +54,8 @@ const loginlog=new mongoose.Schema({
   role: String,
 })
 const LoginLog=mongoose.model("LoginLog",loginlog);
-// 🔥 Random ID generator
+
+
 const generateId = (role) => {
   const prefix = role === "driver" ? "DRIVER" : "RIDER";
 
@@ -156,6 +164,33 @@ app.get("/getdetails",async(req,res)=>{
   res.json(login);
 })
 
+app.post("/driverrequest", async (req, res) => {
+  try {
+    const { vehicle, lic } = req.body;
+
+    const details = await LoginLog.findOne().sort({ _id: -1 });
+
+    const request = await Driverrequest.create({
+      customId: details.customId,
+      email: details.email,
+      vehicle,
+      lic,
+    });
+
+    res.json({
+      message: "Driver request submitted successfully",
+      data: request,
+    });
+
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      message: "Request failed",
+    });
+  }
+});
+
 app.get("/getrider", async (req, res) => {
   try {
     const rider = await Rider.find();
@@ -178,12 +213,90 @@ app.get("/getriders", async(req,res)=>{
 app.get("/getdrivers", async (req, res) => {
   try {
     const drivers = await Driver.find();
-    console.log(drivers);
     res.json(drivers);
   } catch (err) {
     res.status(500).json({ message: "Error fetching drivers" });
   }
 });
+
+app.get("/getdriverrequest", async (req, res) => {
+
+  try {
+
+    // 🔥 ONLY PENDING REQUESTS
+    const request = await Driverrequest.find({
+      status: "pending",
+    });
+
+    res.json({
+      request,
+    });
+
+  } catch (err) {
+
+    res.status(500).json({
+      message: "Error fetching requests",
+    });
+
+  }
+});
+app.post("/approvedriver/:id", async (req, res) => {
+  try {
+
+    const request = await Driverrequest.findById(req.params.id);
+
+    if (!request) {
+      return res.status(404).json({
+        message: "Request not found",
+      });
+    }
+
+    // 🔥 Save to Driver collection
+    await Driver.create({
+      customId: request.customId,
+      email: request.email,
+      vehicleType: request.vehicle,
+      license: request.lic,
+    });
+
+    // 🔥 Update status
+    request.status = "approved";
+
+    await request.save();
+    res.json({
+      message: "Driver approved successfully ✅",
+    });
+
+  } catch (err) {
+
+    console.error(err);
+
+    res.status(500).json({
+      message: "Approval failed ❌",
+    });
+
+  }
+});
+
+
+app.post("/rejectdriver/:id", async (req, res) => {
+  try {
+
+    await Driverrequest.findByIdAndDelete(req.params.id);
+
+    res.json({
+      message: "Driver request rejected ❌",
+    });
+
+  } catch (err) {
+
+    res.status(500).json({
+      message: "Reject failed",
+    });
+
+  }
+});
+
 app.post("/api/route", async (req, res) => {
   try {
     const { pickup, drop } = req.body;

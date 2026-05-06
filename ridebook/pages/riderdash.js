@@ -21,6 +21,9 @@ const RiderDash = () => {
     getLogin();
   }, []);
 
+function requestform(){
+  router.push("/driverrequest");
+}
   // 🔥 Debug user state
   useEffect(() => {
     console.log("UPDATED USER:", user);
@@ -98,10 +101,7 @@ const RiderDash = () => {
             borderRadius: "20px",
           }}
           onClick={() => selectVehicle("auto")}
-        >
-          🛺 Auto
-        </Button>
-
+        >🛺 Auto</Button>
         {/* Cab */}
         <Button
           variant="contained"
@@ -111,13 +111,11 @@ const RiderDash = () => {
             height: "120px",
             fontSize: "18px",
             borderRadius: "20px",
-          }}
-          onClick={() => selectVehicle("cab")}
-        >
-          🚗 Cab
-        </Button>
+          }}onClick={() => selectVehicle("cab")}> 🚗 Cab</Button>
       </Box>
-
+   <br></br><br></br>
+   <Typography>If you want to become a driver and earn money </Typography><br></br>
+   <Button variant="contained" onClick={requestform}>Request Driver</Button>
     </Box>
   );
 };
