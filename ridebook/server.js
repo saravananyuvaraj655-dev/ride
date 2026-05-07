@@ -241,8 +241,10 @@ app.get("/getdriverrequest", async (req, res) => {
   }
 });
 app.post("/approvedriver/:id", async (req, res) => {
+
   try {
 
+    // 🔥 Find request
     const request = await Driverrequest.findById(req.params.id);
 
     if (!request) {
@@ -251,18 +253,49 @@ app.post("/approvedriver/:id", async (req, res) => {
       });
     }
 
-    // 🔥 Save to Driver collection
-    await Driver.create({
+    // 🔥 Find user
+    const user = await User.findOne({
       customId: request.customId,
-      email: request.email,
+    });
+   console.log(user);
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+     user.role = "driver";
+
+    await user.save();
+     console.log(user);
+    // 🔥 Check existing driver
+    const existingDriver = await Driver.findOne({
+      customId: user.customId,
+    });
+
+    if (existingDriver) {
+      return res.status(400).json({
+        message: "Driver already exists",
+      });
+    }
+
+    // 🔥 Create driver
+    await Driver.create({
+      customId: user.customId,
+      name: user.name,
+      email: user.email,
+      phone: user.phone,
       vehicleType: request.vehicle,
       license: request.lic,
     });
+    await Rider.deleteOne({
+      customId: user.customId,
+    });
 
-    // 🔥 Update status
-    request.status = "approved";
+    // 🔥 Remove request completely
+    await Driverrequest.deleteOne({
+      _id: request._id,
+    });
 
-    await request.save();
     res.json({
       message: "Driver approved successfully ✅",
     });
@@ -277,7 +310,6 @@ app.post("/approvedriver/:id", async (req, res) => {
 
   }
 });
-
 
 app.post("/rejectdriver/:id", async (req, res) => {
   try {
