@@ -1,15 +1,6 @@
-import {
-  Button,
-  Typography,
-  Box,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-} from "@mui/material";
+import {Button,Typography,Box,Table,TableBody,
+  TableCell,TableContainer,TableHead, TableRow,Paper,
+  TextField,} from "@mui/material";
 
 import axios from "axios";
 import React, { useEffect, useState } from "react";
@@ -18,7 +9,8 @@ const AdminDash = () => {
 
   const [rider, setRider] = useState(0);
   const [driver, setDriver] = useState(0);
-
+const [title, setTitle] = useState("");
+const [description, setDescription] = useState("");
   const [request, setRequest] = useState([]);
 
   // 🔥 Get Counts
@@ -64,6 +56,29 @@ const AdminDash = () => {
 
   }, []);
 
+  const postOffer = async () => {
+
+  try {
+
+    const res = await axios.post(
+      "http://localhost:5001/postoffer",
+      {
+        title,
+        description,
+      }
+    );
+
+    alert(res.data.message);
+
+    setTitle("");
+    setDescription("");
+
+  } catch (err) {
+
+    console.log(err);
+
+  }
+};
   // 🔥 Approve
   const approveDriver = async (item) => {
 
@@ -244,6 +259,46 @@ const AdminDash = () => {
         </Table>
       </TableContainer>
 
+<Box
+  sx={{
+    mt: 6,
+    p: 3,
+    border: "1px solid #ddd",
+    borderRadius: 3,
+  }}
+>
+
+  <Typography variant="h5" fontWeight="bold">
+    Post Event / Offer
+  </Typography>
+
+  <TextField
+    label="Offer Title"
+    fullWidth
+    sx={{ mt: 2 }}
+    value={title}
+    onChange={(e) => setTitle(e.target.value)}
+  />
+
+  <TextField
+    label="Description"
+    fullWidth
+    multiline
+    rows={4}
+    sx={{ mt: 2 }}
+    value={description}
+    onChange={(e) => setDescription(e.target.value)}
+  />
+
+  <Button
+    variant="contained"
+    sx={{ mt: 2 }}
+    onClick={postOffer}
+  >
+    Post Offer
+  </Button>
+
+</Box>
     </Box>
   );
 };

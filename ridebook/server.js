@@ -48,6 +48,17 @@ const driverRequestSchema = new mongoose.Schema({
 });
 const Driverrequest = mongoose.model("Driverrequest", driverRequestSchema);
 
+const offerSchema = new mongoose.Schema({
+  title: String,
+  description: String,
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+const Offer = mongoose.model("Offer", offerSchema);
+
 const loginlog=new mongoose.Schema({
     customId:String,
   email: String,
@@ -324,6 +335,51 @@ app.post("/rejectdriver/:id", async (req, res) => {
 
     res.status(500).json({
       message: "Reject failed",
+    });
+
+  }
+});
+
+app.post("/postoffer", async (req, res) => {
+
+  try {
+
+    const { title, description } = req.body;
+
+    await Offer.create({
+      title,
+      description,
+    });
+
+    res.json({
+      message: "Offer Posted Successfully ✅",
+    });
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      message: "Failed to post offer ❌",
+    });
+
+  }
+});
+
+app.get("/getoffers", async (req, res) => {
+
+  try {
+
+    const offers = await Offer.find().sort({
+      createdAt: -1,
+    });
+
+    res.json(offers);
+
+  } catch (err) {
+
+    res.status(500).json({
+      message: "Error fetching offers",
     });
 
   }

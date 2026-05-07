@@ -1,10 +1,12 @@
-import { Typography, Box, Button } from "@mui/material";
+import { Typography, Box, Button, Paper } from "@mui/material";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/router";
 
 const RiderDash = () => {
   const [user, setUser] = useState(null);
+  const [offers, setOffers] = useState([]);
+  
   const router = useRouter();
   useEffect(() => {
     const getLogin = async () => {
@@ -20,6 +22,28 @@ const RiderDash = () => {
 
     getLogin();
   }, []);
+  useEffect(() => {
+
+  const getOffers = async () => {
+
+    try {
+
+      const res = await axios.get(
+        "http://localhost:5001/getoffers"
+      );
+
+      setOffers(res.data);
+
+    } catch (err) {
+
+      console.log(err);
+
+    }
+  };
+
+  getOffers();
+
+}, []);
 
 function requestform(){
   router.push("/driverrequest");
@@ -116,6 +140,43 @@ function requestform(){
    <br></br><br></br>
    <Typography>If you want to become a driver and earn money </Typography><br></br>
    <Button variant="contained" onClick={requestform}>Request Driver</Button>
+
+   <Box sx={{ mt: 5 }}>
+
+  <Typography
+    variant="h5"
+    fontWeight="bold"
+  >
+    🎉 Latest Offers & Events
+  </Typography>
+
+  {offers.map((offer) => (
+
+    <Paper
+      key={offer._id}
+      sx={{
+        p: 3,
+        mt: 2,
+        borderRadius: 3,
+      }}
+    >
+
+      <Typography
+        variant="h6"
+        fontWeight="bold"
+      >
+        {offer.title}
+      </Typography>
+
+      <Typography sx={{ mt: 1 }}>
+        {offer.description}
+      </Typography>
+
+    </Paper>
+  ))}
+
+</Box>
+
     </Box>
   );
 };
