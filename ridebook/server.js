@@ -176,7 +176,11 @@ app.get("/getdetails",async(req,res)=>{
   const login=await User.findOne({customId:details.customId});
   res.json(login);
 })
-
+app.get("/getdriver",async(req,res)=>{
+const det=await LoginLog.findOne().sort({_id:-1});
+const driver=await Driver.findOne({customId:det.customId});
+res.json(driver);  
+})
 app.post("/driverrequest", async (req, res) => {
   try {
     const { vehicle, lic } = req.body;

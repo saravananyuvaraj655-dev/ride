@@ -1,4 +1,11 @@
-import { Typography, Box, Button, Paper } from "@mui/material";
+import {
+  Typography,
+  Box,
+  Button,
+  Paper,
+  Grid,
+} from "@mui/material";
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/router";
@@ -9,12 +16,13 @@ const RiderDash = () => {
 
   const [offers, setOffers] = useState([]);
 
-  // 🌤 Weather State
   const [weather, setWeather] = useState(null);
+
+  const [recommendation, setRecommendation] = useState("");
 
   const router = useRouter();
 
-  // 🔥 Get User Details
+  // 🔥 USER DETAILS
   useEffect(() => {
 
     const getLogin = async () => {
@@ -25,13 +33,11 @@ const RiderDash = () => {
           "http://localhost:5001/getdetails"
         );
 
-        console.log("API DATA:", res.data);
-
         setUser(res.data);
 
       } catch (err) {
 
-        console.error("Error fetching user:", err);
+        console.log(err);
 
       }
     };
@@ -40,7 +46,7 @@ const RiderDash = () => {
 
   }, []);
 
-  // 🌤 Get Live Weather Using GPS
+  // 🌤 WEATHER
   useEffect(() => {
 
     navigator.geolocation.getCurrentPosition(
@@ -50,15 +56,11 @@ const RiderDash = () => {
         const lat = position.coords.latitude;
         const lon = position.coords.longitude;
 
-        console.log(lat, lon);
-
         try {
 
           const res = await axios.get(
             `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`
           );
-
-          console.log(res.data);
 
           setWeather(res.data.current_weather);
 
@@ -67,22 +69,42 @@ const RiderDash = () => {
           console.log(err);
 
         }
-      },
-
-      (err) => {
-
-        console.log(err);
-
-      },
-
-      {
-        enableHighAccuracy: true,
       }
     );
 
   }, []);
 
-  // 🔥 Get Offers
+  // 🤖 AI RECOMMENDATION
+  useEffect(() => {
+
+    if (!weather) return;
+
+    const temp = weather.temperature;
+    const wind = weather.windspeed;
+
+    if (wind > 25) {
+
+      setRecommendation(
+        "🚗 Cab Recommended due to strong wind conditions"
+      );
+
+    } else if (temp > 35) {
+
+      setRecommendation(
+        "🛺 Auto Recommended because of hot weather"
+      );
+
+    } else {
+
+      setRecommendation(
+        "🏍 Bike Recommended for fast and economical travel"
+      );
+
+    }
+
+  }, [weather]);
+
+  // 🎉 OFFERS
   useEffect(() => {
 
     const getOffers = async () => {
@@ -106,14 +128,7 @@ const RiderDash = () => {
 
   }, []);
 
-  // 🔥 Driver Request Page
-  function requestform() {
-
-    router.push("/driverrequest");
-
-  }
-
-  // 🔥 Vehicle Selection
+  // 🚗 VEHICLE
   const selectVehicle = (type) => {
 
     router.push({
@@ -124,167 +139,252 @@ const RiderDash = () => {
     });
   };
 
+  // 🚕 DRIVER REQUEST
+  const requestform = () => {
+
+    router.push("/driverrequest");
+
+  };
+
   return (
 
-    <Box sx={{ padding: "20px" }}>
+    <Box
+      sx={{
+        minHeight: "100vh",
+        background:
+          "linear-gradient(to right, #f5f7fa, #c3cfe2)",
+        p: 4,
+      }}
+    >
 
-      {/* Welcome */}
-      <Typography
-        variant="h5"
-        sx={{
-          textAlign: "center",
-          fontWeight: "bold",
-          mt: 2
-        }}
-      >
-        Welcome, {user?.name || user?.email || "Loading..."}
-      </Typography>
-
-      {/* Subtitle */}
-      <Typography
-        sx={{
-          textAlign: "center",
-          color: "gray",
-          mt: 1
-        }}
-      >
-        Choose your ride
-      </Typography>
-
-      {/* 🌤 Weather Box */}
-      <Paper
-        elevation={5}
-        sx={{
-          width: "400px",
-          margin: "30px auto",
-          padding: "25px",
-          borderRadius: "20px",
-          background: "#e3f2fd",
-        }}
-      >
+      {/* HEADER */}
+      <Box sx={{ textAlign: "center", mb: 6 }}>
 
         <Typography
-          variant="h5"
+          variant="h3"
           fontWeight="bold"
         >
-          🌤 Live Weather
+          Welcome, {user?.name || "User"} 
         </Typography>
 
-        <Typography sx={{ mt: 2 }}>
-          🌡 Temperature: {weather?.temperature} °C
-        </Typography>
-
-        <Typography>
-          🌬 Wind Speed: {weather?.windspeed} km/h
-        </Typography>
-
-        <Typography>
-          🧭 Wind Direction: {weather?.winddirection}°
-        </Typography>
-
-        <Typography>
-          ⏰ Time: {weather?.time}
-        </Typography>
-
-      </Paper>
-
-      {/* Vehicle Buttons */}
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          gap: 5,
-          mt: 8,
-          flexWrap: "wrap",
-        }}
-      >
-
-        {/* Bike */}
-        <Button
-          variant="contained"
-          color="error"
+        <Typography
           sx={{
-            width: "120px",
-            height: "120px",
+            color: "gray",
+            mt: 1,
             fontSize: "18px",
-            borderRadius: "20px",
           }}
-          onClick={() => selectVehicle("bike")}
         >
-          🏍 Bike
-        </Button>
-
-        {/* Auto */}
-        <Button
-          variant="contained"
-          color="warning"
-          sx={{
-            width: "120px",
-            height: "120px",
-            fontSize: "18px",
-            borderRadius: "20px",
-          }}
-          onClick={() => selectVehicle("auto")}
-        >
-          🛺 Auto
-        </Button>
-
-        {/* Cab */}
-        <Button
-          variant="contained"
-          color="success"
-          sx={{
-            width: "120px",
-            height: "120px",
-            fontSize: "18px",
-            borderRadius: "20px",
-          }}
-          onClick={() => selectVehicle("cab")}
-        >
-          🚗 Cab
-        </Button>
+          Smart AI Ride Booking Dashboard
+        </Typography>
 
       </Box>
 
-      {/* Driver Request */}
-      <br /><br />
-
-      <Typography>
-        If you want to become a driver and earn money
-      </Typography>
-
-      <br />
-
-      <Button
-        variant="contained"
-        onClick={requestform}
+      {/* TOP GRID */}
+      <Grid
+        container
+        spacing={4}
+        justifyContent="center"
       >
-        Request Driver
-      </Button>
 
-      {/* Offers */}
-      <Box sx={{ mt: 5 }}>
+        {/* WEATHER CARD */}
+        <Grid item xs={12} md={5}>
+
+          <Paper
+            elevation={8}
+            sx={{
+              p: 4,
+              borderRadius: 5,
+              background:
+                "rgba(255,255,255,0.7)",
+              backdropFilter: "blur(10px)",
+            }}
+          >
+
+            <Typography
+              variant="h5"
+              fontWeight="bold"
+            >
+              Live Weather
+            </Typography>
+
+            <Typography sx={{ mt: 2 }}>
+               Temperature:
+              {weather?.temperature} °C
+            </Typography>
+
+            <Typography>
+               Wind Speed:
+              {weather?.windspeed} km/h
+            </Typography>
+
+            <Typography>
+               Wind Direction:
+              {weather?.winddirection}°
+            </Typography>
+
+            <Typography>
+               Time:
+              {weather?.time}
+            </Typography>
+
+          </Paper>
+
+        </Grid>
+
+        {/* AI CARD */}
+        <Grid item xs={12} md={5}>
+
+          <Paper
+            elevation={8}
+            sx={{
+              p: 4,
+              borderRadius: 5,
+              background:
+                "rgba(255,255,255,0.7)",
+              backdropFilter: "blur(10px)",
+            }}
+          >
+
+            <Typography
+              variant="h5"
+              fontWeight="bold"
+            >
+              AI Recommendation
+            </Typography>
+
+            <Typography
+              sx={{
+                mt: 3,
+                fontSize: "20px",
+                fontWeight: "bold",
+                lineHeight: 1.8,
+              }}
+            >
+              {recommendation}
+            </Typography>
+
+          </Paper>
+
+        </Grid>
+
+      </Grid>
+
+      {/* VEHICLE SECTION */}
+      <Box sx={{ mt: 8 }}>
 
         <Typography
-          variant="h5"
+          variant="h4"
           fontWeight="bold"
+          align="center"
         >
-          🎉 Latest Offers & Events
+          Choose Your Ride
         </Typography>
+
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            gap: 5,
+            mt: 5,
+            flexWrap: "wrap",
+          }}
+        >
+
+          <Button
+            variant="contained"
+            color="error"
+            sx={{
+              width: 180,
+              height: 180,
+              fontSize: 24,
+              borderRadius: 5,
+              boxShadow: 5,
+            }}
+            onClick={() => selectVehicle("bike")}
+          >
+            BIKE
+          </Button>
+
+          <Button
+            variant="contained"
+            color="warning"
+            sx={{
+              width: 180,
+              height: 180,
+              fontSize: 24,
+              borderRadius: 5,
+              boxShadow: 5,
+            }}
+            onClick={() => selectVehicle("auto")}
+          >
+             AUTO
+          </Button>
+
+          <Button
+            variant="contained"
+            color="success"
+            sx={{
+              width: 180,
+              height: 180,
+              fontSize: 24,
+              borderRadius: 5,
+              boxShadow: 5,
+            }}
+            onClick={() => selectVehicle("cab")}
+          >
+            CAB
+          </Button>
+
+        </Box>
+
+      </Box>
+
+    <Grid
+  container
+  spacing={4}
+  sx={{ mt: 8 }}
+>
+
+  {/* 🎉 OFFERS LEFT SIDE */}
+  <Grid item xs={12} md={7}>
+
+    <Paper
+      elevation={8}
+      sx={{
+        p: 4,
+        borderRadius: 5,
+        height: "100%",
+        background:
+          "rgba(255,255,255,0.85)",
+        backdropFilter: "blur(10px)",
+      }}
+    >
+
+      <Typography
+        variant="h4"
+        fontWeight="bold"
+      >
+         Latest Offers & Events
+      </Typography>
+
+      <Box sx={{ mt: 3 }}>
 
         {offers.map((offer) => (
 
           <Paper
             key={offer._id}
+            elevation={3}
             sx={{
               p: 3,
-              mt: 2,
-              borderRadius: 3,
+              mb: 3,
+              borderRadius: 4,
+              background:
+                "linear-gradient(to right, #ffffff, #f5f7fa)",
             }}
           >
 
             <Typography
-              variant="h6"
+              variant="h5"
               fontWeight="bold"
             >
               {offer.title}
@@ -298,6 +398,68 @@ const RiderDash = () => {
         ))}
 
       </Box>
+
+    </Paper>
+
+  </Grid>
+
+  {/* 🚕 DRIVER REQUEST RIGHT SIDE */}
+  <Grid item xs={12} md={5}>
+
+    <Paper
+      elevation={8}
+      sx={{
+        p: 5,
+        borderRadius: 5,
+        textAlign: "center",
+        height: "100%",
+        background:
+          "rgba(255,255,255,0.85)",
+        backdropFilter: "blur(10px)",
+      }}
+    >
+
+      <Typography
+        variant="h4"
+        fontWeight="bold"
+      >
+        Become a Driver
+      </Typography>
+
+      <Typography
+        sx={{
+          mt: 3,
+          fontSize: "18px",
+          color: "gray",
+          lineHeight: 1.8,
+        }}
+      >
+        Join our smart AI ride platform
+        and start earning money with
+        flexible driving opportunities.
+      </Typography>
+
+      <Button
+        variant="contained"
+        sx={{
+          mt: 5,
+          px: 5,
+          py: 2,
+          borderRadius: 4,
+          fontSize: "18px",
+          fontWeight: "bold",
+          boxShadow: 5,
+        }}
+        onClick={requestform}
+      >
+        Request Driver
+      </Button>
+
+    </Paper>
+
+  </Grid>
+
+</Grid>
 
     </Box>
   );

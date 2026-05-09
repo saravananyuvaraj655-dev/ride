@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react'
 const DriverDash = () => {
 
   const [driver, setdriver] = useState(null);
-
+const[driver2,setdriver2]=useState(null);
   // 🌤 Weather State
   const [weather, setWeather] = useState(null);
 
@@ -17,11 +17,10 @@ const DriverDash = () => {
       try {
 
         const res = await axios.get(
-          "http://localhost:5001/getdetails"
-        );
-
-        console.log(res.data);
-
+          "http://localhost:5001/getdetails");
+   const res1=await axios.get("http://localhost:5001/getdriver");
+        console.log(res1.data);
+         setdriver2(res1.data);
         setdriver(res.data);
 
       } catch (err) {
@@ -94,9 +93,9 @@ useEffect(() => {
         >
           Welcome {driver?.name}
         </Typography>
- <Button variant='contained' style={{width:'40px', height:'60px', marginLeft:'400px'}}>Total Ride<br></br>
- {driver.ride}</Button>
- <Button variant='conatined' color='error'>total earnings<br></br>{DriverDash.earnings}</Button>
+ <Button variant='contained' style={{width:'60px', height:'100px', marginLeft:'400px'}}>Total Ride<br></br>
+ {driver2?.ride}</Button>
+ <Button variant='contained' color='error' style={{width:'60px',height:'100px', marginLeft:'50px'}}>total earnings<br></br>{driver2?.earnings}</Button>
         {/* 🌤 Weather Box */}
         <Paper
   elevation={5}
