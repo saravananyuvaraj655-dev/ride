@@ -4,57 +4,118 @@ import axios from "axios";
 import { useRouter } from "next/router";
 
 const RiderDash = () => {
+
   const [user, setUser] = useState(null);
+
   const [offers, setOffers] = useState([]);
-  
+
+  // 🌤 Weather State
+  const [weather, setWeather] = useState(null);
+
   const router = useRouter();
+
+  // 🔥 Get User Details
   useEffect(() => {
+
     const getLogin = async () => {
+
       try {
-        const res = await axios.get("http://localhost:5001/getdetails");
+
+        const res = await axios.get(
+          "http://localhost:5001/getdetails"
+        );
+
         console.log("API DATA:", res.data);
+
         setUser(res.data);
 
       } catch (err) {
+
         console.error("Error fetching user:", err);
+
       }
     };
 
     getLogin();
+
   }, []);
+
+  // 🌤 Get Live Weather Using GPS
   useEffect(() => {
 
-  const getOffers = async () => {
+    navigator.geolocation.getCurrentPosition(
 
-    try {
+      async (position) => {
 
-      const res = await axios.get(
-        "http://localhost:5001/getoffers"
-      );
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
 
-      setOffers(res.data);
+        console.log(lat, lon);
 
-    } catch (err) {
+        try {
 
-      console.log(err);
+          const res = await axios.get(
+            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`
+          );
 
-    }
-  };
+          console.log(res.data);
 
-  getOffers();
+          setWeather(res.data.current_weather);
 
-}, []);
+        } catch (err) {
 
-function requestform(){
-  router.push("/driverrequest");
-}
-  // 🔥 Debug user state
+          console.log(err);
+
+        }
+      },
+
+      (err) => {
+
+        console.log(err);
+
+      },
+
+      {
+        enableHighAccuracy: true,
+      }
+    );
+
+  }, []);
+
+  // 🔥 Get Offers
   useEffect(() => {
-    console.log("UPDATED USER:", user);
-  }, [user]);
 
-  // 🔥 Vehicle selection
+    const getOffers = async () => {
+
+      try {
+
+        const res = await axios.get(
+          "http://localhost:5001/getoffers"
+        );
+
+        setOffers(res.data);
+
+      } catch (err) {
+
+        console.log(err);
+
+      }
+    };
+
+    getOffers();
+
+  }, []);
+
+  // 🔥 Driver Request Page
+  function requestform() {
+
+    router.push("/driverrequest");
+
+  }
+
+  // 🔥 Vehicle Selection
   const selectVehicle = (type) => {
+
     router.push({
       pathname: "/routeform",
       query: {
@@ -64,6 +125,7 @@ function requestform(){
   };
 
   return (
+
     <Box sx={{ padding: "20px" }}>
 
       {/* Welcome */}
@@ -89,6 +151,43 @@ function requestform(){
         Choose your ride
       </Typography>
 
+      {/* 🌤 Weather Box */}
+      <Paper
+        elevation={5}
+        sx={{
+          width: "400px",
+          margin: "30px auto",
+          padding: "25px",
+          borderRadius: "20px",
+          background: "#e3f2fd",
+        }}
+      >
+
+        <Typography
+          variant="h5"
+          fontWeight="bold"
+        >
+          🌤 Live Weather
+        </Typography>
+
+        <Typography sx={{ mt: 2 }}>
+          🌡 Temperature: {weather?.temperature} °C
+        </Typography>
+
+        <Typography>
+          🌬 Wind Speed: {weather?.windspeed} km/h
+        </Typography>
+
+        <Typography>
+          🧭 Wind Direction: {weather?.winddirection}°
+        </Typography>
+
+        <Typography>
+          ⏰ Time: {weather?.time}
+        </Typography>
+
+      </Paper>
+
       {/* Vehicle Buttons */}
       <Box
         sx={{
@@ -99,6 +198,7 @@ function requestform(){
           flexWrap: "wrap",
         }}
       >
+
         {/* Bike */}
         <Button
           variant="contained"
@@ -125,7 +225,10 @@ function requestform(){
             borderRadius: "20px",
           }}
           onClick={() => selectVehicle("auto")}
-        >🛺 Auto</Button>
+        >
+          🛺 Auto
+        </Button>
+
         {/* Cab */}
         <Button
           variant="contained"
@@ -135,47 +238,66 @@ function requestform(){
             height: "120px",
             fontSize: "18px",
             borderRadius: "20px",
-          }}onClick={() => selectVehicle("cab")}> 🚗 Cab</Button>
+          }}
+          onClick={() => selectVehicle("cab")}
+        >
+          🚗 Cab
+        </Button>
+
       </Box>
-   <br></br><br></br>
-   <Typography>If you want to become a driver and earn money </Typography><br></br>
-   <Button variant="contained" onClick={requestform}>Request Driver</Button>
 
-   <Box sx={{ mt: 5 }}>
+      {/* Driver Request */}
+      <br /><br />
 
-  <Typography
-    variant="h5"
-    fontWeight="bold"
-  >
-    🎉 Latest Offers & Events
-  </Typography>
+      <Typography>
+        If you want to become a driver and earn money
+      </Typography>
 
-  {offers.map((offer) => (
+      <br />
 
-    <Paper
-      key={offer._id}
-      sx={{
-        p: 3,
-        mt: 2,
-        borderRadius: 3,
-      }}
-    >
-
-      <Typography
-        variant="h6"
-        fontWeight="bold"
+      <Button
+        variant="contained"
+        onClick={requestform}
       >
-        {offer.title}
-      </Typography>
+        Request Driver
+      </Button>
 
-      <Typography sx={{ mt: 1 }}>
-        {offer.description}
-      </Typography>
+      {/* Offers */}
+      <Box sx={{ mt: 5 }}>
 
-    </Paper>
-  ))}
+        <Typography
+          variant="h5"
+          fontWeight="bold"
+        >
+          🎉 Latest Offers & Events
+        </Typography>
 
-</Box>
+        {offers.map((offer) => (
+
+          <Paper
+            key={offer._id}
+            sx={{
+              p: 3,
+              mt: 2,
+              borderRadius: 3,
+            }}
+          >
+
+            <Typography
+              variant="h6"
+              fontWeight="bold"
+            >
+              {offer.title}
+            </Typography>
+
+            <Typography sx={{ mt: 1 }}>
+              {offer.description}
+            </Typography>
+
+          </Paper>
+        ))}
+
+      </Box>
 
     </Box>
   );
