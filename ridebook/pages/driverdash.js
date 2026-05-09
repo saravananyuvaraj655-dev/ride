@@ -1,4 +1,4 @@
-import { Box, Typography, Paper } from '@mui/material'
+import { Box, Typography, Paper, Button } from '@mui/material'
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 
@@ -94,7 +94,9 @@ useEffect(() => {
         >
           Welcome {driver?.name}
         </Typography>
-
+ <Button variant='contained' style={{width:'40px', height:'60px', marginLeft:'400px'}}>Total Ride<br></br>
+ {driver.ride}</Button>
+ <Button variant='conatined' color='error'>total earnings<br></br>{DriverDash.earnings}</Button>
         {/* 🌤 Weather Box */}
         <Paper
   elevation={5}

@@ -30,11 +30,13 @@ const riderSchema = new mongoose.Schema({
 const Rider = mongoose.model("Rider", riderSchema);
 
 const driverSchema = new mongoose.Schema({
-   customId:String,
+  customId: String,
   email: String,
   phone: Number,
   vehicleType: String,
   license: String,
+  ride: { type: Number, default: 0,},
+  earnings: { type: Number, default: 0,},
 });
 const Driver = mongoose.model("Driver", driverSchema);
 
