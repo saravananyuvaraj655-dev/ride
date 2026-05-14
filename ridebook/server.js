@@ -50,6 +50,18 @@ const driverRequestSchema = new mongoose.Schema({
 });
 const Driverrequest = mongoose.model("Driverrequest", driverRequestSchema);
 
+const rideLocationSchema = new mongoose.Schema({
+  pickup: String,
+  drop: String,
+  pickupLat: Number,
+  pickupLng: Number,
+  dropLat: Number,
+  dropLng: Number,
+  vehicle: String,
+  time: {  type: Date, default: Date.now,},
+});
+const RideLocation = mongoose.model("RideLocation",rideLocationSchema);
+
 const offerSchema = new mongoose.Schema({
   title: String,
   description: String,
@@ -86,10 +98,8 @@ app.post("/signup", async (req, res) => {
       return res.status(400).json({ message: "User already exists ❌" });
     }
 
-    // 🔥 Generate custom ID
     const customId = generateId(role);
 
-    // 🔥 Save in User
     const newUser = await User.create({
       customId:customId,
       name,
@@ -101,28 +111,11 @@ app.post("/signup", async (req, res) => {
     console.log(customId);
     // 🔥 Save role-based
     if (role === "customer") {
-      await Rider.create({
-        customId,
-        email,
-        phone,
-      });
-    }
+      await Rider.create({  customId,   email,  phone,}); }
 
     if (role === "driver") {
-      await Driver.create({
-        customId,
-        email,
-        phone,
-        vehicleType,
-        license,
-      });
-    }
-
-    await LoginLog.create({
-        customId,
-        email,
-        role
-      });
+      await Driver.create({ customId,  email, phone, vehicleType, license,});}
+    await LoginLog.create({customId,  email,role});
 
     res.json({
       message: "Signup successful ✅",
@@ -341,6 +334,27 @@ app.post("/rejectdriver/:id", async (req, res) => {
 
     res.status(500).json({
       message: "Reject failed",
+    });
+
+  }
+});
+
+app.post("/saveride", async (req, res) => {
+
+  try {
+
+    await RideLocation.create(req.body);
+
+    res.json({
+      message: "Ride saved successfully",
+    });
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      message: "Save failed",
     });
 
   }

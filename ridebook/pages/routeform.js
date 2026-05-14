@@ -2,6 +2,7 @@ import { Box,Button, TextField, Typography, Paper,List,ListItem,} from "@mui/mat
 import { useState, useRef } from "react";
 import { useRouter } from "next/router";
 import { searchPlaces } from "../utils/searchPlaces";
+import axios from "axios";
 const RouteForm = () => {
  const router = useRouter();
 const { vehicle } = router.query;
@@ -139,6 +140,27 @@ const handlePickupChange = (value) => {
   const handleSubmit = async () => {
   let finalPickup = pickupCoords;
   let finalDrop = dropCoords;
+
+  await axios.post(
+  "http://localhost:5001/saveride",
+  {
+
+    pickup: finalPickup.name,
+
+    drop: finalDrop.name,
+
+    pickupLat: finalPickup.lat,
+
+    pickupLng: finalPickup.lng,
+
+    dropLat: finalDrop.lat,
+
+    dropLng: finalDrop.lng,
+
+    vehicle: vehicle,
+
+  }
+);
 
   // 🔥 If GPS already selected → DO NOT search again
   if (!finalPickup && pickup !== "Current Location") {
