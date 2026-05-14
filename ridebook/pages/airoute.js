@@ -13,7 +13,10 @@ function BottomPanel({ bestRoute, vehicle }) {
 
   const distance = (bestRoute.distance / 1000).toFixed(2);
   const duration = Math.ceil(bestRoute.duration / 60);
-
+const ridebook=async(e)=>{
+     const res=await axios.post("http://localhost:5001/ridebook",{distance,vehicle});
+     alert(res.data);
+   }
   // 🔥 Price per KM
   let rate = 8;
 
@@ -31,9 +34,7 @@ function BottomPanel({ bestRoute, vehicle }) {
       <p><strong>ETA:</strong> {duration} min</p>
       <p><strong>Price:</strong> ₹{price}</p>
 
-      <button style={styles.button}>
-        Book {vehicle}
-      </button>
+      <button style={styles.button} onClick={ridebook}>Book {vehicle}</button>
     </div>
   );
 }

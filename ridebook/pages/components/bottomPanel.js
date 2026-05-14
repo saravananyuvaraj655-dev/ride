@@ -5,10 +5,7 @@ export default function BottomPanel({ bestRoute }) {
 
   const distance = (bestRoute.distance / 1000).toFixed(2);
   const duration = Math.ceil(bestRoute.duration / 60);
-   const ridebook=async(e)=>{
-     const res=await axios.post("http://localhost:5001/ridebook",);
-     alert(res.data);
-   }
+   
   return (
     <div style={styles.container}>
       <h3>⭐ AI Recommended Route</h3>
