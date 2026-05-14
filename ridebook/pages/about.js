@@ -40,7 +40,7 @@ const About = () => {
           }}
         >
           <Typography variant="h3" fontWeight="bold">
-            🚕 About Ride Booking App
+            About Ride Booking App
           </Typography>
 
           <Typography sx={{ mt: 2, fontSize: "18px", opacity: 0.95 }}>
@@ -49,7 +49,6 @@ const About = () => {
         </Box>
 
         <Box sx={{ p: 5 }}>
-          {/* Intro */}
           <Typography
             variant="h5"
             fontWeight="bold"
@@ -74,8 +73,6 @@ const About = () => {
           </Typography>
 
           <Divider sx={{ my: 5 }} />
-
-          {/* Feature Cards */}
           <Typography
             variant="h5"
             fontWeight="bold"

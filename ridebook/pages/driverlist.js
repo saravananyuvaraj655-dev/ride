@@ -32,7 +32,7 @@ const DriverList = () => {
     getDrivers();
   }, []);
 
-  // Search
+
   const filteredDrivers = drivers.filter((driver) => {
     const text = search.toLowerCase();
 
