@@ -33,7 +33,7 @@ const[driver2,setdriver2]=useState(null);
 
   }, []);
 
-  // 🌤 Get Live Weather Using GPS
+
 useEffect(() => {
 
   navigator.geolocation.getCurrentPosition(

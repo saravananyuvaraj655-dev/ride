@@ -1,12 +1,4 @@
-import {
-  Box,
-  Button,
-  TextField,
-  Typography,
-  Paper,
-  List,
-  ListItem,
-} from "@mui/material";
+import { Box,Button, TextField, Typography, Paper,List,ListItem,} from "@mui/material";
 import { useState, useRef } from "react";
 import { useRouter } from "next/router";
 import { searchPlaces } from "../utils/searchPlaces";
@@ -79,8 +71,6 @@ const handlePickupChange = (value) => {
 
       console.log("GPS:", lat, lng);
       console.log("Accuracy:", accuracy);
-
-      // 🚨 If accuracy is poor (>1000m), warn user
       if (accuracy > 1000) {
         alert("Low GPS accuracy ⚠️ Please turn on high accuracy location");
       }
@@ -193,7 +183,7 @@ const handlePickupChange = (value) => {
 >
    Use Current Location
 </Button>
-        {/* Pickup */}
+      
         <TextField
           fullWidth
           label="Start Location"
