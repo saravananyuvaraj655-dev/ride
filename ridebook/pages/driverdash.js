@@ -6,10 +6,9 @@ const DriverDash = () => {
 
   const [driver, setdriver] = useState(null);
 const[driver2,setdriver2]=useState(null);
-  // 🌤 Weather State
+
   const [weather, setWeather] = useState(null);
 
-  // 🔥 Get Driver Details
   useEffect(() => {
 
     const getLogin = async () => {
