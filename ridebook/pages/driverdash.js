@@ -1,4 +1,4 @@
-import { Box, Typography, Paper, Button } from '@mui/material'
+import { Box, Typography, Paper, Button, Card, CardContent } from '@mui/material'
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 
@@ -18,6 +18,7 @@ const[ride,setride]=useState(null);
    const res2=await axios.get("http://localhost:5001/getriderequest")
          setdriver2(res1.data);
         setdriver(res.data);
+        console.log(res2.data);
         setride(res2.data);
       } catch (err) {
         console.error("Error fetching user:", err);
@@ -125,7 +126,103 @@ useEffect(() => {
 </Paper>
 
 <Box>
+<Box sx={{ mt: 6, px: 4 }}>
 
+  <Typography
+    variant="h5"
+    fontWeight="bold"
+    sx={{ mb: 4 }}
+  >
+    🚖 Rider Requests
+  </Typography>
+
+  <Box
+    sx={{
+      display: "flex",
+      flexWrap: "wrap",
+      gap: 4,
+      justifyContent: "center",
+    }}
+  >
+
+    {ride?.map((item, index) => (
+
+      <Card
+        key={index}
+        elevation={6}
+        sx={{
+          width: "350px",
+          borderRadius: "20px",
+          background:
+            "linear-gradient(to right, #ffffff, #f5f7fa)",
+        }}
+      >
+
+        <CardContent>
+
+          {/* Rider ID */}
+          <Typography
+            variant="h6"
+            fontWeight="bold"
+          >
+            👤 {item.customId}
+          </Typography>
+      <Typography sx={{ mt: 2 }}>
+            name:
+            <b> {item.name}</b>
+          </Typography>
+          <Typography sx={{ mt: 2 }}>
+            Pickup:
+            <b> {item.pickup}</b>
+          </Typography>
+
+          {/* Drop */}
+          <Typography sx={{ mt: 1 }}>
+             Drop:
+            <b> {item.drop}</b>
+          </Typography>
+
+          {/* Vehicle */}
+          <Typography sx={{ mt: 1 }}>
+             Vehicle:
+            <b> {item.vehicle}</b>
+          </Typography>
+
+          {/* Price */}
+          <Typography sx={{ mt: 1 }}>
+             Price:
+            <b> ₹ {item.price}</b>
+          </Typography>
+
+          {/* Distance */}
+          <Typography sx={{ mt: 1 }}>
+            Distance:
+            <b> {item.distance} km</b>
+          </Typography>
+
+          {/* Button */}
+          <Button
+            variant="contained"
+            color="success"
+            fullWidth
+            sx={{
+              mt: 3,
+              borderRadius: "12px",
+              fontWeight: "bold",
+            }}
+          >
+            Accept Ride
+          </Button>
+
+        </CardContent>
+
+      </Card>
+
+    ))}
+
+  </Box>
+
+</Box>
 </Box>
       </Box>
 
