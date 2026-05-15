@@ -62,6 +62,30 @@ const rideLocationSchema = new mongoose.Schema({
 });
 const RideLocation = mongoose.model("RideLocation",rideLocationSchema);
 
+const ridedeatilsschema = new mongoose.Schema({
+
+  customId: String,
+  name:String,
+  phone: Number,
+
+  pickup: String,
+
+  drop: String,
+
+  vehicle: String,
+
+  price: Number,
+
+  distance: Number,
+
+  time: {
+    type: Date,
+    default: Date.now,
+  },
+
+});
+const RideDetails=mongoose.model("RideDetails",ridedeatilsschema);
+
 const offerSchema = new mongoose.Schema({
   title: String,
   description: String,
@@ -360,9 +384,67 @@ app.post("/saveride", async (req, res) => {
   }
 });
 
-app.post("/ridebook",async(req,res)=>{
-  
-})
+app.post("/ridebook", async (req, res) => {
+
+  try {
+
+    const {
+      distance,
+      vehicle,
+      price
+    } = req.body;
+
+    // 🔥 Latest Logged User
+    const details = await LoginLog
+      .findOne()
+      .sort({ _id: -1 });
+
+    // 🔥 Find Rider
+    const rider = await User.findOne({
+      customId: details.customId
+    });
+
+    // 🔥 Latest Ride Location
+    const ridedetails = await RideLocation
+      .findOne()
+      .sort({ _id: -1 });
+
+    // 🔥 Save Ride
+    await RideDetails.create({
+
+      customId: rider.customId,
+
+      name: rider.name,
+
+      phone: rider.phone,
+
+      pickup: ridedetails.pickup,
+
+      drop: ridedetails.drop,
+
+      vehicle: vehicle,
+
+      price: price,
+
+      distance: distance,
+
+    });
+
+    return res.json({
+      message: "Ride Booked Successfully ✅",
+    });
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      message: "Ride Booking Failed ❌",
+    });
+
+  }
+});
+
 app.post("/postoffer", async (req, res) => {
 
   try {

@@ -13,11 +13,7 @@ function BottomPanel({ bestRoute, vehicle }) {
 
   const distance = (bestRoute.distance / 1000).toFixed(2);
   const duration = Math.ceil(bestRoute.duration / 60);
-const ridebook=async(e)=>{
-     const res=await axios.post("http://localhost:5001/ridebook",{distance,vehicle});
-     alert(res.data);
-   }
-  // 🔥 Price per KM
+
   let rate = 8;
 
   if (vehicle === "auto") rate = 12;
@@ -25,6 +21,27 @@ const ridebook=async(e)=>{
 
   const price = Math.round(distance * rate);
 
+  const ridebook=async(e)=>{
+  try {
+
+    const res = await axios.post(
+      "http://localhost:5001/ridebook",
+      {
+        distance,
+        vehicle,
+        price,
+      }
+    );
+
+    alert(res.data.message);
+  router.push("/rideload");
+  } catch (err) {
+
+    console.log(err);
+
+  }
+};
+   
   return (
     <div style={styles.container}>
       <h2>🚕 Ride Details</h2>
