@@ -84,10 +84,11 @@ useEffect(() => {
           }}
         >
           Welcome {driver?.name}
-        </Typography>
- <Button variant='contained' style={{width:'60px', height:'100px', marginLeft:'400px'}}>Total Ride<br></br>
+        </Typography><br></br><br></br>
+ <Button variant='contained' style={{width:'150px', height:'150px', marginLeft:'350px'}}>Total Ride<br></br>
  {driver2?.ride}</Button>
- <Button variant='contained' color='error' style={{width:'60px',height:'100px', marginLeft:'50px'}}>total earnings<br></br>{driver2?.earnings}</Button>
+ <Button variant='contained' color='error' style={{width:'150px',height:'150px', marginLeft:'50px'}}>total earnings<br></br>{driver2?.earnings}</Button>
+ <Button variant='contained' color='success' style={{width:'150px',height:'150px', marginLeft:'50px'}}>Todays Requests<br></br>{ride?.length || 0}</Button>
         {/* 🌤 Weather Box */}
         <Paper
   elevation={5}
