@@ -6,33 +6,25 @@ const DriverDash = () => {
 
   const [driver, setdriver] = useState(null);
 const[driver2,setdriver2]=useState(null);
-
+const[ride,setride]=useState(null);
   const [weather, setWeather] = useState(null);
 
   useEffect(() => {
-
     const getLogin = async () => {
-
       try {
-
         const res = await axios.get(
           "http://localhost:5001/getdetails");
    const res1=await axios.get("http://localhost:5001/getdriver");
-        console.log(res1.data);
+   const res2=await axios.get("http://localhost:5001/getriderequest")
          setdriver2(res1.data);
         setdriver(res.data);
-
+        setride(res2.data);
       } catch (err) {
-
         console.error("Error fetching user:", err);
-
       }
     };
-
     getLogin();
-
   }, []);
-
 
 useEffect(() => {
 
@@ -131,6 +123,10 @@ useEffect(() => {
   </Typography>
 
 </Paper>
+
+<Box>
+
+</Box>
       </Box>
 
     </div>

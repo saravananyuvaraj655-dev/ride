@@ -77,7 +77,10 @@ const ridedeatilsschema = new mongoose.Schema({
   price: Number,
 
   distance: Number,
-
+  status:{
+    type: String,
+    default: 'Pending',
+  },
   time: {
     type: Date,
     default: Date.now,
@@ -445,6 +448,10 @@ app.post("/ridebook", async (req, res) => {
   }
 });
 
+app.get("/getriderequest",async(req,res)=>{
+ const rides=await RideDetails.find({status:'Pending'});
+ return res.json(rides);
+})
 app.post("/postoffer", async (req, res) => {
 
   try {
