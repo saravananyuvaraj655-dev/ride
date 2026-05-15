@@ -133,7 +133,7 @@ useEffect(() => {
     fontWeight="bold"
     sx={{ mb: 4 }}
   >
-    🚖 Rider Requests
+    Today's Requests
   </Typography>
 
   <Box
@@ -141,7 +141,7 @@ useEffect(() => {
       display: "flex",
       flexWrap: "wrap",
       gap: 4,
-      justifyContent: "center",
+     
     }}
   >
 
@@ -204,7 +204,7 @@ useEffect(() => {
           <Button
             variant="contained"
             color="success"
-            fullWidth
+           
             sx={{
               mt: 3,
               borderRadius: "12px",
@@ -212,6 +212,18 @@ useEffect(() => {
             }}
           >
             Accept Ride
+          </Button>
+           <Button
+            variant="contained"
+            color="error"
+            sx={{
+              mt: 3,
+              borderRadius: "12px",
+              fontWeight: "bold",
+              marginLeft:'30px'
+            }}
+          >
+            Reject Ride
           </Button>
 
         </CardContent>
