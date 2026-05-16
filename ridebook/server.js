@@ -380,26 +380,18 @@ app.post("/rejectdriver/:id", async (req, res) => {
 });
 
 app.post("/saveride", async (req, res) => {
-
   try {
-
     await RideLocation.create(req.body);
-
     res.json({
       message: "Ride saved successfully",
     });
-
   } catch (err) {
-
     console.log(err);
-
     res.status(500).json({
       message: "Save failed",
     });
-
   }
 });
-
 const generateRideId = () => {
 
   const random = Math.random()
@@ -411,20 +403,16 @@ const generateRideId = () => {
 };
 
 app.post("/ridebook", async (req, res) => {
-
   try {
-
     const {
       distance,
       vehicle,
       price
     } = req.body;
-
     // 🔥 Latest Logged User
     const details = await LoginLog
       .findOne()
       .sort({ _id: -1 });
-
     // 🔥 Find Rider
     const rider = await User.findOne({
       customId: details.customId
@@ -491,19 +479,14 @@ app.post("/Acceptride", async (req, res) => {
       });
 
     }
-
     res.json({
       message: "Ride Accepted ✅",
     });
-
   } catch (err) {
-
     console.log(err);
-
     res.status(500).json({
       message: "Server Error",
     });
-
   }
 });
 app.post("/postoffer", async (req, res) => {
