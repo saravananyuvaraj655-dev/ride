@@ -27,10 +27,27 @@ const[ride,setride]=useState(null);
     getLogin();
   }, []);
 
-  const accept=async(rid)=>{
-    const res=await axios.post("http://localhost:5001/Acceptride",rid);
-    alert(rid);
+ const accept = async (rid) => {
+
+  try {
+    console.log(rid)
+    const res = await axios.post(
+      "http://localhost:5001/Acceptride",
+      {
+  rideId: rid});
+    alert(res.data.message);
+
+    // 🔥 Remove accepted ride instantly
+    setride((prev) =>
+      prev.filter((item) => item.rideId !== rid)
+    );
+
+  } catch (err) {
+
+    console.log(err);
+
   }
+};
 useEffect(() => {
 
   navigator.geolocation.getCurrentPosition(
@@ -209,7 +226,7 @@ useEffect(() => {
           <Button
             variant="contained"
             color="success"
-            onClick={accept(item.rideId)}
+           onClick={() => accept(item.rideId)}
             sx={{
               mt: 3,
               borderRadius: "12px",
@@ -225,20 +242,12 @@ useEffect(() => {
               mt: 3,
               borderRadius: "12px",
               fontWeight: "bold",
-              marginLeft:'30px'
-            }}
-          >
-            Reject Ride
-          </Button>
-
+              marginLeft:'30px'}}>
+            Reject Ride  </Button>
         </CardContent>
-
       </Card>
-
     ))}
-
   </Box>
-
 </Box>
 </Box>
       </Box>

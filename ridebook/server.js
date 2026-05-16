@@ -78,6 +78,7 @@ const ridedeatilsschema = new mongoose.Schema({
 const RideDetails=mongoose.model("RideDetails",ridedeatilsschema);
 
 const ongoingride=new mongoose.Schema({
+  rideId:String,
    riderId:String,
    driverId:String,
    pickup:String,
@@ -462,11 +463,49 @@ app.get("/getriderequest",async(req,res)=>{
  return res.json(rides);
 })
 
-app.post("/Acceptride",async(req,res)=>{
-  const riderId=req.body;
-  console.log(riderId);
-  
-})
+app.post("/Acceptride", async (req, res) => {
+
+  try {
+
+    const { rideId } = req.body;
+
+    console.log(rideId);
+
+    const ride = await RideDetails.findOne({
+      rideId: rideId,
+    });
+     const driver = await driverLoginLog .findOne().sort({ _id: -1 });
+     await OngoingRide.create({
+      rideId:rideId,
+   riderId:ride.customId,
+   driverId:driver.driverId,
+   pickup:ride.pickup,
+   drop:ride.drop,
+    });
+   ride.status="approved";
+   await ride.save();
+    if (!ride) {
+
+      return res.status(404).json({
+        message: "Ride not found",
+      });
+
+    }
+
+    res.json({
+      message: "Ride Accepted ✅",
+    });
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      message: "Server Error",
+    });
+
+  }
+});
 app.post("/postoffer", async (req, res) => {
 
   try {
