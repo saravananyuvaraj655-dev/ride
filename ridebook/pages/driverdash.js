@@ -27,6 +27,10 @@ const[ride,setride]=useState(null);
     getLogin();
   }, []);
 
+  const accept=async(rid)=>{
+    const res=await axios.post("http://localhost:5001/Acceptride",rid);
+    alert(rid);
+  }
 useEffect(() => {
 
   navigator.geolocation.getCurrentPosition(
@@ -205,7 +209,7 @@ useEffect(() => {
           <Button
             variant="contained"
             color="success"
-           
+            onClick={accept(item.rideId)}
             sx={{
               mt: 3,
               borderRadius: "12px",

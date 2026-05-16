@@ -63,31 +63,35 @@ const rideLocationSchema = new mongoose.Schema({
 const RideLocation = mongoose.model("RideLocation",rideLocationSchema);
 
 const ridedeatilsschema = new mongoose.Schema({
-
+  rideId:String,
   customId: String,
   name:String,
   phone: Number,
-
   pickup: String,
-
   drop: String,
-
   vehicle: String,
-
   price: Number,
-
   distance: Number,
-  status:{
-    type: String,
-    default: 'Pending',
-  },
-  time: {
-    type: Date,
-    default: Date.now,
-  },
-
+  status:{ type: String, default: 'Pending',},
+  time: { type: Date,default: Date.now,},
 });
 const RideDetails=mongoose.model("RideDetails",ridedeatilsschema);
+
+const ongoingride=new mongoose.Schema({
+   riderId:String,
+   driverId:String,
+   pickup:String,
+   drop:String,
+   status:{type:String,default:'Not Completed'}
+});
+const OngoingRide=mongoose.model("OngoingRide",ongoingride);
+
+const driverLoginLogschema=new mongoose.Schema({
+  driverId:String,
+  email:String,
+  phone:Number
+})
+const driverLoginLog=mongoose.model("driverLoginLog",driverLoginLogschema);
 
 const offerSchema = new mongoose.Schema({
   title: String,
@@ -97,7 +101,6 @@ const offerSchema = new mongoose.Schema({
     default: Date.now,
   },
 });
-
 const Offer = mongoose.model("Offer", offerSchema);
 
 const loginlog=new mongoose.Schema({
@@ -138,11 +141,13 @@ app.post("/signup", async (req, res) => {
     console.log(customId);
     // 🔥 Save role-based
     if (role === "customer") {
-      await Rider.create({  customId,   email,  phone,}); }
+      await Rider.create({  customId,   email,  phone,}); 
+    await LoginLog.create({customId,  email,role})}
 
     if (role === "driver") {
-      await Driver.create({ customId,  email, phone, vehicleType, license,});}
-    await LoginLog.create({customId,  email,role});
+      await Driver.create({ customId,  email, phone, vehicleType, license,});
+    await driverLoginLog.create({driverId:customId,email,phone})}
+
 
     res.json({
       message: "Signup successful ✅",
@@ -170,11 +175,18 @@ app.post("/login", async (req, res) => {
     if (user.password !== password) {
       return res.status(400).json({ message: "Invalid password ❌" });
     }
+    if(user.role=="driver"){
+      await driverLoginLog.create({
+        driverId:user.customId,
+        email,
+        phone:user.phone,
+      })
+    }else{
     await LoginLog.create({
         customId:user.customId,
         email,
         role:user.role
-      });
+      });}
     res.json({
       message: "Login successful ✅",
       user: {
@@ -387,6 +399,16 @@ app.post("/saveride", async (req, res) => {
   }
 });
 
+const generateRideId = () => {
+
+  const random = Math.random()
+    .toString(36)
+    .substring(2, 8)
+    .toUpperCase();
+
+  return `RIDE-${random}`;
+};
+
 app.post("/ridebook", async (req, res) => {
 
   try {
@@ -411,46 +433,39 @@ app.post("/ridebook", async (req, res) => {
     const ridedetails = await RideLocation
       .findOne()
       .sort({ _id: -1 });
-
+   const rideId = generateRideId();
     // 🔥 Save Ride
     await RideDetails.create({
-
+      rideId,
       customId: rider.customId,
-
       name: rider.name,
-
       phone: rider.phone,
-
       pickup: ridedetails.pickup,
-
       drop: ridedetails.drop,
-
       vehicle: vehicle,
-
       price: price,
-
       distance: distance,
-
     });
-
     return res.json({
       message: "Ride Booked Successfully ✅",
     });
-
   } catch (err) {
-
     console.log(err);
-
     res.status(500).json({
       message: "Ride Booking Failed ❌",
     });
-
   }
 });
 
 app.get("/getriderequest",async(req,res)=>{
  const rides=await RideDetails.find({status:'Pending'});
  return res.json(rides);
+})
+
+app.post("/Acceptride",async(req,res)=>{
+  const riderId=req.body;
+  console.log(riderId);
+  
 })
 app.post("/postoffer", async (req, res) => {
 
