@@ -435,6 +435,7 @@ app.post("/ridebook", async (req, res) => {
       price: price,
       distance: distance,
     });
+    console.log(rideId);
    return res.json({
   message: "Ride Booked Successfully ✅",
   rideId: rideId,

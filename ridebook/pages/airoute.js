@@ -34,6 +34,7 @@ function BottomPanel({  bestRoute, vehicle,router}) {
     );
 
     alert(res.data.message);
+    alert(res.data.rideId);
   router.push({
   pathname: "/loadingpage",
   query: {
