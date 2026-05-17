@@ -8,7 +8,7 @@ const MapView = dynamic(() => import("./components/mapview"), {
 });
 
 // 🔥 Bottom Panel with Price
-function BottomPanel({ bestRoute, vehicle }) {
+function BottomPanel({  bestRoute, vehicle,router}) {
   if (!bestRoute) return null;
 
   const distance = (bestRoute.distance / 1000).toFixed(2);
@@ -34,7 +34,12 @@ function BottomPanel({ bestRoute, vehicle }) {
     );
 
     alert(res.data.message);
-  router.push("/rideload");
+  router.push({
+  pathname: "/loadingpage",
+  query: {
+    rideId: res.data.rideId
+  },
+});
   } catch (err) {
 
     console.log(err);
@@ -119,11 +124,10 @@ export default function RiderDashboard() {
         drop={drop || { lat: 11.1271, lng: 78.6569 }}
       />
 
-      {/* Bottom Price Panel */}
-      <BottomPanel
-        bestRoute={bestRoute}
-        vehicle={vehicle}
-      />
+     <BottomPanel
+  bestRoute={bestRoute}
+  vehicle={vehicle}
+  router={router}/>
 
     </div>
   );

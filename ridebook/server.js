@@ -435,9 +435,10 @@ app.post("/ridebook", async (req, res) => {
       price: price,
       distance: distance,
     });
-    return res.json({
-      message: "Ride Booked Successfully ✅",
-    });
+   return res.json({
+  message: "Ride Booked Successfully ✅",
+  rideId: rideId,
+});
   } catch (err) {
     console.log(err);
     res.status(500).json({
@@ -450,6 +451,66 @@ app.get("/getriderequest",async(req,res)=>{
  const rides=await RideDetails.find({status:'Pending'});
  return res.json(rides);
 })
+
+
+app.get("/checkride/:rideId", async (req, res) => {
+
+  try {
+
+    const ride = await RideDetails.findOne({
+      rideId: req.params.rideId,
+    });
+
+    if (!ride) {
+
+      return res.status(404).json({
+        message: "Ride not found",
+      });
+
+    }
+
+    // 🔥 If accepted
+    if (ride.status === "approved") {
+
+      const ongoing = await ongoingride.findOne({
+        rideId: ride.rideId,
+      });
+
+      const driver = await Driver.findOne({
+        customId: ongoing.driverId,
+      });
+
+      return res.json({
+
+        success: true,
+
+        status: "approved",
+
+        captain: driver?.name || "Driver",
+
+      });
+    }
+
+    // 🔥 Still pending
+    res.json({
+
+      success: true,
+
+      status: "pending",
+
+    });
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      message: "Server error",
+    });
+
+  }
+});
+
 
 app.post("/Acceptride", async (req, res) => {
 
