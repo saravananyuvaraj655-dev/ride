@@ -1,6 +1,7 @@
 import { Box, Typography, Paper, Button, Card, CardContent } from '@mui/material'
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
+import Footer from './components/Footer';
 
 const DriverDash = () => {
 
@@ -251,7 +252,7 @@ useEffect(() => {
 </Box>
 </Box>
       </Box>
-
+<Footer/>
     </div>
   )
 }

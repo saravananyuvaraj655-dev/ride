@@ -5,6 +5,7 @@ import {Button,Typography,Box,Table,TableBody,
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
+import Footer from "./components/Footer";
 const AdminDash = () => {
 
   const [rider, setRider] = useState(0);
@@ -299,6 +300,7 @@ const [description, setDescription] = useState("");
   </Button>
 
 </Box>
+<Footer/>
     </Box>
   );
 };

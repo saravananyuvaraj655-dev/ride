@@ -9,6 +9,7 @@ import {
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/router";
+import Footer from "./components/Footer";
 
 const RiderDash = () => {
 
@@ -460,7 +461,7 @@ const RiderDash = () => {
   </Grid>
 
 </Grid>
-
+<Footer/>
     </Box>
   );
 };
