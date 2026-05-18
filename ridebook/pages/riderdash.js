@@ -50,12 +50,8 @@ const DrawerList = (
         mt: 3,
         mb: 3,
       }}
-    >
-      🚖 RideGo
-    </Typography>
-
+    >  RideGo</Typography>
     <List>
-
       <ListItem disablePadding>
         <ListItemButton>
           <ListItemText primary="Home" />
@@ -63,14 +59,22 @@ const DrawerList = (
       </ListItem>
 
       <ListItem disablePadding>
-     
              <ListItemButton
                onClick={() =>
-                 router.push("/riderlist")
-               }
+                 router.push("/about")}
              >
                <ListItemText
-                 primary="riderList"
+                 primary="About"
+               />
+             </ListItemButton>
+           </ListItem>
+           <ListItem disablePadding>
+             <ListItemButton
+               onClick={() =>
+                 router.push("/profile")}
+             >
+               <ListItemText
+                 primary="profile"
                />
              </ListItemButton>
            </ListItem>
@@ -78,9 +82,7 @@ const DrawerList = (
      
              <ListItemButton
                onClick={() =>
-                 router.push("/")
-               }
-             >
+                 router.push("/") }>
                <ListItemText
                  primary="logout"
                />

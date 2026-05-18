@@ -111,6 +111,13 @@ const loginlog=new mongoose.Schema({
 })
 const LoginLog=mongoose.model("LoginLog",loginlog);
 
+const commonloginlog=new mongoose.Schema({
+    customId:String,
+  email: String,
+  role: String,
+})
+const CommonLoginLog=mongoose.model("CommonLoginLog",commonloginlog);
+
 
 const generateId = (role) => {
   const prefix = role === "driver" ? "DRIVER" : "RIDER";
@@ -140,6 +147,10 @@ app.post("/signup", async (req, res) => {
       role,
     });
     console.log(customId);
+     await CommonLoginLog.create({
+      customId:customId,
+        email,
+        role:role})
     // 🔥 Save role-based
     if (role === "customer") {
       await Rider.create({  customId,   email,  phone,}); 
@@ -176,6 +187,11 @@ app.post("/login", async (req, res) => {
     if (user.password !== password) {
       return res.status(400).json({ message: "Invalid password ❌" });
     }
+    await CommonLoginLog.create({
+      customId:user.customId,
+        email,
+        role:user.role
+    })
     if(user.role=="driver"){
       await driverLoginLog.create({
         driverId:user.customId,
@@ -201,6 +217,50 @@ app.post("/login", async (req, res) => {
   } catch (err) {
     console.error("Login error:", err.message);
     res.status(500).json({ message: "Login failed ❌" });
+  }
+});
+
+app.get("/getprofile", async (req, res) => {
+
+  try {
+
+    // 🔥 Latest Login
+    const login =
+      await CommonLoginLog.findOne()
+      .sort({ _id: -1 });
+console.log(login);
+    if (!login) {
+
+      return res.json({
+        message: "No Login Found",
+      });
+
+    }
+
+    // 🔥 Find User Details
+    const user =
+      await User.findOne({
+        customId: login.customId,
+      });
+
+    if (!user) {
+
+      return res.json({
+        message: "User Not Found",
+      });
+
+    }
+
+    res.json(user);
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      message: "Server Error",
+    });
+
   }
 });
 

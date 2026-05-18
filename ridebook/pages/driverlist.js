@@ -13,11 +13,12 @@ import {
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useRouter } from "next/router";
 
 const DriverList = () => {
   const [drivers, setDrivers] = useState([]);
   const [search, setSearch] = useState("");
-
+  const router=useRouter();
   // Fetch Drivers
   useEffect(() => {
     const getDrivers = async () => {
@@ -32,7 +33,9 @@ const DriverList = () => {
     getDrivers();
   }, []);
 
-
+function move(){
+  router.push("/driverdash");
+}
   const filteredDrivers = drivers.filter((driver) => {
     const text = search.toLowerCase();
 
@@ -98,7 +101,7 @@ const DriverList = () => {
 
         </Table>
       </TableContainer>
-
+<Button variant='contained' onclick={move}>Back to home</Button>
     </Box>
   );
 };

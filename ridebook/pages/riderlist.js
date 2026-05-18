@@ -9,17 +9,19 @@ import {
   Box,
   Typography,
   TextField,
-  InputAdornment
+  InputAdornment,
+  Button
 } from "@mui/material";
 
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useRouter } from "next/router";
 
 const RiderTable = () => {
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
-
+const router=useRouter();
   // 🔥 Fetch Riders
   useEffect(() => {
     const getUsers = async () => {
@@ -34,6 +36,9 @@ const RiderTable = () => {
     getUsers();
   }, []);
 
+  function move(){
+    router.push("/driverdash");
+  }
   // 🔥 Search Filter
  const filteredUsers = users.filter((user) => {
   const keyword = search.toLowerCase().trim();
@@ -121,7 +126,7 @@ const RiderTable = () => {
 
         </Table>
       </TableContainer>
-
+  <Button variant="contained"  onClick={move}></Button>
     </Box>
   );
 };
