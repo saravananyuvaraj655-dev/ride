@@ -4,7 +4,14 @@ import {
   Button,
   Paper,
   Grid,
+  Drawer,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  IconButton,
 } from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu.js";
 
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -22,7 +29,67 @@ const RiderDash = () => {
   const [recommendation, setRecommendation] = useState("");
 
   const router = useRouter();
+const [open, setOpen] = useState(false);
 
+const toggleDrawer = (newOpen) => () => {
+  setOpen(newOpen);
+};
+
+const DrawerList = (
+  <Box
+    sx={{ width: 250 }}
+    role="presentation"
+    onClick={toggleDrawer(false)}
+  >
+
+    <Typography
+      variant="h5"
+      fontWeight="bold"
+      sx={{
+        textAlign: "center",
+        mt: 3,
+        mb: 3,
+      }}
+    >
+      🚖 RideGo
+    </Typography>
+
+    <List>
+
+      <ListItem disablePadding>
+        <ListItemButton>
+          <ListItemText primary="Home" />
+        </ListItemButton>
+      </ListItem>
+
+      <ListItem disablePadding>
+     
+             <ListItemButton
+               onClick={() =>
+                 router.push("/riderlist")
+               }
+             >
+               <ListItemText
+                 primary="riderList"
+               />
+             </ListItemButton>
+           </ListItem>
+      <ListItem disablePadding>
+     
+             <ListItemButton
+               onClick={() =>
+                 router.push("/")
+               }
+             >
+               <ListItemText
+                 primary="logout"
+               />
+             </ListItemButton>
+           </ListItem>
+    </List>
+
+  </Box>
+);
   // 🔥 USER DETAILS
   useEffect(() => {
 
@@ -157,7 +224,35 @@ const RiderDash = () => {
         p: 4,
       }}
     >
+<Box
+  sx={{
+    display: "flex",
+    alignItems: "center",
+  }}
+>
 
+  <IconButton
+    onClick={toggleDrawer(true)}
+    sx={{
+      position: "fixed",
+      top: 20,
+      left: 20,
+      zIndex: 2000,
+      background: "white",
+      boxShadow: 3,
+    }}
+  >
+    <MenuIcon />
+  </IconButton>
+
+  <Drawer
+    open={open}
+    onClose={toggleDrawer(false)}
+  >
+    {DrawerList}
+  </Drawer>
+
+</Box>
       {/* HEADER */}
       <Box sx={{ textAlign: "center", mb: 6 }}>
 

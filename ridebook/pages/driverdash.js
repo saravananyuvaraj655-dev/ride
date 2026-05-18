@@ -2,14 +2,55 @@ import { Box, Typography, Paper, Button, Card, CardContent } from '@mui/material
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import Footer from './components/Footer';
-
+import { Drawer } from '@mui/material';
 const DriverDash = () => {
 
   const [driver, setdriver] = useState(null);
 const[driver2,setdriver2]=useState(null);
 const[ride,setride]=useState(null);
   const [weather, setWeather] = useState(null);
+ const [open, setOpen] = useState(false);
 
+const toggleDrawer = (newOpen) => () => {
+  setOpen(newOpen);
+};
+
+const DrawerList = (
+  <Box
+    sx={{ width: 250, padding: 3 }}
+    role="presentation"
+  >
+    <Typography variant="h5" fontWeight="bold">
+      Driver Menu
+    </Typography>
+
+    <Button
+      fullWidth
+      variant="contained"
+      sx={{ mt: 3 }}
+    >
+      Dashboard
+    </Button>
+
+    <Button
+      fullWidth
+      variant="contained"
+      color="success"
+      sx={{ mt: 2 }}
+    >
+      Earnings
+    </Button>
+
+    <Button
+      fullWidth
+      variant="contained"
+      color="error"
+      sx={{ mt: 2 }}
+    >
+      Logout
+    </Button>
+  </Box>
+);
   useEffect(() => {
     const getLogin = async () => {
       try {
@@ -93,6 +134,22 @@ useEffect(() => {
   return (
 
     <div>
+  <Button
+  variant="contained"
+  onClick={toggleDrawer(true)}
+  sx={{
+    margin: '20px'
+  }}
+>
+  Open Menu
+</Button>
+
+<Drawer
+  open={open}
+  onClose={toggleDrawer(false)}
+>
+  {DrawerList}
+</Drawer>
 
       <Box>
 

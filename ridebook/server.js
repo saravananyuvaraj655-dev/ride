@@ -551,29 +551,28 @@ app.post("/Acceptride", async (req, res) => {
     });
   }
 });
+
+app.get("/getongoingrides",async(req,res)=>{
+   const ride=await OngoingRide.find();
+   console.log(ride);
+   return res.json(ride);
+})
+
 app.post("/postoffer", async (req, res) => {
-
   try {
-
     const { title, description } = req.body;
-
     await Offer.create({
       title,
       description,
     });
-
     res.json({
       message: "Offer Posted Successfully ✅",
     });
-
   } catch (err) {
-
     console.log(err);
-
     res.status(500).json({
       message: "Failed to post offer ❌",
     });
-
   }
 });
 

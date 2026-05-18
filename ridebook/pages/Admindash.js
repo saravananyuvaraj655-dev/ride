@@ -1,7 +1,24 @@
-import {Button,Typography,Box,Table,TableBody,
-  TableCell,TableContainer,TableHead, TableRow,Paper,
-  TextField,} from "@mui/material";
-
+import {
+  Button,
+  Typography,
+  Box,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  TextField,
+  Drawer,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  IconButton,
+} from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu.js";
+import { useRouter } from "next/router";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
@@ -13,7 +30,13 @@ const AdminDash = () => {
 const [title, setTitle] = useState("");
 const [description, setDescription] = useState("");
   const [request, setRequest] = useState([]);
+const [open, setOpen] = useState(false);
 
+const router = useRouter();
+
+const toggleDrawer = (newOpen) => () => {
+  setOpen(newOpen);
+};
   // 🔥 Get Counts
   useEffect(() => {
 
@@ -35,6 +58,81 @@ const [description, setDescription] = useState("");
     getRider();
 
   }, []);
+
+  const DrawerList = (
+
+  <Box
+    sx={{
+      width: 250,
+    }}
+    role="presentation"
+    onClick={toggleDrawer(false)}
+  >
+
+    <Typography
+      variant="h5"
+      fontWeight="bold"
+      sx={{
+        textAlign: "center",
+        mt: 3,
+        mb: 3,
+      }}
+    >
+      🚖 RideGo
+    </Typography>
+
+    <List>
+
+      <ListItem disablePadding>
+
+        <ListItemButton
+          onClick={() =>
+            router.push("/Admindash")
+          }
+        >
+          <ListItemText
+            primary="Home"
+          />
+        </ListItemButton>
+      </ListItem>
+      <ListItem disablePadding>
+        <ListItemButton
+          onClick={() =>
+            router.push("/riderlist")
+          }
+        >
+          <ListItemText
+            primary="Rider List"
+          />
+        </ListItemButton>
+      </ListItem>
+      <ListItem disablePadding>
+
+        <ListItemButton
+          onClick={() =>
+            router.push("/driverlist")
+          }
+        >
+          <ListItemText
+            primary="Driver List"
+          />
+        </ListItemButton>
+      </ListItem>
+      <ListItem disablePadding>
+        <ListItemButton  onClick={() =>
+            router.push("/ongoingrides")
+          }>
+
+          <ListItemText
+            primary="Ride Requests"
+          />
+
+        </ListItemButton>
+      </ListItem>
+    </List>
+
+  </Box>
+);
 
   useEffect(() => {
 
@@ -99,66 +197,77 @@ const [description, setDescription] = useState("");
   },
   "d6EJWrpowS2zmRQd7"
 );
-
     alert("Driver Approved & Email Sent ✅");
-
     // Remove from UI instantly
     setRequest((prev) =>
       prev.filter((req) => req._id !== item._id)
     );
-
   } catch (err) {
-
     console.log(err);
-
     alert("Something went wrong ❌");
   }
 };
   // 🔥 Reject
  const rejectDriver = async (id) => {
-
   try {
-
     await axios.post(
       `http://localhost:5001/rejectdriver/${id}`
     );
-
     alert("Request Rejected ❌");
-
     // 🔥 Remove instantly from UI
     setRequest((prev) =>
       prev.filter((req) => req._id !== id)
     );
-
   } catch (err) {
-
     console.error(err);
-
   }
 };
-
   return (
-    <Box sx={{ p: 4 }}>
 
+    <Box sx={{ p: 4 }}>
+      {/* 🔥 TOP BAR */}
+<Box
+  sx={{
+    display: "flex",
+    alignItems: "center",
+    mb: 3,
+  }}
+>
+
+  <Button
+    onClick={toggleDrawer(true)}
+  >
+
+    <MenuIcon
+      sx={{
+        fontSize: 35,
+      }}
+    />
+
+  </Button>
+
+  <Drawer
+    open={open}
+    onClose={toggleDrawer(false)}
+  >
+    {DrawerList}
+  </Drawer>
+
+</Box>
       {/* Heading */}
       <Typography
         align="center"
         variant="h4"
-        fontWeight="bold"
-      >
+        fontWeight="bold">
         Welcome Admin
       </Typography>
-
       {/* Cards */}
       <Box
         sx={{
           display: "flex",
           justifyContent: "center",
           gap: 5,
-          mt: 5,
-        }}
-      >
-
+          mt: 5, }} >
         <Button
           variant="contained"
           color="error"
