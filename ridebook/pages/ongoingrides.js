@@ -5,23 +5,14 @@ import React, {
 
 import axios from "axios";
 
-import {
-  Box,
-  Typography,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-} from "@mui/material";
+import {Box, Typography,Table, TableBody,  TableCell, TableContainer,TableHead,  TableRow,Paper,Button,} from "@mui/material";
+import { useRouter } from "next/router";
 
 const OngoingRides = () => {
 
   const [rides, setrides] =
     useState([]);
-
+const router=useRouter();
   // 🔥 Fetch Ongoing Rides
   useEffect(() => {
 
@@ -47,6 +38,9 @@ const OngoingRides = () => {
     getDrivers();
 
   }, []);
+  function move(){
+    router.push("/Admindash");
+  }
 
   return (
 
@@ -156,32 +150,19 @@ const OngoingRides = () => {
                    <TableCell>
                     {item.status}
                   </TableCell>
-
                 </TableRow>
-
               ))
-
             ) : (
-
               <TableRow>
-
                 <TableCell
                   colSpan={5}
-                  align="center"
-                >
-                  No Ongoing Rides
-                </TableCell>
-
+                  align="center"> No Ongoing Rides</TableCell>
               </TableRow>
-
             )}
-
           </TableBody>
-
         </Table>
-
-      </TableContainer>
-
+      </TableContainer><br></br>
+<Button variant="contained" onClick={move}>back to home</Button>
     </Box>
   );
 };

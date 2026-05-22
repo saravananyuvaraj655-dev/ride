@@ -53,8 +53,7 @@ function move(){
     <Box sx={{ p: 4 }}>
 
       <Typography variant="h4" fontWeight="bold" gutterBottom>
-        Driver Details
-      </Typography>
+        Driver Details </Typography>
 
       <TextField
         fullWidth
