@@ -19,6 +19,7 @@ const RideLoading = () => {
 
   const router = useRouter();
 
+  // 🔥 States
   const [rideId, setRideId] =
     useState("");
 
@@ -28,67 +29,91 @@ const RideLoading = () => {
   const [captain, setCaptain] =
     useState("");
 
-  // 🔥 Get rideId properly
+  const [phone, setPhone] =
+    useState("");
+
+  const [vehicle, setVehicle] =
+    useState("");
+
+  const [pickup, setPickup] =
+    useState("");
+
+  const [drop, setDrop] =
+    useState("");
+
+  // 🔥 Get rideId
   useEffect(() => {
 
     if (router.isReady) {
 
-      setRideId(router.query.rideId);
+      setRideId(
+        router.query.rideId
+      );
 
     }
 
-  }, [router.isReady, router.query]);
+  }, [
+    router.isReady,
+    router.query,
+  ]);
 
-  // 🔥 Debug
   console.log("Ride ID:", rideId);
 
-  // 🔥 Check Ride Status
+  // 🔥 Polling
   useEffect(() => {
 
     if (!rideId) return;
 
-    // 🔥 Timeout after 30 sec
+    // 🔥 Fail after 30 sec
     const timeout = setTimeout(() => {
 
       setStatus("failed");
 
     }, 30000);
 
-    // 🔥 Poll every 3 sec
-    const interval = setInterval(async () => {
+    // 🔥 Check every 3 sec
+    const interval = setInterval(
+      async () => {
 
-      try {
+        try {
 
-        const res = await axios.get(
-          `http://localhost:5001/checkride/${rideId}`
-        );
+          const res =
+            await axios.get(
+              `http://localhost:5001/checkride/${rideId}`
+            );
 
-        console.log(res.data);
+          console.log(res.data);
 
-        // 🔥 Driver accepted
-        if (
-          res.data.status === "approved"
-        ) {
+          // 🔥 Driver Accepted
+          if (
+            res.data.status ===
+            "approved"
+          ) {
+            clearInterval(
+              interval
+            );
+            clearTimeout(
+              timeout
+            );
+            setStatus(
+              "approved"
+            );
+            setCaptain(res.data.captain);
+            setPhone(res.data.phone );
+            setVehicle(  res.data.vehicle);
+            setPickup( res.data.pickup);
+            setDrop(res.data.drop);
+          }
+        } catch (err) {
 
-          clearInterval(interval);
-
-          clearTimeout(timeout);
-
-          setStatus("approved");
-
-          setCaptain(
-            res.data.captain
-          );
+          console.log(err);
 
         }
 
-      } catch (err) {
+      },
 
-        console.log(err);
-
-      }
-
-    }, 3000);
+      3000
+    );
 
     return () => {
 
@@ -147,10 +172,12 @@ const RideLoading = () => {
               }}
             >
               Please wait while we
-              connect your ride request.
+              connect your ride
+              request.
             </Typography>
 
           </>
+
         )}
 
         {/* 🔥 APPROVED */}
@@ -163,51 +190,88 @@ const RideLoading = () => {
               fontWeight="bold"
               color="success.main"
             >
-              🚖 Ride Accepted
+              🚖 Driver Assigned
             </Typography>
 
-            <Typography
+            <Paper
+              elevation={5}
               sx={{
                 mt: 4,
-                fontSize: "24px",
-                fontWeight: "bold",
+                p: 4,
+                borderRadius: "20px",
+                textAlign: "left",
+                background:
+                  "linear-gradient(to right, #ffffff, #f8fafc)",
               }}
             >
-              Captain {captain}
-            </Typography>
 
-            <Typography
-              sx={{
-                mt: 3,
-                fontSize: "18px",
-              }}
-            >
-              accepted your ride.
-            </Typography>
+              <Typography
+                sx={styles.text}
+              >
+                👨 Captain :
+                <b>
+                  {" "}
+                  {captain}
+                </b>
+              </Typography>
 
-            <Typography
-              sx={{
-                mt: 2,
-                color: "gray",
-              }}
-            >
-              He will arrive in few minutes.
-            </Typography>
+              <Typography
+                sx={styles.text}
+              >
+                📞 Phone :
+                <b>
+                  {" "}
+                  {phone}
+                </b>
+              </Typography>
 
-            <Button
-              variant="contained"
-              color="success"
-              sx={{
-                mt: 5,
-                px: 5,
-                py: 1.5,
-                borderRadius: "12px",
-              }}
-            >
-              Driver Assigned
-            </Button>
+              <Typography
+                sx={styles.text}
+              >
+                🚗 Vehicle :
+                <b>
+                  {" "}
+                  {vehicle}
+                </b>
+              </Typography>
+
+              <Typography
+                sx={styles.text}
+              >
+                📍 Pickup :
+                <b>
+                  {" "}
+                  {pickup}
+                </b>
+              </Typography>
+
+              <Typography
+                sx={styles.text}
+              >
+                🎯 Drop :
+                <b>
+                  {" "}
+                  {drop}
+                </b>
+              </Typography>
+
+              <Typography
+                sx={{
+                  mt: 3,
+                  color: "green",
+                  fontWeight: "bold",
+                  textAlign:
+                    "center",
+                }}
+              >
+                Driver is arriving
+                in few minutes...
+              </Typography>
+
+            </Paper>
 
           </>
+
         )}
 
         {/* 🔥 FAILED */}
@@ -229,8 +293,8 @@ const RideLoading = () => {
                 fontSize: "18px",
               }}
             >
-              No drivers available to
-              accept your ride.
+              No drivers available
+              to accept your ride.
             </Typography>
 
             <Button
@@ -240,22 +304,37 @@ const RideLoading = () => {
                 mt: 5,
                 px: 5,
                 py: 1.5,
-                borderRadius: "12px",
+                borderRadius:
+                  "12px",
               }}
               onClick={() =>
-                router.push("/riderdash")
+                router.push(
+                  "/riderdash"
+                )
               }
             >
               Back to Dashboard
             </Button>
 
           </>
+
         )}
 
       </Paper>
 
     </Box>
+
   );
+};
+
+const styles = {
+
+  text: {
+    mt: 2,
+    fontSize: "18px",
+    fontWeight: 500,
+  },
+
 };
 
 export default RideLoading;

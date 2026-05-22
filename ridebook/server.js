@@ -77,13 +77,17 @@ const ridedeatilsschema = new mongoose.Schema({
 });
 const RideDetails=mongoose.model("RideDetails",ridedeatilsschema);
 
-const ongoingride=new mongoose.Schema({
-  rideId:String,
-   riderId:String,
-   driverId:String,
-   pickup:String,
-   drop:String,
-   status:{type:String,default:'Not Completed'}
+const ongoingride =
+  new mongoose.Schema({
+    rideId: String,
+    riderId: String,
+    driverId: String,
+    driverName: String,
+    driverPhone: Number,
+    vehicleType: String,
+    pickup: String,
+    drop: String,
+    status: { type: String, default: "Not Completed",},
 });
 const OngoingRide=mongoose.model("OngoingRide",ongoingride);
 
@@ -439,6 +443,41 @@ app.post("/rejectdriver/:id", async (req, res) => {
   }
 });
 
+app.post("/rejectride", async (req, res) => {
+  try {
+    const { rideId } = req.body;
+
+    const ride = await RideDetails.findOne({
+      rideId: rideId,
+    });
+
+    if (!ride) {
+
+      return res.status(404).json({
+        message: "Ride not found",
+      });
+
+    }
+
+    ride.status = "rejected";
+
+    await ride.save();
+
+    res.json({
+      message: "Ride Rejected ❌",
+    });
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      message: "Server Error",
+    });
+
+  }
+}); 
+
 app.post("/saveride", async (req, res) => {
   try {
     await RideLocation.create(req.body);
@@ -523,7 +562,7 @@ app.get("/checkride/:rideId", async (req, res) => {
     });
 
     if (!ride) {
-
+     console.log("ride not found");
       return res.status(404).json({
         message: "Ride not found",
       });
@@ -533,25 +572,14 @@ app.get("/checkride/:rideId", async (req, res) => {
     // 🔥 If accepted
     if (ride.status === "approved") {
 
-      const ongoing = await ongoingride.findOne({
-        rideId: ride.rideId,
-      });
-
-      const driver = await Driver.findOne({
-        customId: ongoing.driverId,
-      });
-
+      const ongoing = await OngoingRide.find({ rideId: ride.rideId, });
+      const driver = await Driver.findOne({  customId: ongoing.driverId,});
+      console.log(ongoing)
       return res.json({
-
         success: true,
-
-        status: "approved",
-
-        captain: driver?.name || "Driver",
-
+       ongoing,
       });
     }
-
     // 🔥 Still pending
     res.json({
 
@@ -581,19 +609,12 @@ app.post("/Acceptride", async (req, res) => {
 
     console.log(rideId);
 
+    // 🔥 Find Ride
     const ride = await RideDetails.findOne({
       rideId: rideId,
     });
-     const driver = await driverLoginLog .findOne().sort({ _id: -1 });
-     await OngoingRide.create({
-      rideId:rideId,
-   riderId:ride.customId,
-   driverId:driver.driverId,
-   pickup:ride.pickup,
-   drop:ride.drop,
-    });
-   ride.status="approved";
-   await ride.save();
+
+    // 🔥 Check Ride
     if (!ride) {
 
       return res.status(404).json({
@@ -601,6 +622,35 @@ app.post("/Acceptride", async (req, res) => {
       });
 
     }
+
+    // 🔥 Current Driver Login
+    const driverLogin =
+      await driverLoginLog
+        .findOne()
+        .sort({ _id: -1 });
+
+    // 🔥 Driver Details
+    const driver =
+      await User.findOne({
+        customId:
+          driverLogin.driverId,
+      });
+  
+    // 🔥 Save Ongoing Ride
+    await OngoingRide.create({
+      rideId: rideId,
+      riderId: ride.customId,
+      driverId: driver.customId,
+      driverName: driver.name,
+      driverPhone: driver.phone,
+      vehicleType:
+        driver.vehicleType,
+      pickup: ride.pickup,
+      drop: ride.drop,
+      status: "accepted",});
+    // 🔥 Update Ride Status
+    ride.status = "approved";
+    await ride.save();
     res.json({
       message: "Ride Accepted ✅",
     });
@@ -608,8 +658,7 @@ app.post("/Acceptride", async (req, res) => {
     console.log(err);
     res.status(500).json({
       message: "Server Error",
-    });
-  }
+    });}
 });
 
 app.get("/getongoingrides",async(req,res)=>{

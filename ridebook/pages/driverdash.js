@@ -1,317 +1,579 @@
-import { Box, Typography, Paper, Button, Card, CardContent } from '@mui/material'
-import axios from 'axios';
-import React, { useEffect, useState } from 'react'
-import Footer from './components/Footer';
-import { Drawer } from '@mui/material';
+import React, {
+  useEffect,
+  useState,
+} from "react";
+
+import axios from "axios";
+
+import {
+  Box,
+  Typography,
+  Paper,
+  Button,
+  Card,
+  CardContent,
+  Drawer,
+} from "@mui/material";
+
+import Footer from "./components/Footer";
+
 const DriverDash = () => {
 
-  const [driver, setdriver] = useState(null);
-const[driver2,setdriver2]=useState(null);
-const[ride,setride]=useState(null);
-  const [weather, setWeather] = useState(null);
- const [open, setOpen] = useState(false);
+  const [driver, setdriver] =
+    useState(null);
 
-const toggleDrawer = (newOpen) => () => {
-  setOpen(newOpen);
-};
+  const [driver2, setdriver2] =
+    useState(null);
 
-const DrawerList = (
-  <Box
-    sx={{ width: 250, padding: 3 }}
-    role="presentation"
-  >
-    <Typography variant="h5" fontWeight="bold">
-      Driver Menu
-    </Typography>
+  const [ride, setride] =
+    useState([]);
 
-    <Button
-      fullWidth
-      variant="contained"
-      sx={{ mt: 3 }}
+  const [weather, setWeather] =
+    useState(null);
+
+  const [open, setOpen] =
+    useState(false);
+
+  // 🔥 Drawer
+  const toggleDrawer =
+    (newOpen) => () => {
+
+      setOpen(newOpen);
+
+    };
+
+  // 🔥 Drawer Content
+  const DrawerList = (
+
+    <Box
+      sx={{
+        width: 260,
+        p: 3,
+      }}
+      role="presentation"
     >
-      Dashboard
-    </Button>
 
-    <Button
-      fullWidth
-      variant="contained"
-      color="success"
-      sx={{ mt: 2 }}
-    >
-      Earnings
-    </Button>
+      <Typography
+        variant="h5"
+        fontWeight="bold"
+        textAlign="center"
+      >
+        🚖 Driver Menu
+      </Typography>
 
-    <Button
-      fullWidth
-      variant="contained"
-      color="error"
-      sx={{ mt: 2 }}
-    >
-      Logout
-    </Button>
-  </Box>
-);
+      <Button
+        fullWidth
+        variant="contained"
+        sx={{ mt: 4 }}
+      >
+        Dashboard
+      </Button>
+
+      <Button
+        fullWidth
+        variant="contained"
+        color="success"
+        sx={{ mt: 2 }}
+      >
+        Earnings
+      </Button>
+
+      <Button
+        fullWidth
+        variant="contained"
+        color="warning"
+        sx={{ mt: 2 }}
+      >
+        Profile
+      </Button>
+
+      <Button
+        fullWidth
+        variant="contained"
+        color="error"
+        sx={{ mt: 2 }}
+      >
+        Logout
+      </Button>
+
+    </Box>
+
+  );
+
+  // 🔥 Get Driver Details
   useEffect(() => {
+
     const getLogin = async () => {
+
       try {
-        const res = await axios.get(
-          "http://localhost:5001/getdetails");
-   const res1=await axios.get("http://localhost:5001/getdriver");
-   const res2=await axios.get("http://localhost:5001/getriderequest")
-         setdriver2(res1.data);
+
+        const res =
+          await axios.get(
+            "http://localhost:5001/getdetails"
+          );
+
+        const res1 =
+          await axios.get(
+            "http://localhost:5001/getdriver"
+          );
+
+        const res2 =
+          await axios.get(
+            "http://localhost:5001/getriderequest"
+          );
+
         setdriver(res.data);
-        console.log(res2.data);
+
+        setdriver2(res1.data);
+
         setride(res2.data);
+
       } catch (err) {
-        console.error("Error fetching user:", err);
+
+        console.error(err);
+
       }
     };
+
     getLogin();
+
   }, []);
 
- const accept = async (rid) => {
+  // 🔥 Accept Ride
+  const accept = async (rid) => {
 
-  try {
-    console.log(rid)
-    const res = await axios.post(
-      "http://localhost:5001/Acceptride",
-      {
-  rideId: rid});
-    alert(res.data.message);
+    try {
 
-    // 🔥 Remove accepted ride instantly
-    setride((prev) =>
-      prev.filter((item) => item.rideId !== rid)
-    );
+      const res =
+        await axios.post(
+          "http://localhost:5001/Acceptride",
+          {
+            rideId: rid,
+          }
+        );
 
-  } catch (err) {
+      alert(res.data.message);
 
-    console.log(err);
+      setride((prev) =>
+        prev.filter(
+          (item) =>
+            item.rideId !== rid
+        )
+      );
 
-  }
-};
-useEffect(() => {
+    } catch (err) {
 
-  navigator.geolocation.getCurrentPosition(
+      console.log(err);
 
-    async (position) => {
+    }
+  };
 
-      const lat = position.coords.latitude;
-      const lon = position.coords.longitude;
-
-      console.log(lat, lon);
+  // 🔥 Reject Ride
+  const rejectRide =
+    async (rid) => {
 
       try {
 
-        const res = await axios.get(
-          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`
+        const res =
+          await axios.post(
+            "http://localhost:5001/rejectride",
+            {
+              rideId: rid,
+            }
+          );
+
+        alert(res.data.message);
+
+        setride((prev) =>
+          prev.filter(
+            (item) =>
+              item.rideId !== rid
+          )
         );
-
-        console.log(res.data);
-
-        setWeather(res.data.current_weather);
 
       } catch (err) {
 
         console.log(err);
 
       }
-    },
+    };
 
-    (err) => {
+  // 🔥 Weather API
+  useEffect(() => {
 
-      console.log(err);
+    navigator.geolocation.getCurrentPosition(
 
-    },
+      async (position) => {
 
-    {
-      enableHighAccuracy: true,
-    }
-  );
+        const lat =
+          position.coords.latitude;
 
-}, []);
+        const lon =
+          position.coords.longitude;
+
+        try {
+
+          const res =
+            await axios.get(
+              `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`
+            );
+
+          setWeather(
+            res.data.current_weather
+          );
+
+        } catch (err) {
+
+          console.log(err);
+
+        }
+      },
+
+      (err) => {
+
+        console.log(err);
+
+      },
+
+      {
+        enableHighAccuracy: true,
+      }
+    );
+
+  }, []);
 
   return (
 
-    <div>
-  <Button
-  variant="contained"
-  onClick={toggleDrawer(true)}
-  sx={{
-    margin: '20px'
-  }}
->
-  Open Menu
-</Button>
+    <Box
+      sx={{
+        background:
+          "#f8fafc",
+        minHeight: "100vh",
+      }}
+    >
 
-<Drawer
-  open={open}
-  onClose={toggleDrawer(false)}
->
-  {DrawerList}
-</Drawer>
-
-      <Box>
-
-        {/* Welcome */}
-        <Typography
-          style={{
-            fontSize: '30px',
-            textAlign: 'center',
-            fontWeight: 'bold',
-            marginTop: '20px'
-          }}
-        >
-          Welcome {driver?.name}
-        </Typography><br></br><br></br>
- <Button variant='contained' style={{width:'150px', height:'150px', marginLeft:'350px'}}>Total Ride<br></br>
- {driver2?.ride}</Button>
- <Button variant='contained' color='error' style={{width:'150px',height:'150px', marginLeft:'50px'}}>total earnings<br></br>{driver2?.earnings}</Button>
- <Button variant='contained' color='success' style={{width:'150px',height:'150px', marginLeft:'50px'}}>Todays Requests<br></br>{ride?.length || 0}</Button>
-        {/* 🌤 Weather Box */}
-        <Paper
-  elevation={5}
-  sx={{
-    width: "400px",
-    margin: "40px auto",
-    padding: "25px",
-    borderRadius: "20px",
-    background: "#e3f2fd",
-  }}
->
-
-  <Typography
-    variant="h5"
-    fontWeight="bold"
-  >
-    🌤 Live Weather
-  </Typography>
-
-  <Typography sx={{ mt: 2 }}>
-    🌡 Temperature: {weather?.temperature} °C
-  </Typography>
-
-  <Typography>
-    🌬 Wind Speed: {weather?.windspeed} km/h
-  </Typography>
-
-  <Typography>
-    🧭 Wind Direction: {weather?.winddirection}°
-  </Typography>
-
-  <Typography>
-    ⏰ Time: {weather?.time}
-  </Typography>
-
-</Paper>
-
-<Box>
-<Box sx={{ mt: 6, px: 4 }}>
-
-  <Typography
-    variant="h5"
-    fontWeight="bold"
-    sx={{ mb: 4 }}
-  >
-    Today's Requests
-  </Typography>
-
-  <Box
-    sx={{
-      display: "flex",
-      flexWrap: "wrap",
-      gap: 4,
-     
-    }}
-  >
-
-    {ride?.map((item, index) => (
-
-      <Card
-        key={index}
-        elevation={6}
+      {/* 🔥 TOP BAR */}
+      <Box
         sx={{
-          width: "350px",
-          borderRadius: "20px",
-          background:
-            "linear-gradient(to right, #ffffff, #f5f7fa)",
+          display: "flex",
+          justifyContent:
+            "space-between",
+          alignItems: "center",
+          p: 3,
         }}
       >
 
-        <CardContent>
+        <Button
+          variant="contained"
+          onClick={toggleDrawer(true)}
+        >
+          Menu
+        </Button>
 
-          {/* Rider ID */}
-          <Typography
-            variant="h6"
-            fontWeight="bold"
-          >
-            👤 {item.customId}
-          </Typography>
-      <Typography sx={{ mt: 2 }}>
-            name:
-            <b> {item.name}</b>
-          </Typography>
-          <Typography sx={{ mt: 2 }}>
-            Pickup:
-            <b> {item.pickup}</b>
-          </Typography>
+        <Drawer
+          open={open}
+          onClose={toggleDrawer(false)}
+        >
+          {DrawerList}
+        </Drawer>
 
-          {/* Drop */}
-          <Typography sx={{ mt: 1 }}>
-             Drop:
-            <b> {item.drop}</b>
-          </Typography>
-
-          {/* Vehicle */}
-          <Typography sx={{ mt: 1 }}>
-             Vehicle:
-            <b> {item.vehicle}</b>
-          </Typography>
-
-          {/* Price */}
-          <Typography sx={{ mt: 1 }}>
-             Price:
-            <b> ₹ {item.price}</b>
-          </Typography>
-
-          {/* Distance */}
-          <Typography sx={{ mt: 1 }}>
-            Distance:
-            <b> {item.distance} km</b>
-          </Typography>
-
-          {/* Button */}
-          <Button
-            variant="contained"
-            color="success"
-           onClick={() => accept(item.rideId)}
-            sx={{
-              mt: 3,
-              borderRadius: "12px",
-              fontWeight: "bold",
-            }}
-          >
-            Accept Ride
-          </Button>
-           <Button
-            variant="contained"
-            color="error"
-            sx={{
-              mt: 3,
-              borderRadius: "12px",
-              fontWeight: "bold",
-              marginLeft:'30px'}}>
-            Reject Ride  </Button>
-        </CardContent>
-      </Card>
-    ))}
-  </Box>
-</Box>
-</Box>
       </Box>
-<Footer/>
-    </div>
-  )
-}
+
+      {/* 🔥 WELCOME */}
+      <Typography
+        sx={{
+          fontSize: "35px",
+          fontWeight: "bold",
+          textAlign: "center",
+        }}
+      >
+        Welcome {driver?.name}
+      </Typography>
+
+      {/* 🔥 STATS */}
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          gap: 4,
+          flexWrap: "wrap",
+          mt: 5,
+        }}
+      >
+
+        <Button
+          variant="contained"
+          sx={{
+            width: "170px",
+            height: "150px",
+            borderRadius: "20px",
+            fontSize: "18px",
+            fontWeight: "bold",
+          }}
+        >
+          Total Ride
+          <br /><br />
+          {driver2?.ride}
+        </Button>
+
+        <Button
+          variant="contained"
+          color="error"
+          sx={{
+            width: "170px",
+            height: "150px",
+            borderRadius: "20px",
+            fontSize: "18px",
+            fontWeight: "bold",
+          }}
+        >
+          Earnings
+          <br /><br />
+          ₹ {driver2?.earnings}
+        </Button>
+
+        <Button
+          variant="contained"
+          color="success"
+          sx={{
+            width: "170px",
+            height: "150px",
+            borderRadius: "20px",
+            fontSize: "18px",
+            fontWeight: "bold",
+          }}
+        >
+          Requests
+          <br /><br />
+          {ride?.length || 0}
+        </Button>
+
+      </Box>
+
+      {/* 🔥 WEATHER */}
+      <Paper
+        elevation={5}
+        sx={{
+          width: "400px",
+          margin: "40px auto",
+          padding: "25px",
+          borderRadius: "20px",
+          background: "#e3f2fd",
+        }}
+      >
+
+        <Typography
+          variant="h5"
+          fontWeight="bold"
+        >
+          🌤 Live Weather
+        </Typography>
+
+        <Typography sx={{ mt: 2 }}>
+          🌡 Temperature:
+          {" "}
+          {weather?.temperature} °C
+        </Typography>
+
+        <Typography>
+          🌬 Wind Speed:
+          {" "}
+          {weather?.windspeed} km/h
+        </Typography>
+
+        <Typography>
+          🧭 Wind Direction:
+          {" "}
+          {weather?.winddirection}°
+        </Typography>
+
+        <Typography>
+          ⏰ Time:
+          {" "}
+          {weather?.time}
+        </Typography>
+
+      </Paper>
+
+      {/* 🔥 RIDE REQUESTS */}
+      <Box sx={{ mt: 6, px: 4 }}>
+
+        <Typography
+          variant="h5"
+          fontWeight="bold"
+          sx={{ mb: 4 }}
+        >
+          Today's Requests
+        </Typography>
+
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 4,
+            justifyContent:
+              "center",
+          }}
+        >
+
+          {ride?.map(
+            (item, index) => (
+
+              <Card
+                key={index}
+                elevation={6}
+                sx={{
+                  width: "360px",
+                  borderRadius: "25px",
+                  background:
+                    "linear-gradient(to right, #ffffff, #f8fafc)",
+
+                  transition: "0.3s",
+
+                  "&:hover": {
+                    transform:
+                      "translateY(-8px)",
+
+                    boxShadow:
+                      "0px 10px 25px rgba(0,0,0,0.15)",
+                  },
+                }}
+              >
+
+                <CardContent>
+
+                  <Typography
+                    variant="h6"
+                    fontWeight="bold"
+                  >
+                    👤 {item.customId}
+                  </Typography>
+
+                  <Typography
+                    sx={{ mt: 2 }}
+                  >
+                    Name:
+                    <b>
+                      {" "}
+                      {item.name}
+                    </b>
+                  </Typography>
+
+                  <Typography
+                    sx={{ mt: 1 }}
+                  >
+                    Pickup:
+                    <b>
+                      {" "}
+                      {item.pickup}
+                    </b>
+                  </Typography>
+
+                  <Typography
+                    sx={{ mt: 1 }}
+                  >
+                    Drop:
+                    <b>
+                      {" "}
+                      {item.drop}
+                    </b>
+                  </Typography>
+
+                  <Typography
+                    sx={{ mt: 1 }}
+                  >
+                    Vehicle:
+                    <b>
+                      {" "}
+                      {item.vehicle}
+                    </b>
+                  </Typography>
+
+                  <Typography
+                    sx={{ mt: 1 }}
+                  >
+                    Price:
+                    <b>
+                      {" "}
+                      ₹ {item.price}
+                    </b>
+                  </Typography>
+
+                  <Typography
+                    sx={{ mt: 1 }}
+                  >
+                    Distance:
+                    <b>
+                      {" "}
+                      {item.distance} km
+                    </b>
+                  </Typography>
+
+                  {/* 🔥 BUTTONS */}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      gap: 2,
+                      mt: 3,
+                    }}
+                  >
+
+                    <Button
+                      variant="contained"
+                      color="success"
+                      fullWidth
+                      onClick={() =>
+                        accept(
+                          item.rideId
+                        )
+                      }
+                      sx={{
+                        borderRadius:
+                          "12px",
+                        fontWeight:
+                          "bold",
+                      }}
+                    >
+                      Accept
+                    </Button>
+
+                    <Button
+                      variant="contained"
+                      color="error"
+                      fullWidth
+                      onClick={() =>
+                        rejectRide(
+                          item.rideId
+                        )
+                      }
+                      sx={{
+                        borderRadius:
+                          "12px",
+                        fontWeight:
+                          "bold",
+                      }}
+                    >
+                      Reject
+                    </Button>
+
+                  </Box>
+
+                </CardContent>
+
+              </Card>
+
+            )
+          )}
+
+        </Box>
+
+      </Box>
+
+      {/* 🔥 FOOTER */}
+      <Footer />
+
+    </Box>
+  );
+};
 
 export default DriverDash;

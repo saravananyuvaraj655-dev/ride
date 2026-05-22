@@ -26,8 +26,7 @@ const Signup = () => {
     phone: "",
     role: "",
     vehicleType: "",
-    license: ""
-  });
+    license: "" });
 
   const handleChange = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
