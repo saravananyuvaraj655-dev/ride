@@ -16,35 +16,22 @@ import {
 } from "@mui/material";
 
 import Footer from "./components/Footer";
+import { useRouter } from "next/router";
 
 const DriverDash = () => {
-
-  const [driver, setdriver] =
-    useState(null);
-
-  const [driver2, setdriver2] =
-    useState(null);
-
-  const [ride, setride] =
-    useState([]);
-
-  const [weather, setWeather] =
-    useState(null);
-
-  const [open, setOpen] =
-    useState(false);
-
+  const [driver, setdriver] = useState(null);
+  const [driver2, setdriver2] =useState(null);
+  const [ride, setride] =useState([]);
+  const [weather, setWeather] = useState(null);
+  const [open, setOpen] = useState(false);
+  const router=useRouter();
   // 🔥 Drawer
   const toggleDrawer =
     (newOpen) => () => {
-
       setOpen(newOpen);
-
     };
-
   // 🔥 Drawer Content
   const DrawerList = (
-
     <Box
       sx={{
         width: 260,
@@ -57,25 +44,26 @@ const DriverDash = () => {
         variant="h5"
         fontWeight="bold"
         textAlign="center"
-      >
-        🚖 Driver Menu
-      </Typography>
+      >🚖 Driver Menu</Typography>
 
       <Button
         fullWidth
         variant="contained"
         sx={{ mt: 4 }}
       >
-        Dashboard
+        home
       </Button>
-
+   <Button
+        fullWidth
+        variant="contained"
+        sx={{ mt: 4 }}>  riderlist </Button>
       <Button
         fullWidth
         variant="contained"
         color="success"
         sx={{ mt: 2 }}
       >
-        Earnings
+        history
       </Button>
 
       <Button
@@ -97,41 +85,21 @@ const DriverDash = () => {
       </Button>
 
     </Box>
-
   );
-
   // 🔥 Get Driver Details
   useEffect(() => {
-
     const getLogin = async () => {
-
       try {
-
         const res =
-          await axios.get(
-            "http://localhost:5001/getdetails"
-          );
-
-        const res1 =
-          await axios.get(
-            "http://localhost:5001/getdriver"
-          );
-
-        const res2 =
-          await axios.get(
-            "http://localhost:5001/getriderequest"
-          );
-
+          await axios.get("http://localhost:5001/getdetails");
+        const res1 =await axios.get( "http://localhost:5001/getdriver");
+        const res2 = await axios.get( "http://localhost:5001/getriderequest");
         setdriver(res.data);
-
         setdriver2(res1.data);
-
+        console.log(res1.data);
         setride(res2.data);
-
       } catch (err) {
-
         console.error(err);
-
       }
     };
 
@@ -152,7 +120,13 @@ const DriverDash = () => {
           }
         );
 
-      alert(res.data.message);
+    router.push({
+  pathname: "/ongoingridepage",
+  query: {
+    rideId: rid,
+  },
+
+});
 
       setride((prev) =>
         prev.filter(

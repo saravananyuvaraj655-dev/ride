@@ -273,11 +273,57 @@ app.get("/getdetails",async(req,res)=>{
   const login=await User.findOne({customId:details.customId});
   res.json(login);
 })
+
 app.get("/getdriver",async(req,res)=>{
-const det=await LoginLog.findOne().sort({_id:-1});
+const det=await CommonLoginLog.findOne().sort({_id:-1});
 const driver=await Driver.findOne({customId:det.customId});
 res.json(driver);  
 })
+
+app.get("/getongoingride/:rideId", async (req, res) => {
+    try {
+      const ride = await OngoingRide.findOne({rideId:req.params.rideId, });
+      const det=await User.findOne({customId:ride.riderId});
+      console.log(det);
+     res.json({
+  ride, riderName: det.name,phone:det.phone});
+    } catch (err) {
+      console.log(err);
+      res.status(500).json({
+        message: "Server Error",
+      });
+    }
+});
+
+app.post("/completeride", async (req, res) => {
+  try {
+    const { rideId } = req.body;
+    const ride = await OngoingRide.findOne({ rideId: rideId, });
+    if (!ride) {
+      return res.status(404).json({
+        message: "Ride not found",
+      });
+    }
+    const rideDetails = await RideDetails.findOne({ rideId: rideId, });
+    const driver = await Driver.findOne({ customId: ride.driverId, });
+    if (driver) {
+      driver.ride += 1;
+      driver.earnings += rideDetails.price;
+      await driver.save();
+    }
+    ride.status = "completed";
+    await ride.save();
+    res.json({
+      message: "Ride Completed ✅",
+    });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({
+      message: "Server Error",
+    });
+  }
+});
+
 app.post("/driverrequest", async (req, res) => {
   try {
     const { vehicle, lic } = req.body;
@@ -450,31 +496,21 @@ app.post("/rejectride", async (req, res) => {
     const ride = await RideDetails.findOne({
       rideId: rideId,
     });
-
     if (!ride) {
-
       return res.status(404).json({
         message: "Ride not found",
       });
-
     }
-
     ride.status = "rejected";
-
     await ride.save();
-
     res.json({
       message: "Ride Rejected ❌",
     });
-
   } catch (err) {
-
     console.log(err);
-
     res.status(500).json({
       message: "Server Error",
     });
-
   }
 }); 
 
@@ -552,15 +588,11 @@ app.get("/getriderequest",async(req,res)=>{
  return res.json(rides);
 })
 
-
 app.get("/checkride/:rideId", async (req, res) => {
-
   try {
-
     const ride = await RideDetails.findOne({
       rideId: req.params.rideId,
     });
-
     if (!ride) {
      console.log("ride not found");
       return res.status(404).json({
@@ -579,12 +611,9 @@ app.get("/checkride/:rideId", async (req, res) => {
         success: true,
        captain:ongoing[0].driverName,
        status:"accepted",
-       phone:ongoing[0].driverPhone,
-      
+       phone:ongoing[0].driverPhone,      
        pickup:ongoing[0].pickup,
-       drop:ongoing[0].drop,
-      });
-    }
+       drop:ongoing[0].drop,});}
     // 🔥 Still pending
     res.json({
 
