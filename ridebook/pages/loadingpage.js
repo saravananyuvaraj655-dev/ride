@@ -87,7 +87,7 @@ const RideLoading = () => {
           // 🔥 Driver Accepted
           if (
             res.data.status ===
-            "approved"
+            "accepted"
           ) {
             clearInterval(
               interval

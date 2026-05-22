@@ -574,10 +574,15 @@ app.get("/checkride/:rideId", async (req, res) => {
 
       const ongoing = await OngoingRide.find({ rideId: ride.rideId, });
       const driver = await Driver.findOne({  customId: ongoing.driverId,});
-      console.log(ongoing)
+      console.log(driver)
       return res.json({
         success: true,
-       ongoing,
+       captain:ongoing[0].driverName,
+       status:"accepted",
+       phone:ongoing[0].driverPhone,
+      
+       pickup:ongoing[0].pickup,
+       drop:ongoing[0].drop,
       });
     }
     // 🔥 Still pending
