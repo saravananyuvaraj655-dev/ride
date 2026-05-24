@@ -1,4 +1,7 @@
-import React from "react";
+import React, {
+  useEffect,
+  useState,
+} from "react";
 
 import {
   Box,
@@ -6,11 +9,80 @@ import {
   Button,
 } from "@mui/material";
 
-import { useRouter } from "next/router";
+import { useRouter }
+from "next/router";
 
 const IndexPage = () => {
 
   const router = useRouter();
+
+  // 🔥 PWA Install State
+  const [installPrompt,
+    setInstallPrompt] =
+    useState(null);
+
+  // 🔥 Capture Install Event
+  useEffect(() => {
+
+    const handler = (e) => {
+
+      e.preventDefault();
+
+      setInstallPrompt(e);
+
+    };
+
+    window.addEventListener(
+      "beforeinstallprompt",
+      handler
+    );
+
+    return () => {
+
+      window.removeEventListener(
+        "beforeinstallprompt",
+        handler
+      );
+
+    };
+
+  }, []);
+
+  // 🔥 Install App
+  const installApp =
+    async () => {
+
+      if (!installPrompt) {
+
+        alert(
+          "Install option not available yet"
+        );
+
+        return;
+
+      }
+
+      installPrompt.prompt();
+
+      const result =
+        await installPrompt.userChoice;
+
+      console.log(result);
+
+      if (
+        result.outcome ===
+        "accepted"
+      ) {
+
+        console.log(
+          "PWA Installed"
+        );
+
+      }
+
+      setInstallPrompt(null);
+
+    };
 
   return (
 
@@ -29,17 +101,17 @@ const IndexPage = () => {
       }}
     >
 
-      {/* DARK OVERLAY */}
+      {/* 🔥 DARK OVERLAY */}
       <Box
         sx={{
           position: "absolute",
           inset: 0,
           background:
-            "rgba(0,0,0,0.5)",
+            "rgba(0,0,0,0.55)",
         }}
       />
 
-      {/* CONTENT */}
+      {/* 🔥 CONTENT */}
       <Box
         sx={{
           position: "relative",
@@ -50,7 +122,7 @@ const IndexPage = () => {
         }}
       >
 
-        {/* TITLE */}
+        {/* 🔥 TITLE */}
         <Typography
           variant="h2"
           fontWeight="bold"
@@ -58,7 +130,7 @@ const IndexPage = () => {
           🚖 RideGo
         </Typography>
 
-        {/* SUBTITLE */}
+        {/* 🔥 SUBTITLE */}
         <Typography
           sx={{
             mt: 3,
@@ -68,57 +140,88 @@ const IndexPage = () => {
             lineHeight: 1.8,
           }}
         >
-          AI Powered Smart Ride Booking
-          Platform for safe, fast and
-          affordable travel experience.
+          AI Powered Smart Ride
+          Booking Platform for
+          safe, fast and affordable
+          travel experience.
         </Typography>
 
-        {/* BUTTONS */}
+        {/* 🔥 BUTTONS */}
         <Box
           sx={{
             mt: 5,
             display: "flex",
-            justifyContent: "center",
+            justifyContent:
+              "center",
             gap: 3,
             flexWrap: "wrap",
           }}
         >
 
+          {/* LOGIN */}
           <Button
             variant="contained"
             size="large"
             sx={{
               px: 5,
               py: 1.5,
-              borderRadius: "12px",
+              borderRadius:
+                "12px",
               fontSize: "18px",
             }}
             onClick={() =>
-              router.push("/login")
+              router.push(
+                "/login"
+              )
             }
           >
             Login
           </Button>
 
+          {/* SIGNUP */}
           <Button
             variant="outlined"
             size="large"
             sx={{
               px: 5,
               py: 1.5,
-              borderRadius: "12px",
+              borderRadius:
+                "12px",
               fontSize: "18px",
               color: "white",
-              borderColor: "white",
+              borderColor:
+                "white",
+
               "&:hover": {
-                borderColor: "white",
+                borderColor:
+                  "white",
               },
             }}
             onClick={() =>
-              router.push("/signup")
+              router.push(
+                "/signup"
+              )
             }
           >
             Sign Up
+          </Button>
+
+          {/* INSTALL */}
+          <Button
+            variant="contained"
+            color="success"
+            size="large"
+            sx={{
+              px: 5,
+              py: 1.5,
+              borderRadius:
+                "12px",
+              fontSize: "18px",
+              fontWeight: "bold",
+            }}
+            onClick={installApp}
+          >
+            Install App
           </Button>
 
         </Box>
