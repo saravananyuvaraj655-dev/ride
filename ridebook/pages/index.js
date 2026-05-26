@@ -1,34 +1,59 @@
 import React, {
-  useEffect,
   useState,
+  useEffect,
 } from "react";
 
 import {
   Box,
-  Typography,
   Button,
+  Container,
+  Typography,
+  Stack,
 } from "@mui/material";
+
+import DirectionsBikeIcon
+from "@mui/icons-material/DirectionsBike.js";
+
+import DownloadIcon
+from "@mui/icons-material/Download.js";
+
+import ExploreIcon
+from "@mui/icons-material/Explore.js";
 
 import { useRouter }
 from "next/router";
 
-const IndexPage = () => {
+export default function IndexPage() {
+
+  // =========================
+  // STATES
+  // =========================
+
+  const [
+    deferredPrompt,
+    setDeferredPrompt,
+  ] = useState(null);
+
+  const [
+    showInstall,
+    setShowInstall,
+  ] = useState(false);
 
   const router = useRouter();
 
-  // 🔥 PWA Install State
-  const [installPrompt,
-    setInstallPrompt] =
-    useState(null);
+  // =========================
+  // INSTALL PROMPT
+  // =========================
 
-  // 🔥 Capture Install Event
   useEffect(() => {
 
     const handler = (e) => {
 
       e.preventDefault();
 
-      setInstallPrompt(e);
+      setDeferredPrompt(e);
+
+      setShowInstall(true);
 
     };
 
@@ -48,188 +73,270 @@ const IndexPage = () => {
 
   }, []);
 
-  // 🔥 Install App
-  const installApp =
+  // =========================
+  // NAVIGATE
+  // =========================
+
+  function move() {
+
+    router.push("/login");
+
+  }
+
+  // =========================
+  // INSTALL APP
+  // =========================
+
+  const handleInstallClick =
     async () => {
 
-      if (!installPrompt) {
+    if (!deferredPrompt)
+      return;
 
-        alert(
-          "Install option not available yet"
-        );
+    deferredPrompt.prompt();
 
-        return;
+    const {
+      outcome,
+    } =
+      await deferredPrompt.userChoice;
 
-      }
+    console.log(
+      "Install Result:",
+      outcome
+    );
 
-      installPrompt.prompt();
+    setDeferredPrompt(null);
 
-      const result =
-        await installPrompt.userChoice;
+    setShowInstall(false);
 
-      console.log(result);
+  };
 
-      if (
-        result.outcome ===
-        "accepted"
-      ) {
-
-        console.log(
-          "PWA Installed"
-        );
-
-      }
-
-      setInstallPrompt(null);
-
-    };
+  // =========================
+  // UI
+  // =========================
 
   return (
 
     <Box
       sx={{
-        height: "100vh",
-        width: "100%",
+
+        minHeight: "100vh",
+
         backgroundImage:
           "url('/back.jpeg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
+
+        backgroundSize:
+          "cover",
+
+        backgroundPosition:
+          "center",
+
+        backgroundRepeat:
+          "no-repeat",
+
         display: "flex",
-        justifyContent: "center",
+
         alignItems: "center",
-        position: "relative",
+
+        justifyContent:
+          "center",
+
+        px: 2,
+
       }}
     >
 
-      {/* 🔥 DARK OVERLAY */}
+      {/* DARK OVERLAY */}
+
       <Box
         sx={{
           position: "absolute",
           inset: 0,
           background:
-            "rgba(0,0,0,0.55)",
+            "rgba(0,0,0,0.6)",
         }}
       />
 
-      {/* 🔥 CONTENT */}
-      <Box
+      <Container
+        maxWidth="md"
         sx={{
           position: "relative",
           zIndex: 2,
-          textAlign: "center",
-          color: "white",
-          px: 3,
         }}
       >
 
-        {/* 🔥 TITLE */}
-        <Typography
-          variant="h2"
-          fontWeight="bold"
-        >
-          🚖 RideGo
-        </Typography>
+        {/* GLASS CARD */}
 
-        {/* 🔥 SUBTITLE */}
-        <Typography
-          sx={{
-            mt: 3,
-            fontSize: "24px",
-            maxWidth: "700px",
-            margin: "auto",
-            lineHeight: 1.8,
-          }}
-        >
-          AI Powered Smart Ride
-          Booking Platform for
-          safe, fast and affordable
-          travel experience.
-        </Typography>
-
-        {/* 🔥 BUTTONS */}
         <Box
           sx={{
-            mt: 5,
-            display: "flex",
-            justifyContent:
-              "center",
-            gap: 3,
-            flexWrap: "wrap",
+
+            backdropFilter:
+              "blur(14px)",
+
+            background:
+              "rgba(255,255,255,0.12)",
+
+            border:
+              "1px solid rgba(255,255,255,0.2)",
+
+            borderRadius: 6,
+
+            p: {
+              xs: 4,
+              md: 7,
+            },
+
+            textAlign: "center",
+
+            boxShadow:
+              "0 8px 32px rgba(0,0,0,0.3)",
+
           }}
         >
 
-          {/* LOGIN */}
-          <Button
-            variant="contained"
-            size="large"
+          {/* ICON */}
+
+          <DirectionsBikeIcon
             sx={{
-              px: 5,
-              py: 1.5,
-              borderRadius:
-                "12px",
-              fontSize: "18px",
+              fontSize: 90,
+              color: "#22c55e",
+              mb: 3,
             }}
-            onClick={() =>
-              router.push(
-                "/login"
-              )
-            }
-          >
-            Login
-          </Button>
+          />
 
-          {/* SIGNUP */}
-          <Button
-            variant="outlined"
-            size="large"
+          {/* TITLE */}
+
+          <Typography
+            variant="h2"
+            fontWeight="bold"
             sx={{
-              px: 5,
-              py: 1.5,
-              borderRadius:
-                "12px",
-              fontSize: "18px",
               color: "white",
-              borderColor:
-                "white",
-
-              "&:hover": {
-                borderColor:
-                  "white",
+              mb: 2,
+              fontSize: {
+                xs: "2.5rem",
+                md: "4rem",
               },
             }}
-            onClick={() =>
-              router.push(
-                "/signup"
+          >
+
+            RideGo AI
+
+          </Typography>
+
+          {/* SUBTITLE */}
+
+          <Typography
+            variant="h6"
+            sx={{
+              color: "#e2e8f0",
+              mb: 5,
+              lineHeight: 1.8,
+            }}
+          >
+
+            AI Powered Smart Ride
+            Booking Platform for
+            fast, secure and affordable
+            transportation with
+            live tracking, smart
+            driver allocation and
+            intelligent route prediction.
+
+          </Typography>
+
+          {/* BUTTONS */}
+
+          <Stack
+            direction={{
+              xs: "column",
+              sm: "row",
+            }}
+            spacing={3}
+            justifyContent="center"
+          >
+
+            {/* EXPLORE */}
+
+            <Button
+              variant="contained"
+              size="large"
+              startIcon={
+                <ExploreIcon />
+              }
+              onClick={move}
+              sx={{
+
+                px: 5,
+
+                py: 1.8,
+
+                fontSize: "18px",
+
+                borderRadius: 4,
+
+                fontWeight: "bold",
+
+                background:
+                  "linear-gradient(to right,#16a34a,#22c55e)",
+
+                boxShadow:
+                  "0 4px 20px rgba(34,197,94,0.4)",
+
+              }}
+            >
+
+              Explore Platform
+
+            </Button>
+
+            {/* INSTALL */}
+
+            {
+              showInstall && (
+
+                <Button
+                  variant="contained"
+                  size="large"
+                  startIcon={
+                    <DownloadIcon />
+                  }
+                  onClick={
+                    handleInstallClick
+                  }
+                  sx={{
+
+                    px: 5,
+
+                    py: 1.8,
+
+                    fontSize: "18px",
+
+                    borderRadius: 4,
+
+                    fontWeight: "bold",
+
+                    background:
+                      "linear-gradient(to right,#2563eb,#3b82f6)",
+
+                    boxShadow:
+                      "0 4px 20px rgba(59,130,246,0.4)",
+
+                  }}
+                >
+
+                  Install App
+
+                </Button>
+
               )
             }
-          >
-            Sign Up
-          </Button>
 
-          {/* INSTALL */}
-          <Button
-            variant="contained"
-            color="success"
-            size="large"
-            sx={{
-              px: 5,
-              py: 1.5,
-              borderRadius:
-                "12px",
-              fontSize: "18px",
-              fontWeight: "bold",
-            }}
-            onClick={installApp}
-          >
-            Install App
-          </Button>
+          </Stack>
 
         </Box>
 
-      </Box>
+      </Container>
 
     </Box>
   );
-};
-
-export default IndexPage;
+}
