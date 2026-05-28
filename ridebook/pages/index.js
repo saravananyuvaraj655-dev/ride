@@ -90,9 +90,15 @@ export default function IndexPage() {
   const handleInstallClick =
     async () => {
 
-    if (!deferredPrompt)
-      return;
+    if (!deferredPrompt) {
 
+  alert(
+    "Install feature available only in production mode.\nRun:\nnpm run build\nnpm start"
+  );
+
+  return;
+
+}
     deferredPrompt.prompt();
 
     const {
@@ -289,48 +295,53 @@ export default function IndexPage() {
 
             </Button>
 
-            {/* INSTALL */}
+          
 
-            {
-              showInstall && (
+            <Button
+  variant="contained"
+  size="large"
+  startIcon={
+    <DownloadIcon />
+  }
+  onClick={
+    handleInstallClick
+  }
+  sx={{
 
-                <Button
-                  variant="contained"
-                  size="large"
-                  startIcon={
-                    <DownloadIcon />
-                  }
-                  onClick={
-                    handleInstallClick
-                  }
-                  sx={{
+    px: 5,
 
-                    px: 5,
+    py: 1.8,
 
-                    py: 1.8,
+    fontSize: "18px",
 
-                    fontSize: "18px",
+    borderRadius: 4,
 
-                    borderRadius: 4,
+    fontWeight: "bold",
 
-                    fontWeight: "bold",
+    background:
+      "linear-gradient(to right,#2563eb,#3b82f6)",
 
-                    background:
-                      "linear-gradient(to right,#2563eb,#3b82f6)",
+    boxShadow:
+      "0 4px 20px rgba(59,130,246,0.4)",
 
-                    boxShadow:
-                      "0 4px 20px rgba(59,130,246,0.4)",
+    transition: "0.3s",
 
-                  }}
-                >
+    "&:hover": {
 
-                  Install App
+      transform:
+        "translateY(-3px)",
 
-                </Button>
+      background:
+        "linear-gradient(to right,#1d4ed8,#2563eb)",
 
-              )
-            }
+    },
 
+  }}
+>
+
+  Install App
+
+</Button>
           </Stack>
 
         </Box>

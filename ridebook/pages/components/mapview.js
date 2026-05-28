@@ -1,62 +1,180 @@
-import { useEffect } from "react";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
+import React, {
+  useEffect,
+  useState,
+} from "react";
 
-import {
-  MapContainer,
-  TileLayer,
-  Marker,
-  Polyline,
-} from "react-leaflet";
+const MapView = ({
+  pickup,
+  drop,
+  bestRoute,
+}) => {
 
-export default function MapView({ routes = [], bestRoute, pickup, drop }) {
+  const [
+    components,
+    setComponents,
+  ] = useState(null);
 
   useEffect(() => {
-    delete L.Icon.Default.prototype._getIconUrl;
 
-    L.Icon.Default.mergeOptions({
-      iconRetinaUrl:
-        "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon-2x.png",
-      iconUrl:
-        "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png",
-      shadowUrl:
-        "https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png",
-    });
+    const loadMap =
+      async () => {
+
+        // 🔥 Dynamic Import
+        const L =
+          await import("leaflet");
+
+        const RL =
+          await import(
+            "react-leaflet"
+          );
+
+        // 🔥 Leaflet CSS
+        await import(
+          "leaflet/dist/leaflet.css"
+        );
+
+        // 🔥 Fix Marker Icons
+        delete L.Icon.Default
+          .prototype._getIconUrl;
+
+        L.Icon.Default.mergeOptions({
+
+          iconRetinaUrl:
+            "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
+
+          iconUrl:
+            "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+
+          shadowUrl:
+            "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+
+        });
+
+        setComponents({
+
+          MapContainer:
+            RL.MapContainer,
+
+          TileLayer:
+            RL.TileLayer,
+
+          Marker:
+            RL.Marker,
+
+          Popup:
+            RL.Popup,
+
+          Polyline:
+            RL.Polyline,
+
+        });
+
+      };
+
+    loadMap();
+
   }, []);
 
-  const convertCoords = (coords = []) =>
-    coords.map((c) => [c[1], c[0]]);
+  // 🔥 Loading
+  if (!components) {
+
+    return (
+
+      <div
+        style={{
+          height: "100vh",
+          display: "flex",
+          justifyContent:
+            "center",
+          alignItems:
+            "center",
+          fontSize: "22px",
+          fontWeight: "bold",
+        }}
+      >
+        Loading Map...
+      </div>
+
+    );
+  }
+
+  const {
+    MapContainer,
+    TileLayer,
+    Marker,
+    Popup,
+    Polyline,
+  } = components;
 
   return (
+
     <MapContainer
-      center={[pickup.lat, pickup.lng]}
+      center={[
+        pickup.lat,
+        pickup.lng,
+      ]}
       zoom={13}
-      style={{ height: "100%", width: "100%" }}
+      style={{
+        height: "100vh",
+        width: "100%",
+      }}
     >
-      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
-      {/* All routes */}
-      {routes.map((route, index) =>
-        route?.geometry?.coordinates ? (
+      {/* MAP */}
+
+      <TileLayer
+        attribution='&copy; OpenStreetMap'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+
+      {/* PICKUP */}
+
+      <Marker
+        position={[
+          pickup.lat,
+          pickup.lng,
+        ]}
+      >
+        <Popup>
+          Pickup Location
+        </Popup>
+      </Marker>
+
+      {/* DROP */}
+
+      <Marker
+        position={[
+          drop.lat,
+          drop.lng,
+        ]}
+      >
+        <Popup>
+          Drop Location
+        </Popup>
+      </Marker>
+
+      {/* ROUTE */}
+
+      {
+        bestRoute &&
+        bestRoute.geometry && (
+
           <Polyline
-            key={index}
-            positions={convertCoords(route.geometry.coordinates)}
-            color="gray"
+            positions={
+              bestRoute.geometry.coordinates.map(
+                (coord) => [
+                  coord[1],
+                  coord[0],
+                ]
+              )
+            }
           />
-        ) : null
-      )}
 
-      {/* Best route */}
-      {bestRoute?.geometry?.coordinates && (
-        <Polyline
-          positions={convertCoords(bestRoute.geometry.coordinates)}
-          color="blue"
-          weight={5}
-        />
-      )}
+        )
+      }
 
-      <Marker position={[pickup.lat, pickup.lng]} />
-      <Marker position={[drop.lat, drop.lng]} />
     </MapContainer>
   );
-}
+};
+
+export default MapView;

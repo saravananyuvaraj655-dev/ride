@@ -50,19 +50,22 @@ const DriverDash = () => {
         fullWidth
         variant="contained"
         sx={{ mt: 4 }}
-      >
+      onClick={()=>router.push("/driverdash")}>
         home
       </Button>
+
    <Button
         fullWidth
         variant="contained"
-        sx={{ mt: 4 }}>  riderlist </Button>
+        sx={{ mt: 4 }}
+        onClick={()=>router.push("/riderlist")}>  riderlist </Button>
+
       <Button
         fullWidth
         variant="contained"
         color="success"
         sx={{ mt: 2 }}
-      >
+     onClick={()=>router.push("/ridehistory")}>
         history
       </Button>
 
@@ -71,7 +74,7 @@ const DriverDash = () => {
         variant="contained"
         color="warning"
         sx={{ mt: 2 }}
-      >
+      onClick={()=>router.push("/profile")}>
         Profile
       </Button>
 
@@ -80,7 +83,7 @@ const DriverDash = () => {
         variant="contained"
         color="error"
         sx={{ mt: 2 }}
-      >
+      onClick={()=>router.push("/")}>
         Logout
       </Button>
 
@@ -218,13 +221,50 @@ const DriverDash = () => {
 
   return (
 
-    <Box
-      sx={{
-        background:
-          "#f8fafc",
-        minHeight: "100vh",
-      }}
-    >
+   <Box
+  sx={{
+    minHeight: "100vh",
+    position: "relative",
+    overflow: "hidden",
+  }}
+>
+
+  {/* 🎬 BACKGROUND VIDEO */}
+  <video
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="auto"
+    style={{
+      position: "fixed",
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      top: 0,
+      left: 0,
+      zIndex: -2,
+    }}
+  >
+    <source
+      src="/videos/ridenode-bg.mp4"
+      type="video/mp4"
+    />
+  </video>
+
+  {/* 🌑 DARK OVERLAY */}
+  <Box
+    sx={{
+      position: "fixed",
+      width: "100%",
+      height: "100%",
+      top: 0,
+      left: 0,
+      background:
+        "rgba(0,0,0,0.45)",
+      zIndex: -1,
+    }}
+  />
 
       {/* 🔥 TOP BAR */}
       <Box
@@ -259,6 +299,7 @@ const DriverDash = () => {
           fontSize: "35px",
           fontWeight: "bold",
           textAlign: "center",
+          color:"white"
         }}
       >
         Welcome {driver?.name}
@@ -332,7 +373,10 @@ const DriverDash = () => {
           margin: "40px auto",
           padding: "25px",
           borderRadius: "20px",
-          background: "#e3f2fd",
+         background: "rgba(255,255,255,0.12)",
+backdropFilter: "blur(14px)",
+border: "1px solid rgba(255,255,255,0.2)",
+color: "white",
         }}
       >
 

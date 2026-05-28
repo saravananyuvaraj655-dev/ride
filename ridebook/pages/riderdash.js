@@ -218,14 +218,57 @@ const DrawerList = (
 
   return (
 
-    <Box
-      sx={{
-        minHeight: "100vh",
-        background:
-          "linear-gradient(to right, #f5f7fa, #c3cfe2)",
-        p: 4,
-      }}
-    >
+   <Box
+  sx={{
+    minHeight: "100vh",
+    position: "relative",
+    overflow: "hidden",
+  }}
+>
+
+  {/* 🎬 BACKGROUND VIDEO */}
+  <video
+    autoPlay
+    loop
+    muted
+    playsInline
+    style={{
+      position: "fixed",
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      top: 0,
+      left: 0,
+      zIndex: -2,
+    }}
+  >
+    <source
+      src="/videos/ridenode-bg.mp4"
+      type="video/mp4"
+    />
+  </video>
+
+  {/* 🌑 DARK OVERLAY */}
+  <Box
+    sx={{
+      position: "fixed",
+      top: 0,
+      left: 0,
+      width: "100%",
+      height: "100%",
+      background:
+        "rgba(0,0,0,0.45)",
+      zIndex: -1,
+    }}
+  />
+
+  {/* MAIN CONTENT */}
+  <Box
+    sx={{
+      p: 4,
+      color: "white",
+    }}
+  >
 <Box
   sx={{
     display: "flex",
@@ -559,8 +602,9 @@ const DrawerList = (
 
 </Grid>
 <Footer/>
-    </Box>
-  );
+   </Box>
+</Box>
+);
 };
 
 export default RiderDash;

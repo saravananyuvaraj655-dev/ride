@@ -8,7 +8,8 @@ import {
   Paper,
   Box,
   Typography,
-  TextField
+  TextField,
+  Button
 } from "@mui/material";
 
 import { useEffect, useState } from "react";
@@ -102,6 +103,7 @@ function move(){
       </TableContainer>
 <Button variant='contained' onclick={move}>Back to home</Button>
     </Box>
+    
   );
 };
 
