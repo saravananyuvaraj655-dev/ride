@@ -348,6 +348,7 @@ app.post("/completeride", async (req, res) => {
       driverId:ride.driverId,
       pickup:ride.pickup,
       drop:ride.drop,
+      earnings:rideDetails.price
     })
     res.json({
       message: "Ride Completed ✅",
@@ -360,6 +361,11 @@ app.post("/completeride", async (req, res) => {
   }
 });
 
+app.get("/gethistory",async(req,res)=>{
+  const driver=await driverLoginLog.findOne().sort({_id:-1});
+  const details=await Complete.findOne({driverId:driver});
+  return res.json(details);
+})
 app.post("/driverrequest", async (req, res) => {
   try {
     const { vehicle, lic } = req.body;
