@@ -24,7 +24,10 @@ const Login = () => {
     e.preventDefault(); // 
    console.log(data);
     try {
-      const res = await axios.post("http://localhost:5001/login", data);
+      const res = await axios.post(
+  "https://ride-2.onrender.com/login",
+  data
+);
 
       alert(res.data.message || "Login successful ✅");
       console.log(res.data.user.role);
@@ -42,61 +45,147 @@ const Login = () => {
   };
 
   return (
-    <Box
+  <Box
+    sx={{
+      minHeight: "100vh",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      background:
+        "linear-gradient(135deg,#0f172a,#1e293b,#2563eb)",
+      padding: 2,
+    }}
+  >
+    <Card
       sx={{
-        height: "100vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        background: "#f5f5f5",
+        width: 420,
+        borderRadius: 5,
+        backdropFilter: "blur(20px)",
+        background: "rgba(255,255,255,0.12)",
+        border: "1px solid rgba(255,255,255,0.2)",
+        boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
+        p: 2,
       }}
     >
-      <Card sx={{ width: 350, padding: 3, borderRadius: 3 }}>
-        <CardContent>
+      <CardContent>
+        <Typography
+          align="center"
+          sx={{
+            color: "#fff",
+            fontWeight: "bold",
+            fontSize: "2rem",
+            mb: 1,
+          }}
+        >
+          RideNode
+        </Typography>
 
-          <Typography align="center" variant="h5" fontWeight="bold">
-            🔐 Sign In
-          </Typography>
+        <Typography
+          align="center"
+          sx={{
+            color: "rgba(255,255,255,0.8)",
+            mb: 3,
+          }}
+        >
+          Smart AI Ride Booking Platform
+        </Typography>
 
-          <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit}>
+          <TextField
+            label="Email Address"
+            name="email"
+            type="email"
+            fullWidth
+            value={data.email}
+            onChange={handleChange}
+            margin="normal"
+            required
+            InputLabelProps={{
+              style: { color: "#ffffff" },
+            }}
+            InputProps={{
+              style: { color: "#ffffff" },
+            }}
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                "& fieldset": {
+                  borderColor: "rgba(255,255,255,0.4)",
+                },
+                "&:hover fieldset": {
+                  borderColor: "#60a5fa",
+                },
+              },
+            }}
+          />
 
-            <TextField
-              label="Email"
-              name="email"                // 🔥 REQUIRED
-              type="email"
-              fullWidth
-              value={data.email}
-              onChange={handleChange}
-              margin="normal"
-              required
-            />
+          <TextField
+            label="Password"
+            name="password"
+            type="password"
+            fullWidth
+            value={data.password}
+            onChange={handleChange}
+            margin="normal"
+            required
+            InputLabelProps={{
+              style: { color: "#ffffff" },
+            }}
+            InputProps={{
+              style: { color: "#ffffff" },
+            }}
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                "& fieldset": {
+                  borderColor: "rgba(255,255,255,0.4)",
+                },
+                "&:hover fieldset": {
+                  borderColor: "#60a5fa",
+                },
+              },
+            }}
+          />
 
-            <TextField
-              label="Password"
-              name="password"            // 🔥 REQUIRED
-              type="password"
-              fullWidth
-              value={data.password}
-              onChange={handleChange}
-              margin="normal"
-              required
-            />
+          <Button
+            type="submit"
+            fullWidth
+            variant="contained"
+            sx={{
+              mt: 3,
+              py: 1.5,
+              borderRadius: 3,
+              fontWeight: "bold",
+              fontSize: "16px",
+              background:
+                "linear-gradient(90deg,#2563eb,#3b82f6)",
+            }}
+          >
+            Login
+          </Button>
 
-            <Button
-              type="submit"              // 🔥 IMPORTANT
-              variant="contained"
-              fullWidth
-              sx={{ mt: 2 }}
+          <Typography
+            align="center"
+            sx={{
+              mt: 3,
+              color: "#ffffff",
+            }}
+          >
+            New to RideNode?{" "}
+            <span
+              onClick={() => router.push("/signup")}
+              style={{
+                color: "#60a5fa",
+                cursor: "pointer",
+                fontWeight: "bold",
+              }}
             >
-              Login
-            </Button>
-
-          </form>
-
-        </CardContent>
-      </Card>
-    </Box>
-  );
+              Create Account
+            </span>
+          </Typography>
+        </form>
+      </CardContent>
+    </Card>
+  </Box>
+);
 };
 
 export default Login;
