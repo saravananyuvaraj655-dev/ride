@@ -2,15 +2,23 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const axios = require("axios");
+require("dotenv").config();
+
 const app = express();
+
 // ================== MIDDLEWARE ==================
 app.use(express.json());
 app.use(cors());
+
 // ================== DB CONNECTION ==================
 mongoose
-  .connect("mongodb://127.0.0.1:27017/ride_management")
-  .then(() => console.log("✅ Connected to MongoDB"))
-  .catch((err) => console.log("❌ DB Error:", err));
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+    console.log("✅ MongoDB Atlas Connected");
+  })
+  .catch((err) => {
+    console.log("❌ DB Error:", err);
+  });
 
 const userSchema = new mongoose.Schema({
   customId:String,
