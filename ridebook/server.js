@@ -824,10 +824,7 @@ app.post("/api/route", async (req, res) => {
       const distance = route.distance / 1000;
       const duration = route.duration / 60;
 
-      const score =
-        distance * 0.4 +
-        duration * 0.4 +
-        traffic * 0.2;
+      const score =distance * 0.4 + duration * 0.4 +   traffic * 0.2;
 
       if (score < bestScore) {
         bestScore = score;
