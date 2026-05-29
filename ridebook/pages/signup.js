@@ -69,7 +69,7 @@ const Signup = () => {
 
     try {
       const res = await axios.post(
-  "https://ride-2.onrender.com/signup",
+  "https://ride-3.onrender.com/signup",
   payload
 );
 
