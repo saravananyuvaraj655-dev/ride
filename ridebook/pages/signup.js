@@ -68,7 +68,10 @@ const Signup = () => {
     setLoading(true);
 
     try {
-      const res = await axios.post("http://localhost:5001/signup", payload);
+      const res = await axios.post(
+  "https://ride-2.onrender.com/signup",
+  payload
+);
 
       alert(res.data.message || "✅ Signup successful!");
 
@@ -98,124 +101,196 @@ const Signup = () => {
     }
   };
 
-  return (
-    <div style={{ display: "flex", justifyContent: "center", padding: "30px" }}>
-      <Card style={{ width: "400px", padding: "20px", borderRadius: "15px" }}>
-        <CardContent>
+ return (
+  <div
+    style={{
+      minHeight: "100vh",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      background:
+        "linear-gradient(135deg,#0f172a,#1e293b,#2563eb)",
+      padding: "20px",
+    }}
+  >
+    <Card
+      sx={{
+        width: 450,
+        p: 3,
+        borderRadius: 5,
+        backdropFilter: "blur(20px)",
+        background: "rgba(255,255,255,0.12)",
+        border: "1px solid rgba(255,255,255,0.2)",
+        boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+      }}
+    >
+      <CardContent>
+        <Typography
+          align="center"
+          fontSize="32px"
+          fontWeight="bold"
+          color="white"
+        >
+          RideNode
+        </Typography>
 
-          <Typography align="center" fontSize="28px" fontWeight="bold">
-            🚕 User Registration
-          </Typography>
+        <Typography
+          align="center"
+          sx={{
+            mb: 2,
+            color: "rgba(255,255,255,0.8)",
+          }}
+        >
+          Smart Mobility Platform
+        </Typography>
 
-          <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit}>
+          <TextField
+            label="Full Name"
+            name="name"
+            fullWidth
+            value={data.name}
+            onChange={handleChange}
+            margin="normal"
+            required
+          />
 
-            <TextField
-              label="Full Name"
-              name="name"
-              fullWidth
-              value={data.name}
+          <TextField
+            label="Email Address"
+            name="email"
+            type="email"
+            fullWidth
+            value={data.email}
+            onChange={handleChange}
+            margin="normal"
+            required
+          />
+
+          <TextField
+            label="Phone Number"
+            name="phone"
+            fullWidth
+            value={data.phone}
+            onChange={handleChange}
+            margin="normal"
+            required
+          />
+
+          <TextField
+            label="Password"
+            name="password"
+            type="password"
+            fullWidth
+            value={data.password}
+            onChange={handleChange}
+            margin="normal"
+            required
+          />
+
+          <TextField
+            label="Confirm Password"
+            name="confirmPassword"
+            type="password"
+            fullWidth
+            value={data.confirmPassword}
+            onChange={handleChange}
+            margin="normal"
+            required
+          />
+
+          <FormControl
+            fullWidth
+            margin="normal"
+            required
+          >
+            <InputLabel>Role</InputLabel>
+
+            <Select
+              name="role"
+              value={data.role}
               onChange={handleChange}
-              margin="normal"
-              required
-            />
-
-            <TextField
-              label="Email Address"
-              name="email"
-              type="email"
-              fullWidth
-              value={data.email}
-              onChange={handleChange}
-              margin="normal"
-              required
-            />
-
-            <TextField
-              label="Phone"
-              name="phone"
-              fullWidth
-              value={data.phone}
-              onChange={handleChange}
-              margin="normal"
-              required
-            />
-
-            <TextField
-              label="Password"
-              name="password"
-              type="password"
-              fullWidth
-              value={data.password}
-              onChange={handleChange}
-              margin="normal"
-              required
-            />
-
-            <TextField
-              label="Confirm Password"
-              name="confirmPassword"
-              type="password"
-              fullWidth
-              value={data.confirmPassword}
-              onChange={handleChange}
-              margin="normal"
-              required
-            />
-
-            {/* ROLE */}
-            <FormControl fullWidth margin="normal" required>
-              <InputLabel>Role</InputLabel>
-              <Select
-                name="role"
-                value={data.role}
-                onChange={handleChange}
-                label="Role"
-              >
-                <MenuItem value="customer">Customer</MenuItem>
-                <MenuItem value="driver">Driver</MenuItem>
-              </Select>
-            </FormControl>
-
-            {/* DRIVER FIELDS */}
-            {data.role === "driver" && (
-              <>
-                <TextField
-                  label="Vehicle Type"
-                  name="vehicleType"
-                  fullWidth
-                  value={data.vehicleType}
-                  onChange={handleChange}
-                  margin="normal"
-                  required
-                />
-
-                <TextField
-                  label="Driving License Number"
-                  name="license"
-                  fullWidth
-                  value={data.license}
-                  onChange={handleChange}
-                  margin="normal"
-                  required
-                />
-              </>
-            )}
-
-            <Button
-              type="submit"
-              variant="contained"
-              fullWidth
-              sx={{ mt: 2 }}
-              disabled={loading}
+              label="Role"
             >
-              {loading ? <CircularProgress size={24} /> : "Register"}
-            </Button>
+              <MenuItem value="customer">
+                Customer
+              </MenuItem>
 
-          </form>
-        </CardContent>
-      </Card>
-    </div>
-  );
+              <MenuItem value="driver">
+                Driver
+              </MenuItem>
+            </Select>
+          </FormControl>
+
+          {data.role === "driver" && (
+            <>
+              <TextField
+                label="Vehicle Type"
+                name="vehicleType"
+                fullWidth
+                value={data.vehicleType}
+                onChange={handleChange}
+                margin="normal"
+                required
+              />
+
+              <TextField
+                label="Driving License Number"
+                name="license"
+                fullWidth
+                value={data.license}
+                onChange={handleChange}
+                margin="normal"
+                required
+              />
+            </>
+          )}
+
+          <Button
+            type="submit"
+            variant="contained"
+            fullWidth
+            disabled={loading}
+            sx={{
+              mt: 3,
+              py: 1.5,
+              fontWeight: "bold",
+              borderRadius: 3,
+              fontSize: "16px",
+            }}
+          >
+            {loading ? (
+              <CircularProgress size={24} />
+            ) : (
+              "Create Account"
+            )}
+          </Button>
+
+          <Typography
+            align="center"
+            sx={{
+              mt: 3,
+              color: "white",
+            }}
+          >
+            Already a member?{" "}
+            <span
+              onClick={() =>
+                router.push("/login")
+              }
+              style={{
+                color: "#60a5fa",
+                cursor: "pointer",
+                fontWeight: "bold",
+              }}
+            >
+              Login here
+            </span>
+          </Typography>
+        </form>
+      </CardContent>
+    </Card>
+  </div>
+);
 };
 
 export default Signup;
