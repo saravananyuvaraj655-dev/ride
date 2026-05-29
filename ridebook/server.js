@@ -108,6 +108,35 @@ const offerSchema = new mongoose.Schema({
 });
 const Offer = mongoose.model("Offer", offerSchema);
 
+const completeRideSchema = new mongoose.Schema({
+  rideId: {
+    type: String,
+    required: true,
+  },
+
+  riderId: {
+    type: String,
+    required: true,
+  },
+
+  driverId: {
+    type: String,
+    required: true,
+  },
+
+  pickup: String,
+
+  drop: String,
+
+  earnings: {
+    type: Number,
+    default: 0,
+  },
+
+  time: {   type: Date,  default: Date.now,},
+});
+const Complete = mongoose.model(  "Complete",  completeRideSchema);
+
 const loginlog=new mongoose.Schema({
     customId:String,
   email: String,
@@ -313,6 +342,13 @@ app.post("/completeride", async (req, res) => {
     }
     ride.status = "completed";
     await ride.save();
+    await Complete.create({
+      rideId:rideId,
+      riderId:ride.riderId,
+      driverId:ride.driverId,
+      pickup:ride.pickup,
+      drop:ride.drop,
+    })
     res.json({
       message: "Ride Completed ✅",
     });
