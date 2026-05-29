@@ -802,7 +802,7 @@ app.post("/api/route", async (req, res) => {
 
     try {
       const aiRes = await axios.post(
-        "http://127.0.0.1:5000/predict",
+        "https://ride-1-ffcj.onrender.com/predict",
         {
           time_of_day,
           day_of_week,
