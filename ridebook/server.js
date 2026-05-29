@@ -109,30 +109,12 @@ const offerSchema = new mongoose.Schema({
 const Offer = mongoose.model("Offer", offerSchema);
 
 const completeRideSchema = new mongoose.Schema({
-  rideId: {
-    type: String,
-    required: true,
-  },
-
-  riderId: {
-    type: String,
-    required: true,
-  },
-
-  driverId: {
-    type: String,
-    required: true,
-  },
-
+  rideId: { type: String, required: true, },
+  riderId: {  type: String, required: true,},
+  driverId: { type: String, required: true,},
   pickup: String,
-
   drop: String,
-
-  earnings: {
-    type: Number,
-    default: 0,
-  },
-
+  earnings: {  type: Number, default: 0,},
   time: {   type: Date,  default: Date.now,},
 });
 const Complete = mongoose.model(  "Complete",  completeRideSchema);
