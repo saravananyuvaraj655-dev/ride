@@ -71,7 +71,7 @@ const DrawerList = (
            <ListItem disablePadding>
              <ListItemButton
                onClick={() =>
-                 router.push("/profile")}
+                 router.push("/riderprofile")}
              >
                <ListItemText
                  primary="profile"

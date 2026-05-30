@@ -109,7 +109,7 @@ const Profile = () => {
               fontSize: "18px",
             }}
           >
-            🚕 {user?.role}
+            {user?.role}
           </Typography>
         </Box>
 

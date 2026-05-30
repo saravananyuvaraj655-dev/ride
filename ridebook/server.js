@@ -333,8 +333,8 @@ app.get("/getdetails",async(req,res)=>{
 
 app.get("/getdriver",async(req,res)=>{
 const det=await driverLoginLog.findOne().sort({_id:-1});
-const driver=await Driver.findOne({customId:det.customId});
-res.json(driver);  
+const driver=await Driver.findOne({customId:det.driverId});
+res.json(driver); 
 })
 
 app.get("/getongoingride/:rideId", async (req, res) => {
