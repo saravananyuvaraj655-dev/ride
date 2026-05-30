@@ -3,7 +3,7 @@ import axios from "axios";
 export const searchPlaces = async (query) => {
   try {
     const res = await axios.get(
-      `http://localhost:5001/api/search?q=${query}`
+      `https://ride-2.onrender.com/api/search?q=${query}`
     );
 
     console.log("Search Results:", res.data);

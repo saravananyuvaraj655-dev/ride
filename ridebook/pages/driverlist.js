@@ -24,8 +24,9 @@ const DriverList = () => {
   useEffect(() => {
     const getDrivers = async () => {
       try {
-        const res = await axios.get("http://localhost:5001/getdrivers");
-        setDrivers(res.data);
+        const res = await axios.get("https://ride-2.onrender.com/getdrivers");
+        console.log(res.data);
+        setDrivers(Array.isArray(res.data) ? res.data : []);
       } catch (err) {
         console.error(err);
       }
@@ -37,7 +38,7 @@ const DriverList = () => {
 function move(){
   router.push("/driverdash");
 }
-  const filteredDrivers = drivers.filter((driver) => {
+ const filteredDrivers = (drivers || []).filter((driver) => {
     const text = search.toLowerCase();
 
     return (
@@ -51,11 +52,70 @@ function move(){
   });
 
   return (
-    <Box sx={{ p: 4 }}>
+  <Box
+  sx={{
+    minHeight: "100vh",
+    background:
+      "linear-gradient(135deg,#0f172a,#1e293b,#2563eb)",
+    p: 4,
+  }}
+>
 
-      <Typography variant="h4" fontWeight="bold" gutterBottom>
-        Driver Details </Typography>
+      <Typography
+  variant="h3"
+  align="center"
+  sx={{
+    color: "white",
+    fontWeight: "bold",
+    mb: 3,
+  }}
+>
+  🚕 RideNova Driver Management
+</Typography>
+<Box
+  sx={{
+    display: "flex",
+    gap: 2,
+    mb: 3,
+    flexWrap: "wrap",
+  }}
+>
+  <Paper
+    sx={{
+      p: 2,
+      flex: 1,
+      background:
+        "linear-gradient(135deg,#2563eb,#3b82f6)",
+      color: "white",
+      borderRadius: 3,
+    }}
+  >
+    <Typography variant="h6">
+      Total Drivers
+    </Typography>
+    <Typography variant="h4">
+      {drivers.length}
+    </Typography>
+  </Paper>
 
+  <Paper
+    sx={{
+      p: 2,
+      flex: 1,
+      background:
+        "linear-gradient(135deg,#16a34a,#22c55e)",
+      color: "white",
+      borderRadius: 3,
+    }}
+  >
+    <Typography variant="h6">
+      Search Results
+    </Typography>
+    <Typography variant="h4">
+      {filteredDrivers.length}
+    </Typography>
+  </Paper>
+</Box>
       <TextField
         fullWidth
         placeholder="Search Driver..."
@@ -64,11 +124,23 @@ function move(){
         sx={{ mb: 3 }}
       />
 
-      <TableContainer component={Paper} elevation={5}>
+     <TableContainer
+  component={Paper}
+  sx={{
+    borderRadius: 4,
+    overflow: "hidden",
+    backdropFilter: "blur(20px)",
+  }}
+>
         <Table>
 
           <TableHead>
-            <TableRow sx={{ backgroundColor: "#2e7d32" }}>
+           <TableRow
+  sx={{
+    background:
+      "linear-gradient(90deg,#2563eb,#3b82f6)",
+  }}
+>
               <TableCell sx={{ color: "white" }}>ID</TableCell>
               <TableCell sx={{ color: "white" }}>Name</TableCell>
               <TableCell sx={{ color: "white" }}>Email</TableCell>
@@ -79,8 +151,8 @@ function move(){
           </TableHead>
 
           <TableBody>
-            {filteredDrivers.length > 0 ? (
-              filteredDrivers.map((driver, index) => (
+            {drivers.length > 0 ? (
+              drivers.map((driver, index) => (
                 <TableRow key={index} hover>
                   <TableCell>{driver.customId}</TableCell>
                   <TableCell>{driver.name}</TableCell>
@@ -101,7 +173,21 @@ function move(){
 
         </Table>
       </TableContainer>
-<Button variant='contained' onclick={move}>Back to home</Button>
+<Button
+  variant="contained"
+  fullWidth
+  sx={{
+    mt: 3,
+    py: 1.5,
+    borderRadius: 3,
+    fontWeight: "bold",
+    background:
+      "linear-gradient(90deg,#2563eb,#3b82f6)",
+  }}
+  onClick={move}
+>
+  Back to Dashboard
+</Button>
     </Box>
     
   );

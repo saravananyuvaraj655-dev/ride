@@ -18,13 +18,16 @@ const { vehicle } = router.query;
 const pickupTimeout = useRef(null);
 const dropTimeout = useRef(null);
 
- let timeout;
 const handlePickupChange = (value) => {
   setPickup(value);
-  clearTimeout(timeout);
-  timeout = setTimeout(async () => {
+
+  if (pickupTimeout.current) {
+    clearTimeout(pickupTimeout.current);
+  }
+ pickupTimeout.current = setTimeout(async () => {
     if (value.length > 2) {
       const results = await searchPlaces(value);
+      console.log("Pickup Results:", results);
       setPickupList(results);
     }
   }, 500); // 500ms delay
@@ -39,6 +42,7 @@ const handlePickupChange = (value) => {
   dropTimeout.current = setTimeout(async () => {
     if (value.length > 2) {
       const results = await searchPlaces(value);
+      console.log("Drop Results:", results);
       setDropList(results);
     }
   }, 500); // 500ms delay
@@ -141,27 +145,6 @@ const handlePickupChange = (value) => {
   let finalPickup = pickupCoords;
   let finalDrop = dropCoords;
 
-  await axios.post(
-  "https://ride-2.onrender.com/saveride",
-  {
-
-    pickup: finalPickup.name,
-
-    drop: finalDrop.name,
-
-    pickupLat: finalPickup.lat,
-
-    pickupLng: finalPickup.lng,
-
-    dropLat: finalDrop.lat,
-
-    dropLng: finalDrop.lng,
-
-    vehicle: vehicle,
-
-  }
-);
-
   // 🔥 If GPS already selected → DO NOT search again
   if (!finalPickup && pickup !== "Current Location") {
     const results = await searchPlaces(pickup);
@@ -181,6 +164,26 @@ const handlePickupChange = (value) => {
     alert("Location not found ❌");
     return;
   }
+ await axios.post(
+  "https://ride-2.onrender.com/saveride",
+  {
+
+    pickup: finalPickup.name,
+
+    drop: finalDrop.name,
+
+    pickupLat: finalPickup.lat,
+
+    pickupLng: finalPickup.lng,
+
+    dropLat: finalDrop.lat,
+
+    dropLng: finalDrop.lng,
+
+    vehicle: vehicle,
+
+  }
+);
 
  router.push({
   pathname: "/airoute",

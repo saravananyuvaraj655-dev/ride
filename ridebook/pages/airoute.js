@@ -24,8 +24,8 @@ function BottomPanel({  bestRoute, vehicle,router}) {
   const ridebook=async(e)=>{
   try {
 
-    const res = await axios.post(
-      "http://localhost:5001/ridebook",
+    await axios.post(
+  "https://ride-2.onrender.com/ridebook",
       {
         distance,
         vehicle,
@@ -49,17 +49,61 @@ function BottomPanel({  bestRoute, vehicle,router}) {
 };
    
   return (
-    <div style={styles.container}>
-      <h2>🚕 Ride Details</h2>
+  <div style={styles.container}>
+    <h2
+      style={{
+        textAlign: "center",
+        marginBottom: "20px",
+      }}
+    >
+      🚕 RideNode AI Route
+    </h2>
 
-      <p><strong>Vehicle:</strong> {vehicle}</p>
-      <p><strong>Distance:</strong> {distance} km</p>
-      <p><strong>ETA:</strong> {duration} min</p>
-      <p><strong>Price:</strong> ₹{price}</p>
+    <div style={styles.row}>
+      <div style={styles.card}>
+        <h4>Vehicle</h4>
+        <p>{vehicle}</p>
+      </div>
 
-      <button style={styles.button} onClick={ridebook}>Book {vehicle}</button>
+      <div style={styles.card}>
+        <h4>Distance</h4>
+        <p>{distance} km</p>
+      </div>
     </div>
-  );
+
+    <div style={styles.row}>
+      <div style={styles.card}>
+        <h4>ETA</h4>
+        <p>{duration} min</p>
+      </div>
+
+      <div style={styles.card}>
+        <h4>Fare</h4>
+        <p>₹{price}</p>
+      </div>
+    </div>
+
+    <div
+      style={{
+        marginTop: "15px",
+        padding: "10px",
+        borderRadius: "10px",
+        background:
+          "rgba(34,197,94,0.15)",
+        textAlign: "center",
+      }}
+    >
+      🤖 AI selected the fastest route for your trip
+    </div>
+
+    <button
+      style={styles.button}
+      onClick={ridebook}
+    >
+      Book {vehicle} • ₹{price}
+    </button>
+  </div>
+);
 }
 
 export default function RiderDashboard() {
@@ -93,7 +137,7 @@ export default function RiderDashboard() {
   // 🔥 Fetch Route
   const fetchRoutes = async (p, d) => {
     try {
-      const res = await axios.post("http://localhost:5001/api/route", {
+      const res = await axios.post("https://ride-2.onrender.com/api/route", {
         pickup: p,
         drop: d,
       });
@@ -137,25 +181,49 @@ export default function RiderDashboard() {
 const styles = {
   container: {
     position: "absolute",
-    bottom: 0,
-    width: "100%",
-    background: "white",
-    padding: "20px",
-    boxShadow: "0 -2px 10px rgba(0,0,0,0.2)",
-    borderTopLeftRadius: "20px",
-    borderTopRightRadius: "20px",
+    bottom: 20,
+    left: "50%",
+    transform: "translateX(-50%)",
+    width: "95%",
+    maxWidth: "700px",
+    background: "rgba(15,23,42,0.9)",
+    backdropFilter: "blur(20px)",
+    padding: "25px",
+    borderRadius: "25px",
+    boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
+    border: "1px solid rgba(255,255,255,0.1)",
+    color: "white",
     zIndex: 1000,
   },
 
   button: {
     width: "100%",
-    padding: "14px",
-    background: "#1976d2",
+    padding: "16px",
+    background:
+      "linear-gradient(90deg,#2563eb,#3b82f6)",
     color: "white",
     border: "none",
-    borderRadius: "10px",
-    marginTop: "15px",
+    borderRadius: "14px",
+    marginTop: "20px",
     cursor: "pointer",
-    fontSize: "16px",
+    fontSize: "17px",
+    fontWeight: "bold",
+    transition: "0.3s",
+  },
+
+  row: {
+    display: "flex",
+    justifyContent: "space-between",
+    marginTop: "10px",
+    marginBottom: "10px",
+  },
+
+  card: {
+    background: "rgba(255,255,255,0.08)",
+    padding: "12px",
+    borderRadius: "12px",
+    textAlign: "center",
+    flex: 1,
+    margin: "5px",
   },
 };

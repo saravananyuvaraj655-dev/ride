@@ -40,37 +40,69 @@ const About = () => {
           }}
         >
           <Typography variant="h3" fontWeight="bold">
-            About Ride Booking App
+           RideNova
           </Typography>
 
           <Typography sx={{ mt: 2, fontSize: "18px", opacity: 0.95 }}>
-            Safe • Fast • Affordable • Smart Travel
+           AI Powered Smart Mobility Platform
           </Typography>
         </Box>
 
         <Box sx={{ p: 5 }}>
-          <Typography
-            variant="h5"
-            fontWeight="bold"
-            color="primary"
-            gutterBottom
-          >
-            Why Choose Our App?
-          </Typography>
+          <Divider sx={{ my: 5 }} />
 
-          <Typography
-            sx={{
-              fontSize: "17px",
-              lineHeight: 2,
-              color: "#444",
-              textAlign: "justify",
-            }}
-          >
-            Our Ride Booking App helps users travel easily with Bike, Auto, and
-            Cab booking services. It offers smart route guidance, live location
-            tracking, fare estimation, and a smooth booking experience for daily
-            commuters, students, office workers, and tourists.
-          </Typography>
+<Typography
+  variant="h5"
+  fontWeight="bold"
+  color="primary"
+>
+  🌟 Why RideNova?
+</Typography>
+
+<Typography
+  sx={{
+    mt: 2,
+    lineHeight: 2,
+    color: "#444",
+  }}
+>
+  RideNova combines Artificial Intelligence,
+  Real-Time Navigation, Smart Pricing,
+  Driver Management and Cloud Technology
+  into one powerful transportation platform.
+  Our mission is to provide safer,
+  smarter and faster mobility solutions.
+</Typography>
+
+<Grid container spacing={3} sx={{ mt: 3, px: 4 }}>
+  {[
+    { value: "10K+", label: "Happy Riders" },
+    { value: "500+", label: "Active Drivers" },
+    { value: "25K+", label: "Completed Trips" },
+    { value: "99%", label: "Customer Satisfaction" },
+  ].map((item, index) => (
+    <Grid item xs={6} md={3} key={index}>
+      <Paper
+        sx={{
+          textAlign: "center",
+          p: 2,
+          borderRadius: 3,
+          background:
+            "linear-gradient(135deg,#2563eb,#3b82f6)",
+          color: "white",
+        }}
+      >
+        <Typography variant="h4" fontWeight="bold">
+          {item.value}
+        </Typography>
+
+        <Typography>
+          {item.label}
+        </Typography>
+      </Paper>
+    </Grid>
+  ))}
+</Grid>
 
           <Divider sx={{ my: 5 }} />
           <Typography
@@ -84,23 +116,31 @@ const About = () => {
 
           <Grid container spacing={3} sx={{ mt: 1 }}>
             {[
-              {
-                title: "📍 Smart Navigation",
-                text: "Find best routes with shortest time and distance.",
-              },
-              {
-                title: "💰 Transparent Pricing",
-                text: "Fare shown before booking based on vehicle and distance.",
-              },
-              {
-                title: "🚗 Multiple Vehicles",
-                text: "Choose Bike, Auto, or Cab anytime.",
-              },
-              {
-                title: "🛡 Safe Travel",
-                text: "Trusted rides with secure booking experience.",
-              },
-            ].map((item, index) => (
+  {
+    title: "🤖 AI Route Optimization",
+    text: "Machine learning powered route prediction for faster travel.",
+  },
+  {
+    title: "📍 Real-Time Tracking",
+    text: "Track drivers and rides with live map updates.",
+  },
+  {
+    title: "💰 Dynamic Fare Prediction",
+    text: "Accurate fare estimation based on distance and vehicle type.",
+  },
+  {
+    title: "🚖 Multi Vehicle Booking",
+    text: "Book Bike, Auto and Cab rides instantly.",
+  },
+  {
+    title: "🔒 Secure Authentication",
+    text: "Safe login and protected account management.",
+  },
+  {
+    title: "📊 Smart Analytics",
+    text: "Monitor ride statistics, earnings and performance.",
+  },
+].map((item, index) => (
               <Grid item xs={12} md={6} key={index}>
                 <Card
                   sx={{
@@ -190,9 +230,12 @@ const About = () => {
           <Divider sx={{ my: 5 }} />
 
           {/* Footer */}
-          <Typography align="center" color="gray">
-            © 2026 Ride Booking App | Powered by Smart Mobility
-          </Typography>
+          <Typography
+  align="center"
+  color="gray"
+>
+  🚕 RideNova © 2026 | AI Powered Smart Mobility Platform
+</Typography>
         </Box>
       </Paper>
     </Box>
