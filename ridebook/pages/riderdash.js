@@ -100,7 +100,7 @@ const DrawerList = (
       try {
 
         const res = await axios.get(
-          "http://localhost:5001/getdetails"
+          "https://ride-2.onrender.com/getdetails"
         );
 
         setUser(res.data);
@@ -182,7 +182,7 @@ const DrawerList = (
       try {
 
         const res = await axios.get(
-          "http://localhost:5001/getoffers"
+          "https://ride-2.onrender.com/getoffers"
         );
 
         setOffers(res.data);
@@ -249,18 +249,15 @@ const DrawerList = (
   </video>
 
   {/* 🌑 DARK OVERLAY */}
-  <Box
-    sx={{
-      position: "fixed",
-      top: 0,
-      left: 0,
-      width: "100%",
-      height: "100%",
-      background:
-        "rgba(0,0,0,0.45)",
-      zIndex: -1,
-    }}
-  />
+ <Box
+  sx={{
+    position: "fixed",
+    inset: 0,
+    background:
+      "linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.65))",
+    zIndex: -1,
+  }}
+/>
 
   {/* MAIN CONTENT */}
   <Box
@@ -301,13 +298,28 @@ const DrawerList = (
       {/* HEADER */}
       <Box sx={{ textAlign: "center", mb: 6 }}>
 
-        <Typography
-          variant="h3"
-          fontWeight="bold"
-        >
-          Welcome, {user?.name || "User"} 
-        </Typography>
+       <Typography
+  variant="h2"
+  fontWeight="bold"
+  sx={{
+    color: "#fff",
+    textShadow:
+      "0px 4px 20px rgba(0,0,0,0.8)",
+  }}
+>
+  Welcome Back 👋
+</Typography>
 
+<Typography
+  variant="h4"
+  sx={{
+    mt: 2,
+    color: "#60a5fa",
+    fontWeight: "bold",
+  }}
+>
+  {user?.name || "Rider"}
+</Typography>
         <Typography
           sx={{
             color: "gray",
@@ -335,9 +347,12 @@ const DrawerList = (
             sx={{
               p: 4,
               borderRadius: 5,
-              background:
-                "rgba(255,255,255,0.7)",
-              backdropFilter: "blur(10px)",
+             background:
+"rgba(255,255,255,0.15)",
+color: "#fff",
+backdropFilter:
+"blur(20px)",
+              
             }}
           >
 
@@ -435,12 +450,16 @@ const DrawerList = (
             variant="contained"
             color="error"
             sx={{
-              width: 180,
-              height: 180,
-              fontSize: 24,
-              borderRadius: 5,
-              boxShadow: 5,
-            }}
+  width: 220,
+  height: 220,
+  borderRadius: 6,
+  fontSize: "26px",
+  fontWeight: "bold",
+  background:
+    "linear-gradient(135deg,#ef4444,#dc2626)",
+  boxShadow:
+    "0 10px 30px rgba(0,0,0,0.4)",
+}}
             onClick={() => selectVehicle("bike")}
           >
             BIKE
@@ -450,12 +469,16 @@ const DrawerList = (
             variant="contained"
             color="warning"
             sx={{
-              width: 180,
-              height: 180,
-              fontSize: 24,
-              borderRadius: 5,
-              boxShadow: 5,
-            }}
+  width: 220,
+  height: 220,
+  borderRadius: 6,
+  fontSize: "26px",
+  fontWeight: "bold",
+  background:
+"linear-gradient(135deg,#f59e0b,#d97706)",
+  boxShadow:
+    "0 10px 30px rgba(0,0,0,0.4)",
+}}
             onClick={() => selectVehicle("auto")}
           >
              AUTO
@@ -464,13 +487,17 @@ const DrawerList = (
           <Button
             variant="contained"
             color="success"
-            sx={{
-              width: 180,
-              height: 180,
-              fontSize: 24,
-              borderRadius: 5,
-              boxShadow: 5,
-            }}
+           sx={{
+  width: 220,
+  height: 220,
+  borderRadius: 6,
+  fontSize: "26px",
+  fontWeight: "bold",
+  background:
+"linear-gradient(135deg,#22c55e,#16a34a)",
+  boxShadow:
+    "0 10px 30px rgba(0,0,0,0.4)",
+}}
             onClick={() => selectVehicle("cab")}
           >
             CAB

@@ -13,6 +13,7 @@ import {
   Card,
   CardContent,
   Drawer,
+  Grid,
 } from "@mui/material";
 
 import Footer from "./components/Footer";
@@ -94,9 +95,9 @@ const DriverDash = () => {
     const getLogin = async () => {
       try {
         const res =
-          await axios.get("http://localhost:5001/getdetails");
-        const res1 =await axios.get( "http://localhost:5001/getdriver");
-        const res2 = await axios.get( "http://localhost:5001/getriderequest");
+          await axios.get("https://ride-2.onrender.com/getdetails");
+        const res1 =await axios.get( "https://ride-2.onrender.com/getdriver");
+        const res2 = await axios.get( "https://ride-2.onrender.com/getriderequest");
         setdriver(res.data);
         setdriver2(res1.data);
         console.log(res1.data);
@@ -117,7 +118,7 @@ const DriverDash = () => {
 
       const res =
         await axios.post(
-          "http://localhost:5001/Acceptride",
+          "https://ride-2.onrender.com/Acceptride",
           {
             rideId: rid,
           }
@@ -153,7 +154,7 @@ const DriverDash = () => {
 
         const res =
           await axios.post(
-            "http://localhost:5001/rejectride",
+            "https://ride-2.onrender.com/rejectride",
             {
               rideId: rid,
             }
@@ -260,8 +261,8 @@ const DriverDash = () => {
       height: "100%",
       top: 0,
       left: 0,
-      background:
-        "rgba(0,0,0,0.45)",
+     background:
+"linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.75))",
       zIndex: -1,
     }}
   />
@@ -294,16 +295,55 @@ const DriverDash = () => {
       </Box>
 
       {/* 🔥 WELCOME */}
-      <Typography
-        sx={{
-          fontSize: "35px",
-          fontWeight: "bold",
-          textAlign: "center",
-          color:"white"
-        }}
-      >
-        Welcome {driver?.name}
-      </Typography>
+     <Box textAlign="center" sx={{ mt: 2 }}>
+  <Typography
+    variant="h2"
+    fontWeight="bold"
+    sx={{
+      color: "#fff",
+      textShadow:
+        "0px 4px 20px rgba(0,0,0,0.9)",
+    }}
+  >
+    RideNova Driver Hub
+  </Typography>
+  
+<Paper
+  sx={{
+    width: "300px",
+    margin: "20px auto",
+    p: 3,
+    borderRadius: 4,
+    background:
+      "rgba(255,255,255,0.15)",
+    backdropFilter: "blur(20px)",
+    color: "white",
+    textAlign: "center",
+  }}
+>
+  <Typography
+    variant="h5"
+    fontWeight="bold"
+  >
+    🏆 Gold Driver
+  </Typography>
+
+  <Typography sx={{ mt: 1 }}>
+    Excellent Performance Rating
+  </Typography>
+</Paper>
+
+  <Typography
+    variant="h5"
+    sx={{
+      mt: 2,
+      color: "#60a5fa",
+      fontWeight: "bold",
+    }}
+  >
+    Welcome Back, {driver?.name}
+  </Typography>
+</Box>
 
       {/* 🔥 STATS */}
       <Box
@@ -373,7 +413,10 @@ const DriverDash = () => {
           margin: "40px auto",
           padding: "25px",
           borderRadius: "20px",
-         background: "rgba(255,255,255,0.12)",
+          boxShadow:
+"0 10px 30px rgba(0,0,0,0.4)",
+        background:
+"rgba(255,255,255,0.15)",
 backdropFilter: "blur(14px)",
 border: "1px solid rgba(255,255,255,0.2)",
 color: "white",
@@ -416,21 +459,26 @@ color: "white",
       {/* 🔥 RIDE REQUESTS */}
       <Box sx={{ mt: 6, px: 4 }}>
 
-        <Typography
-          variant="h5"
-          fontWeight="bold"
-          sx={{ mb: 4 }}
-        >
-          Today's Requests
-        </Typography>
+       <Typography
+  variant="h4"
+  sx={{
+    mb: 4,
+    fontWeight: 800,
+    color: "#ffffff",
+    textShadow:
+      "0px 4px 20px rgba(0,0,0,0.9)",
+    letterSpacing: "1px",
+  }}
+>
+   Today's Ride Requests
+</Typography>
 
         <Box
           sx={{
             display: "flex",
             flexWrap: "wrap",
             gap: 4,
-            justifyContent:
-              "center",
+            
           }}
         >
 
@@ -443,8 +491,13 @@ color: "white",
                 sx={{
                   width: "360px",
                   borderRadius: "25px",
-                  background:
-                    "linear-gradient(to right, #ffffff, #f8fafc)",
+                background:
+"rgba(255,255,255,0.15)",
+backdropFilter:
+"blur(20px)",
+color: "white",
+border:
+"1px solid rgba(255,255,255,0.15)",
 
                   transition: "0.3s",
 
@@ -586,7 +639,65 @@ color: "white",
         </Box>
 
       </Box>
+<Grid
+  container
+  spacing={3}
+  sx={{ mt: 6 }}
+>
+  <Grid item xs={12} md={4}>
+    <Paper
+      sx={{
+        p: 3,
+        borderRadius: 4,
+        textAlign: "center",
+        background:
+          "rgba(255,255,255,0.15)",
+        color: "white",
+      }}
+    >
+      ⭐ Rating
+      <Typography variant="h4">
+        4.9
+      </Typography>
+    </Paper>
+  </Grid>
 
+  <Grid item xs={12} md={4}>
+    <Paper
+      sx={{
+        p: 3,
+        borderRadius: 4,
+        textAlign: "center",
+        background:
+          "rgba(255,255,255,0.15)",
+        color: "white",
+      }}
+    >
+       Completed Trips
+      <Typography variant="h4">
+        {driver2?.ride}
+      </Typography>
+    </Paper>
+  </Grid>
+
+  <Grid item xs={12} md={4}>
+    <Paper
+      sx={{
+        p: 3,
+        borderRadius: 4,
+        textAlign: "center",
+        background:
+          "rgba(255,255,255,0.15)",
+        color: "white",
+      }}
+    >
+      💰 Earnings
+      <Typography variant="h4">
+        ₹{driver2?.earnings}
+      </Typography>
+    </Paper>
+  </Grid>
+</Grid>
       {/* 🔥 FOOTER */}
       <Footer />
 
