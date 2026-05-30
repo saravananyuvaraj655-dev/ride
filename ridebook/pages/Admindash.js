@@ -44,7 +44,7 @@ const toggleDrawer = (newOpen) => () => {
       try {
 
         const res = await axios.get(
-          "http://localhost:5001/getrider"
+          "https://ride-2.onrender.com/getrider"
         );
 
         setRider(res.data.totalRiders);
@@ -141,7 +141,7 @@ const toggleDrawer = (newOpen) => () => {
       try {
 
         const res = await axios.get(
-          "http://localhost:5001/getdriverrequest"
+          "https://ride-2.onrender.com/getdriverrequest"
         );
 
         setRequest(res.data.request);
@@ -160,7 +160,7 @@ const toggleDrawer = (newOpen) => () => {
   try {
 
     const res = await axios.post(
-      "http://localhost:5001/postoffer",
+      "https://ride-2.onrender.com/postoffer",
       {
         title,
         description,
@@ -184,7 +184,7 @@ const toggleDrawer = (newOpen) => () => {
   try {
 
     await axios.post(
-      `http://localhost:5001/approvedriver/${item._id}`
+      `https://ride-2.onrender.com/approvedriver/${item._id}`
     );
 
   await emailjs.send(
@@ -211,7 +211,7 @@ const toggleDrawer = (newOpen) => () => {
  const rejectDriver = async (id) => {
   try {
     await axios.post(
-      `http://localhost:5001/rejectdriver/${id}`
+      `https://ride-2.onrender.com/rejectdriver/${id}`
     );
     alert("Request Rejected ❌");
     // 🔥 Remove instantly from UI

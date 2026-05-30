@@ -32,7 +32,7 @@ const DriverRequest = () => {
     try {
 
       const res = await axios.post(
-        "http://localhost:5001/driverrequest",
+        "https://ride-2.onrender.com/driverrequest",
         data
       );
 

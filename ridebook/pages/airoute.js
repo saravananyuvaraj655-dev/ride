@@ -24,7 +24,7 @@ function BottomPanel({  bestRoute, vehicle,router}) {
   const ridebook=async(e)=>{
   try {
 
-    await axios.post(
+    const res=await axios.post(
   "https://ride-2.onrender.com/ridebook",
       {
         distance,
@@ -93,7 +93,7 @@ function BottomPanel({  bestRoute, vehicle,router}) {
         textAlign: "center",
       }}
     >
-      🤖 AI selected the fastest route for your trip
+      AI selected the fastest route for your trip
     </div>
 
     <button

@@ -249,7 +249,7 @@ app.get("/getprofile", async (req, res) => {
 
     // 🔥 Latest Login
     const login =
-      await CommonLoginLog.findOne()
+      await driverLoginLog.findOne()
       .sort({ _id: -1 });
 console.log(login);
     if (!login) {
@@ -294,7 +294,7 @@ app.get("/getdetails",async(req,res)=>{
 })
 
 app.get("/getdriver",async(req,res)=>{
-const det=await CommonLoginLog.findOne().sort({_id:-1});
+const det=await driverLoginLog.findOne().sort({_id:-1});
 const driver=await Driver.findOne({customId:det.customId});
 res.json(driver);  
 })

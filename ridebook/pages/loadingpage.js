@@ -43,34 +43,20 @@ const RideLoading = () => {
 
   // 🔥 Get rideId
   useEffect(() => {
-
     if (router.isReady) {
-
-      setRideId(
-        router.query.rideId
-      );
-
-    }
-
+      setRideId( router.query.rideId ); }
   }, [
     router.isReady,
     router.query,
   ]);
-
   console.log("Ride ID:", rideId);
-
   // 🔥 Polling
   useEffect(() => {
-
     if (!rideId) return;
-
     // 🔥 Fail after 30 sec
     const timeout = setTimeout(() => {
-
       setStatus("failed");
-
     }, 30000);
-
     // 🔥 Check every 3 sec
     const interval = setInterval(
       async () => {
@@ -79,7 +65,7 @@ const RideLoading = () => {
 
           const res =
             await axios.get(
-              `http://localhost:5001/checkride/${rideId}`
+              `https://ride-2.onrender.com/checkride/${rideId}`
             );
 
           console.log(res.data);

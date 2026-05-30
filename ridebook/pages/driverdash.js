@@ -325,7 +325,7 @@ const DriverDash = () => {
     variant="h5"
     fontWeight="bold"
   >
-    🏆 Gold Driver
+     Gold Driver
   </Typography>
 
   <Typography sx={{ mt: 1 }}>

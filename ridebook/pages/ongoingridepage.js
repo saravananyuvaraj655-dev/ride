@@ -47,7 +47,7 @@ const [name, setName] =useState("");
         try {
           const res =
             await axios.get(
-              `http://localhost:5001/getongoingride/${rideId}`);
+              `https://ride-2.onrender.com/getongoingride/${rideId}`);
           console.log(res.data);
          setRide(res.data.ride);
 setName(res.data.riderName);
@@ -64,7 +64,7 @@ setPhone(res.data.phone);
   const completeRide = async () => {
       try {
         console.log(rideId);
-        const res = await axios.post("http://localhost:5001/completeride",{rideId});
+        const res = await axios.post("https://ride-2.onrender.com/completeride",{rideId});
         alert(res.data.message);
         router.push(
           "/driverdash"
