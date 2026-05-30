@@ -78,7 +78,7 @@ const handlePickupChange = (value) => {
 
       try {
         const res = await fetch(
-          `http://localhost:5001/api/reverse?lat=${lat}&lng=${lng}`
+          `https://ride-2.onrender.com/api/reverse?lat=${lat}&lng=${lng}`
         );
 
         if (!res.ok) {
@@ -142,7 +142,7 @@ const handlePickupChange = (value) => {
   let finalDrop = dropCoords;
 
   await axios.post(
-  "http://localhost:5001/saveride",
+  "https://ride-2.onrender.com/saveride",
   {
 
     pickup: finalPickup.name,
@@ -194,26 +194,91 @@ const handlePickupChange = (value) => {
   return (
     <Box sx={styles.container}>
       <Paper sx={styles.card}>
-        <Typography variant="h5" align="center">
-           Book Ride
-        </Typography>
+       <>
+  <Typography
+    align="center"
+    sx={{
+      fontSize: "60px",
+      mb: 1,
+    }}
+  >
+    🚕
+  </Typography>
+
+  <Typography
+    variant="h4"
+    align="center"
+    sx={{
+      color: "#fff",
+      fontWeight: "bold",
+    }}
+  >
+    RideNode
+  </Typography>
+
+  <Typography
+    align="center"
+    sx={{
+      color: "rgba(255,255,255,0.8)",
+      mb: 3,
+    }}
+  >
+    Smart AI Ride Booking Platform
+  </Typography>
+
+  <Box
+    sx={{
+      display: "flex",
+      justifyContent: "space-between",
+      mb: 3,
+      color: "#fff",
+      fontSize: "14px",
+    }}
+  >
+    <Typography>⚡ Fast Booking</Typography>
+    <Typography>🛡 Safe Ride</Typography>
+    <Typography>🤖 AI Route</Typography>
+  </Box>
+</>
 <Button
   fullWidth
-  variant="outlined"
+  variant="contained"
   onClick={getCurrentLocation}
-  sx={{ mb: 2 }}
+  sx={{
+    mb: 2,
+    py: 1.5,
+    borderRadius: 3,
+    fontWeight: "bold",
+    background:
+      "linear-gradient(90deg,#06b6d4,#2563eb)",
+  }}
 >
-   Use Current Location
+  📍 Use Current Location
 </Button>
       
-        <TextField
-          fullWidth
-          label="Start Location"
-          value={pickup}
-          onChange={(e) => handlePickupChange(e.target.value)}
-          sx={{ mt: 2 }}
-        />
-
+       <TextField
+  fullWidth
+  label="Start Location"
+  value={pickup}
+  onChange={(e) => handlePickupChange(e.target.value)}
+  InputLabelProps={{
+    style: { color: "#ffffff" },
+  }}
+  InputProps={{
+    style: { color: "#ffffff" },
+  }}
+  sx={{
+    mt: 2,
+    "& .MuiOutlinedInput-root": {
+      "& fieldset": {
+        borderColor: "rgba(255,255,255,0.4)",
+      },
+      "&:hover fieldset": {
+        borderColor: "#60a5fa",
+      },
+    },
+  }}
+/>
         <List>
           {pickupList.map((item, i) => (
             <ListItem
@@ -227,13 +292,29 @@ const handlePickupChange = (value) => {
         </List>
 
         {/* Drop */}
-        <TextField
-          fullWidth
-          label="Destination"
-          value={drop}
-          onChange={(e) => handleDropChange(e.target.value)}
-          sx={{ mt: 2 }}
-        />
+       <TextField
+  fullWidth
+  label="Destination"
+  value={drop}
+  onChange={(e) => handleDropChange(e.target.value)}
+  InputLabelProps={{
+    style: { color: "#ffffff" },
+  }}
+  InputProps={{
+    style: { color: "#ffffff" },
+  }}
+  sx={{
+    mt: 2,
+    "& .MuiOutlinedInput-root": {
+      "& fieldset": {
+        borderColor: "rgba(255,255,255,0.4)",
+      },
+      "&:hover fieldset": {
+        borderColor: "#60a5fa",
+      },
+    },
+  }}
+/>
 
         <List>
           {dropList.map((item, i) => (
@@ -246,17 +327,33 @@ const handlePickupChange = (value) => {
             </ListItem>
           ))}
         </List>
-<Typography variant="body1" align="center" sx={{ mt: 1 }}>
- Selected Ride: {vehicle || "bike"}
+<Typography
+  align="center"
+  sx={{
+    mt: 2,
+    color: "#fff",
+    fontWeight: "bold",
+    fontSize: "18px",
+  }}
+>
+  🚘 Selected Ride: {vehicle || "Bike"}
 </Typography>
-        <Button
-          fullWidth
-          variant="contained"
-          sx={{ mt: 3 }}
-          onClick={handleSubmit}
-        >
-          Find Route
-        </Button>
+       <Button
+  fullWidth
+  variant="contained"
+  sx={{
+    mt: 3,
+    py: 1.5,
+    borderRadius: 3,
+    fontWeight: "bold",
+    fontSize: "16px",
+    background:
+      "linear-gradient(90deg,#2563eb,#3b82f6)",
+  }}
+  onClick={handleSubmit}
+>
+  Find Route
+</Button>
       </Paper>
     </Box>
   );
@@ -264,14 +361,23 @@ const handlePickupChange = (value) => {
 
 const styles = {
   container: {
-    height: "100vh",
+    minHeight: "100vh",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
+    background:
+      "linear-gradient(135deg,#0f172a,#1e293b,#2563eb)",
+    padding: "20px",
   },
+
   card: {
-    padding: 4,
-    width: 400,
+    padding: "30px",
+    width: "500px",
+    borderRadius: "25px",
+    backdropFilter: "blur(20px)",
+    background: "rgba(255,255,255,0.12)",
+    border: "1px solid rgba(255,255,255,0.2)",
+    boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
   },
 };
 

@@ -77,7 +77,7 @@ const Login = () => {
             mb: 1,
           }}
         >
-          RideNode
+          RideNova
         </Typography>
 
         <Typography
