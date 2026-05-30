@@ -253,13 +253,51 @@ app.get("/getprofile", async (req, res) => {
       .sort({ _id: -1 });
 console.log(login);
     if (!login) {
-
       return res.json({
         message: "No Login Found",
+      });
+    }
+    // 🔥 Find User Details
+    const user =
+      await User.findOne({
+        customId: login.driverId,
+      });
+
+    if (!user) {
+
+      return res.json({
+        message: "User Not Found",
       });
 
     }
 
+    res.json(user);
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      message: "Server Error",
+    });
+
+  }
+});
+
+app.get("/getriderprofile", async (req, res) => {
+
+  try {
+
+    // 🔥 Latest Login
+    const login =
+      await LoginLog.findOne()
+      .sort({ _id: -1 });
+console.log(login);
+    if (!login) {
+      return res.json({
+        message: "No Login Found",
+      });
+    }
     // 🔥 Find User Details
     const user =
       await User.findOne({
@@ -313,6 +351,8 @@ app.get("/getongoingride/:rideId", async (req, res) => {
       });
     }
 });
+
+
 
 app.post("/completeride", async (req, res) => {
   try {
