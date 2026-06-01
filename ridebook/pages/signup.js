@@ -80,7 +80,7 @@ await emailjs.send(
     to_email: data.email,
     otp: generatedOtp,
   },
-  "D5SUxUjCk0i8Fh817"
+  "PZed1VilrkgS__917"
 );
 
 localStorage.setItem(
