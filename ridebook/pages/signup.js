@@ -13,7 +13,7 @@ import {
 import { useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/router";
-
+import emailjs from "@emailjs/browser";
 const Signup = () => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -68,37 +68,47 @@ const Signup = () => {
     setLoading(true);
 
     try {
-      const res = await axios.post(
-  "https://ride-3.onrender.com/signup",
-  payload
+     const generatedOtp =
+  Math.floor(
+    100000 + Math.random() * 900000
+  ).toString();
+setLoading(true);
+await emailjs.send(
+  "service_pyqcr86",
+  "template_jiy18ii",
+  {
+    name: data.name,
+    to_email: data.email,
+    otp: generatedOtp,
+  },
+  "D5SUxUjCk0i8Fh817"
 );
 
-      alert(res.data.message || "✅ Signup successful!");
+localStorage.setItem(
+  "signupOtp",
+  generatedOtp
+);
 
-      // 🔥 Reset form
-      setData({
-        name: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
-        phone: "",
-        role: "",
-        vehicleType: "",
-        license: ""
-      });
+localStorage.setItem(
+  "signupData",
+  JSON.stringify(payload)
+);
 
-      // 🔥 Role-based redirect
-      if (data.role === "driver") {
-        router.push("/driverdash");
-      } else {
-        router.push("/riderdash");
-      }
+alert(
+  "OTP sent successfully ✅"
+);
 
-    } catch (err) {
-      alert(err.response?.data?.message || "Signup failed ❌");
-    } finally {
-      setLoading(false);
-    }
+router.push("/verifyotp"); } catch (err) {
+  console.log(err);
+
+  alert(
+    err.text ||
+    err.message ||
+    "Failed to send OTP ❌"
+  );
+}finally {
+  setLoading(false);
+}
   };
 
  return (
