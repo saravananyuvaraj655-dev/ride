@@ -72,7 +72,6 @@ const Signup = () => {
   Math.floor(
     100000 + Math.random() * 900000
   ).toString();
-setLoading(true);
 await emailjs.send(
   "service_pyqcr86",
   "template_jiy18ii",
