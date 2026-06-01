@@ -37,7 +37,14 @@ const VerifyOtp = () => {
     const userData = JSON.parse(
       localStorage.getItem("signupData")
     );
+console.log("Stored OTP:", storedOtp);
+console.log("Entered OTP:", otp);
+console.log("User Data:", userData);
 
+if (!userData) {
+  alert("Account not found ❌");
+  return;
+}
     if (otp !== storedOtp) {
       alert("Invalid OTP ❌");
       return;
