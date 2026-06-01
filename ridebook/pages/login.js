@@ -15,7 +15,7 @@ const Login = () => {
   const [data, setData] = useState({
     email: "",
     password: "",});
-    
+
  const router=useRouter();
   const handleChange = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
@@ -54,8 +54,6 @@ localStorage.setItem(
   "loginUser",
   JSON.stringify(res.data.user)
 );
-
-alert("OTP sent successfully ✅");
 
 router.push("/verifyloginotp");} catch (err) {
       alert(err.response?.data?.message || "Login failed ❌");

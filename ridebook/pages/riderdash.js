@@ -307,7 +307,7 @@ const DrawerList = (
       "0px 4px 20px rgba(0,0,0,0.8)",
   }}
 >
-  Welcome Back 👋
+  Welcome Back 
 </Typography>
 
 <Typography
