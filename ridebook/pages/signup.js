@@ -64,7 +64,7 @@ const Signup = () => {
       vehicleType: data.vehicleType,
       license: data.license
     };
-
+    console.log(payload);
     setLoading(true);
 
     try {
