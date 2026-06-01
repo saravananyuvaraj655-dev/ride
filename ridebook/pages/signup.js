@@ -93,9 +93,6 @@ localStorage.setItem(
   JSON.stringify(payload)
 );
 
-alert(
-  "OTP sent successfully ✅"
-);
 
 router.push("/verifyotp"); } catch (err) {
   console.log(err);
