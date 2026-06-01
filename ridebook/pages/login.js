@@ -14,8 +14,8 @@ import emailjs from "@emailjs/browser";
 const Login = () => {
   const [data, setData] = useState({
     email: "",
-    password: "",
-  });
+    password: "",});
+    
  const router=useRouter();
   const handleChange = (e) => {
     setData({ ...data, [e.target.name]: e.target.value });
