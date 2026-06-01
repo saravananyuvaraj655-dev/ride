@@ -9,6 +9,7 @@ import {
 import { useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/router";
+import emailjs from "@emailjs/browser";
 
 const Login = () => {
   const [data, setData] = useState({
@@ -24,22 +25,39 @@ const Login = () => {
     e.preventDefault(); // 
    console.log(data);
     try {
-      const res = await axios.post(
+     const res = await axios.post(
   "https://ride-2.onrender.com/login",
   data
 );
 
-      alert(res.data.message || "Login successful ✅");
-      console.log(res.data.user.role);
-      if(res.data.user.role=="customer"){
-        router.push("/riderdash");
-      }
-      else if(res.data.user.role=="driver"){
-    router.push("/driverdash")}
-    else{
-        router.push("/admin");
-    }
-    } catch (err) {
+const generatedOtp = Math.floor(
+  100000 + Math.random() * 900000
+).toString();
+
+await emailjs.send(
+  "service_pyqcr86",
+  "template_jiy18ii",
+  {
+    name: res.data.user.name,
+    to_email: data.email,
+    otp: generatedOtp,
+  },
+  "PZed1VilrkgS__917"
+);
+
+localStorage.setItem(
+  "loginOtp",
+  generatedOtp
+);
+
+localStorage.setItem(
+  "loginUser",
+  JSON.stringify(res.data.user)
+);
+
+alert("OTP sent successfully ✅");
+
+router.push("/verifyloginotp");} catch (err) {
       alert(err.response?.data?.message || "Login failed ❌");
     }
   };

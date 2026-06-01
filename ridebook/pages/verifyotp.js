@@ -53,9 +53,7 @@ if (!userData) {
     try {
       const res = await axios.post(
         "https://ride-2.onrender.com/signup",
-        userData
-      );
-
+        userData);
       alert(
         res.data.message ||
           "Signup Successful ✅"
