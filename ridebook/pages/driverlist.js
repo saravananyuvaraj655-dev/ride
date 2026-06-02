@@ -142,7 +142,6 @@ function move(){
   }}
 >
               <TableCell sx={{ color: "white" }}>ID</TableCell>
-              <TableCell sx={{ color: "white" }}>Name</TableCell>
               <TableCell sx={{ color: "white" }}>Email</TableCell>
               <TableCell sx={{ color: "white" }}>Phone</TableCell>
               <TableCell sx={{ color: "white" }}>Vehicle</TableCell>
@@ -155,7 +154,6 @@ function move(){
               drivers.map((driver, index) => (
                 <TableRow key={index} hover>
                   <TableCell>{driver.customId}</TableCell>
-                  <TableCell>{driver.name}</TableCell>
                   <TableCell>{driver.email}</TableCell>
                   <TableCell>{driver.phone}</TableCell>
                   <TableCell>{driver.vehicleType}</TableCell>
