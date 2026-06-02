@@ -56,7 +56,7 @@ const About = () => {
   fontWeight="bold"
   color="primary"
 >
-  🌟 Why RideNova?
+  Why RideNova?
 </Typography>
 
 <Typography
@@ -111,7 +111,7 @@ const About = () => {
             color="secondary"
             gutterBottom
           >
-            ✨ Key Features
+            Key Features
           </Typography>
 
           <Grid container spacing={3} sx={{ mt: 1 }}>
@@ -172,7 +172,7 @@ const About = () => {
             color="success.main"
             gutterBottom
           >
-            📱 How to Use
+            How to Use
           </Typography>
 
           <Box sx={{ pl: 2, lineHeight: 2.2, fontSize: "17px", color: "#333" }}>
@@ -196,7 +196,7 @@ const About = () => {
                 color="warning.main"
                 gutterBottom
               >
-                🤝 Community Rules
+                Community Guideliness
               </Typography>
 
               <Typography sx={{ lineHeight: 2, color: "#444" }}>
@@ -215,7 +215,7 @@ const About = () => {
                 color="error.main"
                 gutterBottom
               >
-                📞 Customer Support
+                Customer Support
               </Typography>
 
               <Typography sx={{ lineHeight: 2, color: "#444" }}>
