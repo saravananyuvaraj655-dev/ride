@@ -225,7 +225,7 @@ export default function IndexPage() {
             }}
           >
 
-            RideGo AI
+            RideNova
 
           </Typography>
 
