@@ -205,7 +205,6 @@ const About = () => {
                 ✔ Keep rides safe and clean
               </Typography>
             </Grid>
-
             <Grid item xs={12} md={6}>
               <Typography
                 variant="h5"
