@@ -195,9 +195,7 @@ const About = () => {
                 fontWeight="bold"
                 color="warning.main"
                 gutterBottom
-              >
-                Community Guideliness
-              </Typography>
+              >     Community Guideliness  </Typography>
 
               <Typography sx={{ lineHeight: 2, color: "#444" }}>
                 ✔ Respect drivers and riders <br />
