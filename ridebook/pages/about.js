@@ -162,7 +162,6 @@ const About = () => {
               </Grid>
             ))}
           </Grid>
-
           <Divider sx={{ my: 5 }} />
 
           {/* How To Use */}
