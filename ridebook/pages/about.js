@@ -222,15 +222,12 @@ const About = () => {
               </Typography>
             </Grid>
           </Grid>
-
           <Divider sx={{ my: 5 }} />
-
-          {/* Footer */}
           <Typography
   align="center"
   color="gray"
 >
-  🚕 RideNova © 2026 | AI Powered Smart Mobility Platform
+   RideNova © 2026 | AI Powered Smart Mobility Platform
 </Typography>
         </Box>
       </Paper>
