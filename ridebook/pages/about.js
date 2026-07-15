@@ -226,7 +226,7 @@ const About = () => {
           <Typography
   align="center"
   color="gray"
->
+>    
    RideNova © 2026 | AI Powered Smart Mobility Platform
 </Typography>
         </Box>
