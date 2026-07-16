@@ -234,5 +234,4 @@ const About = () => {
     </Box>
   );
 };
-
 export default About;
