@@ -37,7 +37,6 @@ const router = useRouter();
 const toggleDrawer = (newOpen) => () => {
   setOpen(newOpen);
 };
-  // 🔥 Get Counts
   useEffect(() => {
 
     const getRider = async () => {
